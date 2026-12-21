@@ -138,6 +138,14 @@ export function createCamera(world,onResize) {
   }
   composition();go('desk',0)
   window.addEventListener('resize',resize)
+  // WebKit can run modules while a stylesheet is still in flight. In that
+  // case the room changes size without the browser window being resized.
+  const room=world.parentElement
+  function checkRoomSize(){
+    if(vw!==room.clientWidth||vh!==room.clientHeight)resize()
+  }
+  if(window.ResizeObserver)new ResizeObserver(checkRoomSize).observe(room)
+  else window.addEventListener('load',checkRoomSize,{once:true})
   window.addEventListener('pointermove',drift,{passive:true})
   return {go,rect,resize,get portrait(){return portrait},get deskFrame(){return base},get active(){return view},pause(state){paused=state}}
 }
