@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="music-credits" content="Frédéric Chopin, Nocturne in E-flat major, Op. 9 No. 2. Musopen, CC0 1.0. https://commons.wikimedia.org/wiki/File:Nocturne_Op._9_no._2_in_E_flat_major.mp3">
+  <meta name="description" content="Suren Shaboyan · Interactive workspace. Business, CRM, automation and digital products in a winter studio.">
+  <title>Suren Shaboyan · Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sign.svg">
+  <link rel="stylesheet" href="src/scene.css">
+  <link rel="stylesheet" href="src/closeups.css">
+  <link rel="stylesheet" href="src/portrait.css">
+  <link rel="stylesheet" href="src/playback.css">
+  <link rel="stylesheet" href="src/journal.css">
+  <link rel="stylesheet" href="src/ecosystem.css">
+  <link rel="stylesheet" href="src/tea.css">
+</head>
+<body data-view="desk">
+  <main id="room" data-label="room">
+    <div id="world">
+      <div id="photo" class="layer"></div>
+      <div id="night" class="layer"></div>
+      <canvas id="weather" class="layer" aria-hidden="true"></canvas>
+      <button id="lamp" class="object" data-hint="lamp"></button>
+      <button id="tea" class="object" data-hint="tea"></button>
+      <button id="projector" class="object" data-hint="profile" data-label="profile">
+        <span class="projector-base prop"></span>
+        <span class="beam"></span>
+        <span id="avatar"></span>
+      </button>
+      <div id="monitor" class="object">
+        <button id="game" data-hint="games" data-label="games"><canvas id="runner" width="1440" height="900"></canvas></button>
+        <div id="cinema" hidden>
+          <canvas id="film" width="1440" height="900"></canvas>
+          <video id="movie" playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="glass"></div>
+      </div>
+      <div id="library" class="object" role="group" data-label="rack">
+        <div class="rack-frame"></div>
+        <div class="slots"></div>
+        <div id="tapes"></div>
+        <button id="plaque" data-hint="rack" data-label="rack"><span data-text="rack"></span></button>
+        <button id="enlarge" data-label="rack"></button>
+      </div>
+      <button id="deskCard" class="object" data-hint="contacts" data-label="contacts">
+        <span class="stock" aria-hidden="true">
+          <span class="signed"><img src="assets/sign.svg" alt="">Suren Shaboyan</span>
+          <span class="engraving" data-text="contacts"></span>
+        </span>
+        <span class="brass" aria-hidden="true"></span>
+      </button>
+      <div id="console" class="object prop" role="group" data-label="audio">
+        <button data-lang="hy" lang="hy" aria-label="Հայերեն"><i></i></button>
+        <button data-lang="ru" lang="ru" aria-label="Русский"><i></i></button>
+        <button data-lang="en" lang="en" aria-label="English"><i></i></button>
+        <div id="dial" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" data-hint="volume" data-label="volume"><i></i></div>
+        <button id="openConsole" data-label="audio"></button>
+      </div>
+      <button id="journal" class="object" data-hint="notebook" data-label="notebook"></button>
+      <button id="chair" class="object" data-hint="card" data-label="card"></button>
+      <button id="drawer" class="object" data-hint="friend" data-label="friend">
+        <span class="well"></span>
+        <span class="robot-bay">
+          <span class="robot">
+            <span class="arm"></span><span class="chest"></span><span class="head"></span>
+          </span>
+        </span>
+        <span class="front"><span data-text="drawer"></span></span>
+      </button>
+    </div>
+    <div id="quiet" aria-hidden="true"><canvas></canvas></div>
+    <div id="shade"></div>
+    <div id="pointers" hidden></div>
+    <aside id="hud">
+      <div id="brand"><img src="assets/sign.svg" alt=""><div><b data-text="name"></b><small data-text="motto"></small></div></div>
+      <button id="back" class="pill" data-label="back" hidden><i data-icon="back"></i><span data-text="back"></span></button>
+      <div id="right">
+        <div id="time" data-label="clock"><i data-icon="snow"></i><span data-text="city"></span><time></time></div>
+        <button class="pill" id="reach" data-label="reach" aria-controls="notebook"><i data-icon="contact"></i><span data-text="reach"></span><span data-text="reachShort"></span></button>
+        <div id="locale">
+          <button class="pill" id="langMenu" data-label="language" aria-expanded="false" aria-controls="languages"><i data-icon="globe"></i><span></span></button>
+          <div id="languages" hidden>
+            <button lang="hy" data-lang="hy">Հայերեն</button>
+            <button lang="ru" data-lang="ru">Русский</button>
+            <button lang="en" data-lang="en">English</button>
+          </div>
+        </div>
+        <button id="mute" class="round"></button>
+        <button id="fullscreen" class="round" data-label="full"><i data-icon="full"></i></button>
+      </div>
+    </aside>
+    <div id="guide">
+      <button id="explore" class="pill" aria-expanded="false" aria-controls="pointers"><i data-icon="hint"></i><span data-text="help"></span></button>
+      <button id="motion" class="round" data-label="autoMotion" hidden></button>
+    </div>
+    <div id="projectName" class="display-overlay" hidden><span></span><strong id="benefit"></strong><span data-text="demo"></span></div>
+    <div id="bio" class="display-overlay" hidden>
+      <div class="channel"><i></i><span data-text="focus"></span></div>
+      <h1 data-text="profile"></h1>
+      <div class="role" data-text="role"></div>
+      <div class="motto" data-text="motto"></div>
+      <canvas id="wave" width="800" height="100"></canvas>
+    </div>
+    <div id="caption" class="display-overlay" hidden></div>
+    <div id="transport" hidden>
+      <input id="seek" type="range" min="0" max="24" step="0.01" value="0" data-label="track">
+      <div class="ctl">
+        <button id="play" data-label="pause"></button>
+        <span id="elapsed"></span>
+        <div class="filler"></div>
+        <button id="mapButton" hidden data-label="showMap" data-text="map"></button>
+        <button id="toRack" data-label="toRack"><i data-icon="grid"></i></button>
+        <button id="cc" data-label="captions"><i data-icon="cc"></i></button>
+      </div>
+    </div>
+    <section id="notebook" data-label="notebook" hidden></section>
+    <dialog id="qrCard" aria-labelledby="qrName" aria-describedby="scanHelp">
+      <button class="round" data-label="close" data-icon="close" autofocus></button>
+      <h2 id="qrName" data-text="name"></h2>
+      <img src="assets/contact.svg" alt="QR">
+      <p id="scanHelp" data-text="scan"></p>
+    </dialog>
+    <section id="ecosystem" data-label="gold" hidden></section>
+    <div id="details" hidden></div>
+    <div id="tip" role="tooltip" hidden></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </main>
+  <noscript>This interactive workspace needs JavaScript.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+#quiet{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden;opacity:0;background:url(../assets/tea.webp) 69% 57%/cover no-repeat;transition:opacity .41s,visibility 0s .42s}
+#quiet canvas{width:100%;height:100%;object-fit:cover;object-position:69% 57%}
+#quiet.on{visibility:visible;opacity:1;transition:opacity .66s .47s,visibility 0s}
+.portrait #quiet{background-image:url(../assets/teaMobile.webp);background-position:50% 63%}
+.portrait #quiet canvas{object-position:50% 63%}
+body.night #quiet{filter:brightness(.84) saturate(.88)}
+body[data-view=tea] #hud{opacity:.8}
+body[data-view=tea] #hud #right{display:flex}
+body[data-view=tea] #shade{background:linear-gradient(180deg,#03040a57,transparent 19%)}

@@ -1,0 +1,27 @@
+const lines = {
+  contact:'<path d="M5 18 3 21l6-2h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a4 4 0 0 0 2 3Z"/><path d="M8 10h8m-8 4h5"/>',
+  phone:'<path d="m8 3 2 5-3 2q2 5 7 7l2-3 5 2v3q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/>',
+  email:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/>',
+  telegram:'<path d="m2 11 19-8-3 18-7-6 5-6-8 5z"/>',
+  whatsapp:'<path d="M4 17a9.5 9.5 0 1 1 3 3L2 22Z"/><path d="M9 7q-2 0-1 4 2 4 6 5 3 .5 3-2l-3-1-1 1-3-3 1-1Z"/>',
+  back:'<path d="M20 12H4m7 7-7-7 7-7"/>',
+  sound:'<path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>',
+  mute:'<path d="M3 10v4m4-7v10m4-13v16m5-11 6 6m0-6-6 6"/>',
+  full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  small:'<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>',
+  hint:'<circle cx="12" cy="12" r="7.3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',
+  close:'<path d="M6 6l12 12m0-12L6 18"/>',
+  play:'<path d="M6 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+  pause:'<path d="M8 5v14M16 5v14" stroke-width="3.5"/>',
+  replay:'<path d="M4 10a8 8 0 1 1 1.1 6M4 4v6h6"/>',
+  prev:'<path d="M15 5l-7 7 7 7"/>',
+  next:'<path d="M9 5l7 7-7 7"/>',
+  cc:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 10c-4-4-6 7 0 4m8-4c-4-4-6 7 0 4"/>',
+  grid:'<path d="M4 5h3v14H4zm6 0h3v14h-3zm5.5 1 3-.8 3.2 13-3 .8z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9c-5 4-5 14 0 18 5-4 5-14 0-18"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+  external:'<path d="M6 18 18 6m-9 0h9v9"/>',
+  dot:'<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>',
+  snow:'<path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M9 3l3 3 3-3M9 21l3-3 3 3M3 10.5l4-1-1-4m12 13-1-4 4-1M3 13.5l4 1-1 4m12-13-1 4 4 1"/>'
+}
+export const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+lines[name]+'</svg>'

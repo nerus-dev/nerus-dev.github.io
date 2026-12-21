@@ -1,0 +1,108 @@
+.display-overlay,#transport{position:absolute;z-index:8;transition:opacity .38s;opacity:1}
+.entering .display-overlay,.entering #transport{opacity:0;pointer-events:none}
+.display-overlay{pointer-events:none}
+#cinema{cursor:pointer}
+#cinema:has(video:not([hidden]))::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#02030582,transparent 12%,transparent 64%,#020307d9 98%)}
+#projectName{top:calc(var(--my) + var(--mh)*.024);left:calc(var(--mx) + var(--mw)*.039);width:calc(var(--mw)*.922);display:flex;align-items:center;justify-content:space-between;font-size:clamp(10px,calc(var(--mw)*.011),16px);letter-spacing:.12em;font-weight:600;text-transform:uppercase;text-shadow:0 1px 4px #000c}
+#projectName span{display:flex;gap:9px;align-items:center}
+#projectName span:first-child::before{display:inline-block;content:"";background:var(--accent);width:.57em;height:.57em;border-radius:50%}
+#projectName span:last-child{font-size:.93em;color:#fffb}
+#benefit{color:#fff3dc;font:italic clamp(13px,calc(var(--mw)*.016),22px)/1.2 Georgia,"Sylfaen",serif;text-transform:none;letter-spacing:0;text-align:center;text-wrap:balance}
+#projectName{gap:10px}
+#projectName span{white-space:nowrap}
+#projectName span:first-child{flex-shrink:0}
+#caption{font-size:var(--cap);font-weight:500;line-height:1.32;letter-spacing:.006em;text-wrap:balance;color:#fff;text-align:center;text-shadow:0 2px 8px #000,0 0 4px #0006}
+[data-view=film] #caption{left:calc(var(--mx) + var(--mw)*.04);width:calc(var(--mw)*.92);top:calc(var(--my) + var(--mh)*.824);transform:translateY(-50%);max-height:calc(var(--mh)*.14)}
+[data-view=film] #transport{left:calc(var(--mx) + var(--mw)*.04);width:calc(var(--mw)*.92);bottom:calc(var(--vh) - var(--my) - var(--mh)*.987)}
+#transport{display:flex;flex-direction:column;justify-content:flex-end}
+.ctl{display:flex;align-items:center;gap:9px;color:#f6f7fb}
+.ctl button{display:grid;place-items:center;min-width:32px;width:clamp(32px,calc(var(--mw)*.037),44px);height:clamp(32px,calc(var(--mw)*.037),44px);border-radius:50%;transition:background .18s}
+.ctl button:hover{background:#ffffff24}
+#mapButton{width:auto;padding:0 1em;border:1px solid #ffcf7880;border-radius:24px;color:#ffda95;background:#292014ed;font:600 clamp(12px,1.06vw,16px) "Segoe UI",sans-serif;white-space:nowrap}
+#mapButton:hover,#mapButton:focus-visible{background:#593815;color:white}
+@media(max-width:440px),(max-height:420px){
+  .ctl:has(#mapButton:not([hidden])){gap:3px}
+  .ctl:has(#mapButton:not([hidden])) #elapsed{font-size:11px;white-space:nowrap}
+  #mapButton{padding:0 .6em}
+}
+.ctl button svg,.ctl button i{width:20px;height:20px}
+.ctl button[aria-pressed=false]{opacity:.58}
+.ctl button[aria-pressed=true]{color:var(--track)}
+#elapsed{font-weight:500;font-size:clamp(11px,calc(var(--mw)*.013),17px);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.filler{flex:1}
+#seek{margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;height:19px;display:block;width:100%;background:linear-gradient(90deg,var(--track) var(--filled),#fff4 var(--filled)) 0 50% / 100% 3px no-repeat;touch-action:pan-y}
+#seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--track);transition:transform .2s}
+#seek:hover::-webkit-slider-thumb{transform:scale(1.4)}
+#seek::-moz-range-thumb{height:11px;width:11px;border:none;background:var(--track);border-radius:50%}
+body[data-view=profile] #shade{background:linear-gradient(90deg,#020a15a1 0,transparent 25%,#050f1b59 38%,#030c19ed 58%,#030b16f0),linear-gradient(180deg,#01070d6e,transparent 19%,transparent 74%,#030915ba)}
+body[data-view=profile] :is(#bio,#caption,#transport){left:52%;width:min(39vw,560px)}
+#bio{bottom:50%;color:#e9faff}
+#bio h1{margin:.28em 0 .16em;font:500 clamp(32px,3.75vw,68px)/1.12 Georgia,"Sylfaen",serif;letter-spacing:-.03em}
+#bio .role{font-size:clamp(14px,1.08vw,19px);line-height:1.35;color:#c0d6e7;text-wrap:balance}
+#bio .motto{margin:.62em 0 .48em;font:italic clamp(18px,1.55vw,27px)/1.25 Georgia,"Sylfaen",serif;text-wrap:balance;color:#ffdcaa}
+.channel{display:flex;align-items:center;gap:11px;color:#a7dffa;letter-spacing:.22em;text-transform:uppercase;font-weight:600;font-size:clamp(10px,.81vw,14px)}
+.channel i{width:7px;height:7px;background:#8ce9ff;border-radius:50%;box-shadow:0 0 12px #82deff}
+#wave{width:92%;max-width:395px;height:clamp(25px,6vh,70px)}
+[data-view=profile] #caption{top:52.7%;text-align:left;font-size:clamp(16px,1.4vw,26px);line-height:1.5;color:#e9f7fc;text-shadow:0 0 7px #0006}
+[data-view=profile] #transport{top:73%}
+@media(max-height:620px),(max-width:880px){
+  [data-view=film] #transport{bottom:calc(var(--vh) - var(--my) - var(--mh) - 52px);width:calc(var(--mw)*.994);left:calc(var(--mx) + var(--mw)*.003);background:#080b13cb;border-radius:0 0 14px 14px;padding:0 12px 2px}
+  [data-view=film] #caption{top:calc(var(--my) + var(--mh)*.878);font-size:clamp(12px,calc(var(--mw)*.023),16px)}
+  #bio h1{font-size:clamp(20px,3.6vw,36px)}
+  [data-view=profile] #caption{font-size:clamp(13px,1.66vw,16px);top:48%}
+  [data-view=profile] #transport{top:74%}
+  #bio{bottom:54%}
+}
+@media(orientation:portrait){
+  body[data-view=profile] #shade{background:linear-gradient(180deg,#030a175c,transparent 21%,transparent 43%,#040d1b68 52%,#040e1df5 65%,#030912fd 100%)}
+  body[data-view=profile] :is(#bio,#caption,#transport){left:7%;width:86%}
+  body[data-view=profile] #bio{display:grid;grid-template-columns:1fr 23%;align-items:center;bottom:28%;gap:.4vh 1vw}
+  #bio h1{font-size:clamp(20px,min(5.45vw,3.38vh),38px);white-space:nowrap;margin:0}
+  .channel{display:none}
+  #wave{height:3vh;grid-column:2;grid-row:1}
+  #bio .role,#bio .motto{grid-column:1/-1;margin:0}
+  #bio .role{font-size:clamp(11px,min(3.3vw,1.65vh),17px)}
+  #bio .motto{font-size:clamp(14px,min(4.2vw,2.3vh),23px)}
+  [data-view=profile] #caption{top:74%;font-size:clamp(14px,min(3.8vw,2.19vh),21px);line-height:1.28}
+  [data-view=profile] #transport{top:auto;bottom:2%}
+  body[data-view=film] #shade{background:linear-gradient(180deg,#030b19b0,transparent 15%,transparent 50%,#030915eb 63%,#030915 85%)}
+  [data-view=film] #caption{left:6%;width:88%;max-height:none;transform:none;top:max(62%,calc(var(--my) + var(--mh) + 3vh));font-size:clamp(15px,3.85vw,23px);line-height:1.42}
+  [data-view=film] #transport{left:6%;width:88%;top:auto;bottom:8%;background:none;padding:0}
+  [data-view=film] #projectName{top:auto;bottom:calc(var(--vh) - var(--my) + 1.8vh);font-size:12px;flex-wrap:wrap;gap:7px}
+  #benefit{order:3;width:100%;text-align:left;font-size:clamp(15px,3.9vw,21px);text-wrap:pretty}
+  .ctl button,.ctl button i{min-height:44px;min-width:44px}
+  .ctl button svg,.ctl button i svg{width:24px;height:24px}
+  #elapsed{font-size:14px}
+  #seek{height:30px}
+  #seek::-webkit-slider-thumb{width:16px;height:16px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #bio .role{font-size:12px}
+  #bio .motto{margin:.28em 0;font-size:15px}
+  #bio{bottom:49%}
+  [data-view=profile] #caption{top:53%;line-height:1.25}
+  [data-view=profile] #transport{top:auto;bottom:4%}
+  #wave{height:18px}
+  #bio .channel{display:none}
+  #benefit{font-size:11px}
+  #projectName{font-size:9px;letter-spacing:.045em}
+}
+@media(orientation:portrait) and (max-height:700px){
+  body[data-view=profile] #bio{bottom:29%;gap:1px}
+  body[data-view=profile] #caption{top:72%;font-size:clamp(12px,3.7vw,14px);line-height:1.24}
+  body[data-view=film] #caption{font-size:clamp(13px,3.8vw,15px);line-height:1.3}
+  body:is([data-view=film],[data-view=profile]) #transport{bottom:1.4%}
+  #seek{height:21px}
+  #benefit{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:400px){
+  #bio .role{font-size:11px}
+  #bio h1{font-size:19px;margin:0 0 3px}
+  #bio .motto{font-size:14px;margin:3px 0}
+  body[data-view=profile] :is(#bio,#caption,#transport){width:45%}
+  [data-view=profile] #caption{font-size:12px}
+  #projectName{top:calc(var(--my) + 3px);gap:4px}
+  #benefit{font-size:10px;line-height:1}
+  #projectName span:first-child{gap:4px}
+  [data-view=film] #caption{font-size:11px;line-height:1.16;top:calc(var(--my) + var(--mh)*.83)}
+}

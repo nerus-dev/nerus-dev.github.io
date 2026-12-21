@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149 796" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="foil">
+      <stop stop-color="#40230c"/><stop offset=".045" stop-color="#e4af59"/>
+      <stop offset=".09" stop-color="#ffeb9e"/><stop offset=".16" stop-color="#c79346"/>
+      <stop offset=".38" stop-color="#f0c779"/><stop offset=".65" stop-color="#ffe5a1"/>
+      <stop offset=".89" stop-color="#ce9849"/><stop offset=".96" stop-color="#ffe38b"/><stop offset="1" stop-color="#5f3813"/>
+    </linearGradient>
+    <linearGradient id="glaze" x2=".25" y2="1">
+      <stop stop-color="#311500" stop-opacity=".55"/><stop offset=".12" stop-color="#ffd784" stop-opacity=".08"/>
+      <stop offset=".38" stop-color="#482300" stop-opacity=".09"/><stop offset=".46" stop-color="#fff4bb" stop-opacity=".32"/>
+      <stop offset=".63" stop-color="#a6510c" stop-opacity=".1"/><stop offset="1" stop-color="#361905" stop-opacity=".4"/>
+    </linearGradient>
+    <pattern id="grain" width="5" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 0v7m2-5v3" stroke="#4e270d" stroke-opacity=".1" stroke-width=".8"/>
+      <path d="M4 0v7" stroke="#fffcc2" stroke-opacity=".28" stroke-width=".7"/>
+    </pattern>
+    <pattern id="holes" width="14" height="15" patternUnits="userSpaceOnUse">
+      <rect x="3" y="2" width="8" height="10" rx="1" fill="#eac172"/>
+    </pattern>
+  </defs>
+  <path d="M1 26 5 3Q7 0 17 0H120Q131 0 133 4L148 25V787Q146 796 136 796H13Q2 796 1 785Z" fill="#271605"/>
+  <path d="M4 27 9 5H129L145 27Z" fill="url(#foil)"/>
+  <path d="M4 27 9 5H129L145 27Z" fill="#261705" opacity=".58"/>
+  <rect x="4" y="25" width="141" height="765" rx="10" fill="url(#foil)" stroke="#81521f" stroke-width="3"/>
+  <rect x="4" y="25" width="141" height="765" rx="10" fill="url(#glaze)"/>
+  <rect x="4" y="25" width="141" height="765" rx="10" fill="url(#grain)"/>
+  <path d="M8 39Q9 30 16 30H135" fill="none" stroke="#fff1be" stroke-width="3"/>
+  <path d="M12 43H137M12 122H137M13 772H135" stroke="#604018" stroke-width="2"/>
+  <g fill="#241a12" font-family="Arial,sans-serif" font-weight="900">
+    <text x="19" y="105" font-size="58" textLength="75" lengthAdjust="spacingAndGlyphs">08</text>
+    <path d="M93 106l14-28m-5 28 14-28m-5 28 14-28m-5 28 12-24" fill="none" stroke="#241a12" stroke-width="3"/>
+    <text transform="translate(52 139) rotate(90)" font-size="64" textLength="328" lengthAdjust="spacingAndGlyphs">ECOSYSTEM</text>
+    <g transform="translate(12 544) skewY(-34)">
+      <path d="M0 0h125v77H0z"/>
+      <path d="M0 0h125v15H0zM0 60h125v15H0z" fill="url(#holes)"/>
+    </g>
+    <g fill="none" stroke="#271a0c" stroke-width="4">
+      <path d="M74 616 115 640V687L74 711 33 687V640Z M74 616V711M33 640 115 687M33 687 115 640"/>
+      <rect x="27" y="728" width="94" height="34" rx="2"/>
+    </g>
+    <circle cx="74" cy="664" r="16"/><circle cx="74" cy="616" r="8"/>
+    <circle cx="115" cy="640" r="8"/><circle cx="115" cy="687" r="8"/>
+    <circle cx="74" cy="711" r="8"/><circle cx="33" cy="687" r="8"/><circle cx="33" cy="640" r="8"/>
+    <text x="35" y="755" font-size="28" textLength="78" lengthAdjust="spacingAndGlyphs">VHS</text>
+  </g>
+</svg>

@@ -1,0 +1,259 @@
+import { library as films, paintProject, trackFor, benefitFor } from './catalog.js'
+import { welcome } from './content.js'
+import { icon } from './icons.js'
+import { lookup } from './words.js'
+
+// Translations differ in length. Switch within the same spoken phrase.
+export function translateTime(time,from,to) {
+  if(!from?.cues || !to?.cues || from.cues.length!==to.cues.length ||
+    !from.duration || !to.duration) return time
+  const i=from.cues.findLastIndex(c=>c.at<=time)
+  if(i<0)return 0
+  const start=from.cues[i].at, next=from.cues[i+1]?.at??from.duration
+  const dest=to.cues[i].at, end=to.cues[i+1]?.at??to.duration
+  return dest+(end-dest)*Math.min(1,(time-start)/Math.max(.001,next-start))
+}
+
+const el = id => document.getElementById(id)
+const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
+
+export function createPlayer({lang,sound,avatar,notice,toRack}) {
+  const cinema=el('cinema'), film=el('film'), ctx=film.getContext('2d',{alpha:false})
+  const bio=el('bio'), wave=el('wave'), pen=wave.getContext('2d')
+  const caption=el('caption'), controls=el('transport'), seek=el('seek')
+  const name=el('projectName'), label=el('elapsed'), voice=new Audio(), movie=el('movie')
+  let showCC=true, active=false, playing=false, index=0, intro=false
+  let duration, cues, t=0, started=0, lastPaint=-1000, lastCue=null, animation=0
+  let source, hasVideo=false, hasVoice=false, raf=0, version=0, visibilityPause=false
+  const loading=new Set()
+  let meter=null,energy=0,gold=false
+  const text = k=>lookup(lang())(k)
+  const setLabel = (node,k) => {node.setAttribute('aria-label',text(k));node.title=text(k)}
+  function setSound() {
+    for(const m of [movie,voice]){
+      m.muted=sound.muted || (m===movie && hasVoice)
+      m.volume=sound.volume
+    }
+  }
+  function playerIcon(){
+    const k=playing?'pause':t>=duration?'restart':'play'
+    el('play').innerHTML=icon(k==='restart'?'replay':k)
+    setLabel(el('play'),k)
+    if(gold){
+      const button=el('ecoPlay')
+      button.hidden=!hasVoice
+      button.innerHTML=el('play').innerHTML
+      setLabel(button,k)
+    }
+    el('cc').setAttribute('aria-pressed',String(showCC))
+  }
+  function paint(force=false){
+    if(!active)return
+    if(gold)return
+    const line = cues.findLast(c=>c.at<=t && (c.until==null||t<c.until))?.text||''
+    if(line!==lastCue||force){
+      caption.textContent=line;lastCue=line
+      caption.hidden=!(showCC&&line)
+    }
+    seek.value=t
+    const pct=(100*t/duration).toFixed(3)
+    seek.style.setProperty('--filled',pct+'%')
+    const info=clock(t)+' / '+clock(duration)
+    if(label.textContent!==info)label.textContent=info
+    if(intro){
+      pen.clearRect(0,0,800,100)
+      const live=playing&&hasVoice&&meter&&!sound.muted
+      const measured=live?meter():null
+      energy=measured==null?0:Math.max(measured,energy*.68)
+      avatar.setEnergy(measured==null?null:energy)
+      const amp=live?.09+energy:playing&&t%6<5.4?.86:.08
+      for(let i=0; i<107; i++){
+        const v=(.2+.8*Math.pow(Math.sin(i/106*Math.PI),1.1)) *
+          Math.abs(Math.sin(t*6.9+i*.56)+Math.cos(t*5.1+i*.36)*.5+Math.sin(i*.71+t*3)*.4)
+        const h=4+amp*52*v
+        pen.fillStyle='rgba(118,217,255,'+(.67+.26*Math.cos(i*.08-t))+')'
+        pen.beginPath();pen.roundRect(i*7.5,50-h/2,3,h,1.5);pen.fill()
+      }
+    } else if(!hasVideo) {
+      if(playing&&!films[index].custom)sound.score.frame(index,t,hasVoice)
+      ctx.save()
+      paintProject(ctx,index,t,lang(),{cues,duration})
+      ctx.restore()
+    }
+  }
+  function tick(now){
+    if(!active||!playing)return
+    const elapsed=(now-started)/1000
+    const reference=hasVideo?movie:hasVoice?voice:null
+    if(reference&&(loading.has(reference)||reference.seeking)){
+      // Some engines expose a new source's zero time before loadedmetadata.
+      // Hold the old playhead until the selected track has accepted its seek.
+      started=now-t*1000
+    }else if(reference&&!reference.paused&&reference.readyState>=2&&!reference.ended){
+      t=reference.currentTime
+      started=now-t*1000
+      if(hasVoice&&hasVideo&&!loading.has(voice)&&!voice.ended&&Math.abs(voice.currentTime-t)>.2)voice.currentTime=t
+    } else t=elapsed
+    if(t>=duration-.012){
+      t=duration;paint(true);pause();return
+    }
+    if(now-lastPaint>32){paint();lastPaint=now}
+    raf=requestAnimationFrame(tick)
+  }
+  function loadTrack(m,url,isMovie){
+    loading.delete(m)
+    m.onloadedmetadata=m.onerror=m.onended=null
+    m.pause();m.removeAttribute('src');m.load()
+    if(!url)return
+    loading.add(m)
+    const id=version
+    m.onloadedmetadata=()=>{
+      if(!active||version!==id)return
+      if(isMovie && !source.duration&&Number.isFinite(m.duration)){
+        duration=m.duration;seek.max=duration
+      }
+      if(t>0&&Math.abs(m.currentTime-t)>.03)m.currentTime=Math.min(t,m.duration)
+      loading.delete(m)
+    }
+    m.onerror=()=>fallback(isMovie,id)
+    m.onended=()=>{
+      if(!active||version!==id)return
+      if(isMovie||(!hasVideo&&Math.abs(duration-m.duration)<.3)){
+        t=duration;paint(true);pause()
+      }else if(!isMovie)started=performance.now()-t*1000
+    }
+    m.src=url
+    m.preload='auto'
+    m.load()
+  }
+  function fallback(isMovie,id){
+    if(!active||version!==id||!(isMovie?hasVideo:hasVoice))return
+    loading.delete(isMovie?movie:voice)
+    if(isMovie){
+      hasVideo=false;film.hidden=false;movie.hidden=true
+      name.lastElementChild.hidden=false
+      notice(text('videoError'))
+    }else{
+      hasVoice=false;showCC=true
+      notice(text('voiceError'))
+    }
+    started=performance.now()-t*1000
+    setSound();playerIcon();paint(true)
+  }
+  function stepMedia(){
+    const id=version
+    if(hasVoice){
+      meter??=sound.meter(voice)
+      voice.play().catch(e=>{if(e.name!=='AbortError')fallback(false,id)})
+    }
+    if(hasVideo)movie.play().catch(e=>{if(e.name!=='AbortError')fallback(true,id)})
+  }
+  function play(){
+    if(!active||playing||(gold&&!hasVoice))return
+    if(t>=duration-.02)seekTo(0)
+    playing=true
+    started=performance.now()-t*1000
+    avatar.setSpeaking(intro)
+    stepMedia()
+    playerIcon()
+    raf=requestAnimationFrame(tick)
+  }
+  function pause(){
+    playing=false
+    cancelAnimationFrame(raf)
+    movie.pause();voice.pause()
+    sound.score.stop()
+    avatar.setSpeaking(false)
+    avatar.setEnergy(null);energy=0
+    playerIcon()
+  }
+  function seekTo(value){
+    sound.score.stop()
+    t=Math.min(duration,Math.max(0,value))
+    if(hasVideo&&movie.readyState>=1)movie.currentTime=t
+    if(hasVoice&&voice.readyState>=1)voice.currentTime=Math.min(t,voice.duration)
+    started=performance.now()-t*1000
+    paint(true);playerIcon()
+  }
+  function setLanguage(reset=false){
+    if(!active)return
+    const running=playing
+    pause()
+    version++
+    const item=intro?welcome:films[index]
+    const previous=source
+    source=trackFor(intro?8:index,lang())
+    cues=source.cues||item.cues[lang()]
+    duration=source.duration??item.duration
+    hasVideo=!!source.video && !intro
+    hasVoice=!!source.voice
+    if(reset)t=0;else t=Math.min(translateTime(t,previous,source),duration)
+    loadTrack(movie,hasVideo?source.video:null,true);loadTrack(voice,source.voice,false)
+    setSound()
+    seek.max=duration
+    movie.hidden=!hasVideo;film.hidden=hasVideo
+    if(!intro&&!gold){
+      name.firstElementChild.textContent=String(index+1).padStart(2,'0')+'   /   '+item.title
+      el('benefit').textContent=benefitFor(item,lang())
+      name.lastElementChild.hidden=hasVideo
+      name.style.setProperty('--accent',item.color)
+    }
+    el('room').style.setProperty('--track',intro?'#9adcff':item.color)
+    el('toRack').hidden=intro
+    el('mapButton').hidden=intro||gold||item.id!=='ecosystem'||item.custom
+    playerIcon();paint(true)
+    if(running)play()
+  }
+  function layout(box){
+    const wrap=el('room')
+    const m=Math.min(1,box.w/1040)
+    for(const [k,v] of Object.entries({mx:box.x,my:box.y,mw:box.w,mh:box.h,cap:Math.max(13,19*m)})){
+      wrap.style.setProperty('--'+k,v+'px')
+    }
+  }
+  function showMap(){
+    // The diagram and the film share a playhead, including pauses and language changes.
+    if(!active||intro||films[index].id!=='ecosystem'||films[index].custom)return
+    const header=el('ecosystem').querySelector('.eco-index')
+    if(!el('ecoPlay')){
+      const button=document.createElement('button')
+      button.className='round';button.id='ecoPlay';button.onclick=toggle;header.append(button)
+    }
+    gold=true
+    name.hidden=caption.hidden=cinema.hidden=controls.hidden=true
+    el('game').hidden=false
+    sound.score.stop()
+    playerIcon()
+  }
+  function open(which,box,delay){
+    close();active=true;intro=which==='intro';gold=false;index=intro?0:which
+    cinema.hidden=intro;el('game').hidden=!intro
+    name.hidden=intro;bio.hidden=!intro;controls.hidden=false
+    layout(box);setLanguage(true)
+    document.body.classList.add('entering')
+    animation=window.setTimeout(()=>{
+      document.body.classList.remove('entering')
+      if(active&&!document.hidden)play()
+      else if(active)visibilityPause=true
+    },Math.min(690,delay*.75))
+  }
+  function close(){
+    window.clearTimeout(animation);document.body.classList.remove('entering')
+    if(!active)return
+    pause();active=false;version++
+    visibilityPause=false
+    loadTrack(movie,null,true);loadTrack(voice,null,false)
+    bio.hidden=name.hidden=caption.hidden=cinema.hidden=controls.hidden=true;el('game').hidden=false
+  }
+  function toggle(){playing?pause():play()}
+  el('play').onclick=toggle
+  el('cc').onclick=()=>{showCC=!showCC;playerIcon();paint(true)}
+  el('toRack').onclick=toRack
+  seek.oninput=()=>seekTo(+seek.value)
+  cinema.onclick=toggle
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){visibilityPause=playing;if(playing)pause()}
+    else if(active&&visibilityPause){visibilityPause=false;play()}
+  })
+  return {open,showMap,close,layout,toggle,setLanguage,setSound,skip:d=>seekTo(t+d),get active(){return active}}
+}

@@ -1,0 +1,23 @@
+.portrait #world{width:941px;height:1672px;--base:url(../assets/portrait.webp);--dark:url(../assets/portraitNight.webp)}
+.portrait #monitor{left:343px;top:760px;width:253px;height:151px}
+.portrait #lamp{left:18px;top:678px;width:177px;height:124px}
+.portrait #lamp::before{top:114px;left:-30px;width:102px;height:160px}
+.portrait #tea{left:841px;top:890px;width:90px;height:85px}
+.portrait #projector{left:174px;top:696px;width:142px;height:258px}
+.portrait #library{left:593px;top:768px;width:259px;height:174px;transform:rotate(-.8deg)}
+.portrait #plaque{font-size:13px;letter-spacing:1.6px}
+.portrait #deskCard{left:636px;top:952px;width:211px;height:105px}
+.portrait #console{left:57px;top:977px;width:244px;height:73px}
+.portrait #journal{left:330px;top:978px;width:286px;height:86px}
+.portrait #chair{left:822px;top:1113px;width:111px;height:98px}
+.portrait #drawer{left:17px;top:1294px;width:278px;height:112px}
+.portrait .front{background-size:338.49% 1492.86%;background-position:2.565% 82.95%}
+.portrait .front span{font-size:20px;top:42%}
+.portrait .robot{width:55%;height:49%;left:20%}
+.portrait #world::after{display:none}
+.portrait #brand small{line-height:1.4}
+.portrait #time{background:#08101d45;border-radius:25px;padding:6px 8px;backdrop-filter:blur(4px)}
+.portrait #drawer.awake .front{transform:translate3d(0,86%,40px) rotateX(-5deg)}
+.portrait[data-view=desk] :is(#enlarge,#openConsole){display:block}
+.portrait[data-view=rack] #library{transform:none}
+.portrait[data-view=audio] #console{transform:none}
