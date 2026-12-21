@@ -1,12 +1,13 @@
 export function createWeather(canvas) {
   const ctx=canvas.getContext('2d'), rand=Math.random
+  let frame=0,phone=false
   let portrait=false,w,h,glass,tea,dots=[],lights=[],previous=0,paused=false,wind=0,target=0,clock=0,boost=1
   const flake=document.createElement('canvas');flake.width=32;flake.height=32
   const f=flake.getContext('2d'), glow=f.createRadialGradient(16,16,0,16,16,16)
   for(const [k,a] of [[0,1],[.35,.92],[.57,.68],[.74,.23],[1,0]])glow.addColorStop(k,'rgba(230,244,255,'+a+')')
   f.fillStyle=glow;f.fillRect(0,0,32,32)
   function layout(isTall){
-    const phone=isTall&&document.body.classList.contains('phone')
+    phone=isTall&&document.body.classList.contains('phone')
     portrait=isTall;w=canvas.parentElement.offsetWidth
     h=phone?991:isTall?893:498
     canvas.width=w;canvas.height=h;canvas.style.height=h+'px'
@@ -41,7 +42,7 @@ export function createWeather(canvas) {
       ctx.lineWidth=1.25+(i%8)*.67
       ctx.globalAlpha=(.032+Math.sin(t*1.65+seed)*.012)*(i%5===0?1.9:1)
       ctx.beginPath()
-      for(let j=0;j<=145;j+=3){
+      for(let j=0;j<=145;j+=(phone?6:3)){
         const d=j/145,u=t*1.25-j*.043
         const x=(stream-1)*13+Math.sin(u*1.71+seed+i*.013)*(6+d*10)+Math.sin(u*.66+seed)*d*15+Math.cos(i*2.51)*(3+d*7)-d*6
         ctx.lineTo(x,-j+1)
@@ -72,12 +73,22 @@ export function createWeather(canvas) {
     steam(clock)
   }
   function tick(now){
-    if(!document.hidden&&!paused&&now-previous>32){
+    frame=0
+    if(document.hidden||paused)return
+    if(now-previous>32){
       draw(Math.min(.06,(now-previous)/1000));previous=now
     }
-    requestAnimationFrame(tick)
+    frame=requestAnimationFrame(tick)
   }
+  function sync(){
+    if(paused||document.hidden){
+      cancelAnimationFrame(frame);frame=0
+    }else if(!frame){
+      previous=performance.now();frame=requestAnimationFrame(tick)
+    }
+  }
+  document.addEventListener('visibilitychange',sync)
   window.addEventListener('pointermove',e=>{target=(e.clientX/innerWidth-.5)*6},{passive:true})
-  requestAnimationFrame(tick)
-  return {layout,pause:v=>{paused=v},quiet:v=>{boost=v?.64:1}}
+  sync()
+  return {layout,pause(v){paused=v;sync()},quiet:v=>{boost=v?.64:1}}
 }

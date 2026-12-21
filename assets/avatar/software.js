@@ -1,4 +1,4 @@
-import {STRIDE, min, max, abs, pow, sin, cos, clamp, mix, randomSource} from './figure.js';
+import {STRIDE, min, max, abs, pow, sin, cos, clamp, mix, randomSource} from './rig.js';
 
 // Shared animated mesh, orthographic-to-perspective projection and a depth buffer
 // for browsers without WebGL2. Only the lighting approximation is simplified.

@@ -11,7 +11,7 @@ export function createSound(initialVolume, initialMute, onChange) {
     if(room)room.gain.setTargetAtTime(airLevel,ctx.currentTime,view==='tea' ? .8 : .05)
     if(music)music.select(muted?'off':view)
   }
-  function unlock(){
+  function unlock(changingScene=false){
     if(!window.AudioContext) return
     if(!ctx){
       ctx=new AudioContext()
@@ -32,7 +32,11 @@ export function createSound(initialVolume, initialMute, onChange) {
       lfo.frequency.value=.078; lfoLevel.gain.value=74
       lfo.connect(lfoLevel).connect(lp.frequency);lfo.start()
       music=createMusic(ctx,out)
-      setScene(scene)
+      if(changingScene){
+        // The tap is heading straight into narration, the game or tea.
+        // Keep audio unlocked, but don't fetch the desk track on pointerdown.
+        setTimeout(()=>{if(scene==='desk')setScene(scene)},350)
+      }else setScene(scene)
       onChange?.(level,muted)
     }
     if((ctx.state==='suspended'||ctx.state==='interrupted')&&!document.hidden)ctx.resume().catch(()=>{})

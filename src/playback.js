@@ -204,9 +204,20 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     playerIcon();paint(true)
     if(running)play()
   }
-  function layout(box){
+  function layout(box,repaint=true){
     const wrap=el('room')
     const m=Math.min(1,box.w/1040)
+    // Keep the 1440 × 900 drawing coordinates, rasterize only the pixels
+    // that a phone can show and redraw paused frames on rotation.
+    if(!intro){
+      const pixels=Math.max(box.w/8,box.h/5)*(window.devicePixelRatio||1)
+      const unit=document.body.classList.contains('phone')?Math.min(180,Math.max(100,Math.ceil(pixels))):180
+      if(film.width!==unit*8){
+        film.width=unit*8;film.height=unit*5
+        ctx.setTransform(unit/180,0,0,unit/180,0,0)
+        if(repaint&&active)paint(true)
+      }
+    }
     for(const [k,v] of Object.entries({mx:box.x,my:box.y,mw:box.w,mh:box.h,cap:Math.max(13,19*m)})){
       wrap.style.setProperty('--'+k,v+'px')
     }
@@ -229,7 +240,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     close();active=true;intro=which==='intro';gold=false;index=intro?0:which
     cinema.hidden=intro;el('game').hidden=!intro
     name.hidden=intro;bio.hidden=!intro;controls.hidden=false
-    layout(box);setLanguage(true)
+    layout(box,false);setLanguage(true)
     document.body.classList.add('entering')
     animation=window.setTimeout(()=>{
       document.body.classList.remove('entering')

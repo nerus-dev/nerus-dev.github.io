@@ -8,6 +8,7 @@
   <meta name="description" content="Suren Shaboyan · Interactive workspace. Business, CRM, automation and digital products in a winter studio.">
   <title>Suren Shaboyan · Workspace</title>
   <link rel="icon" type="image/svg+xml" href="assets/sign.svg">
+  <link rel="preload" as="image" href="assets/handset-first.webp" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="high">
   <link rel="stylesheet" href="src/scene.css">
   <link rel="stylesheet" href="src/washer.css">
   <link rel="stylesheet" href="src/closeups.css">
@@ -17,6 +18,18 @@
   <link rel="stylesheet" href="src/ecosystem.css">
   <link rel="stylesheet" href="src/tea.css">
   <link rel="stylesheet" href="src/phone.css">
+  <link rel="modulepreload" href="src/main.js">
+  <link rel="modulepreload" href="src/hologram.js">
+  <link rel="modulepreload" href="src/runner.js">
+  <link rel="modulepreload" href="src/catalog.js">
+  <link rel="modulepreload" href="src/films.js">
+  <link rel="modulepreload" href="src/content.js">
+  <link rel="modulepreload" href="src/narration.js">
+  <link rel="modulepreload" href="assets/avatar/rig.js">
+  <link rel="modulepreload" href="src/washer-art.js">
+  <link rel="modulepreload" href="src/score.js">
+  <link rel="modulepreload" href="src/music.js">
+  <link rel="preload" as="image" type="image/avif" href="assets/handset.avif" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="low">
 </head>
 <body data-view="desk">
   <main id="room" data-label="room">
@@ -24,7 +37,10 @@
       <div id="photo" class="layer"></div>
       <div id="night" class="layer"></div>
       <div id="windowCrew" hidden>
-        <img id="robotParts" src="assets/robot.webp" alt="" hidden>
+        <picture hidden>
+          <source media="(pointer:coarse) and (max-width:700px), (pointer:coarse) and (max-height:560px) and (max-width:1040px)" srcset="assets/robot-phone.webp">
+          <img id="robotParts" src="assets/robot.webp" fetchpriority="low" alt="" hidden>
+        </picture>
         <button id="washer" type="button" data-label="washer" aria-describedby="quip">
           <span class="gantry" aria-hidden="true"><canvas width="816" height="690"></canvas></span>
         </button>
@@ -145,7 +161,7 @@
     <dialog id="qrCard" aria-labelledby="qrName" aria-describedby="scanHelp">
       <button class="round" data-label="close" data-icon="close" autofocus></button>
       <h2 id="qrName" data-text="name"></h2>
-      <img src="assets/contact.svg" alt="QR">
+      <img loading="lazy" src="assets/contact.svg" alt="QR">
       <p id="scanHelp" data-text="scan"></p>
     </dialog>
     <section id="ecosystem" data-label="gold" hidden></section>

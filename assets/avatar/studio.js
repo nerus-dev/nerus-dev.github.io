@@ -1,4 +1,4 @@
-import {STRIDE, joint} from './figure.js'
+import {STRIDE, joint} from './rig.js'
 
 // Binary-preserving transport for both the existing JSON-only asset route and file://.
 export const portraitSource={url:'./assets/avatar/portrait-v16.json'}
@@ -102,6 +102,10 @@ export function studioMesh(scene,atlas){
     for(const n of p.indices)indices[index++]=base+n
     base+=p.positions.length/3
   }
+  return {vertices,indices,uv,atlas,...bindGaze(scene,eyes,vertices,firstEye)}
+}
+
+export function bindGaze(scene,eyes,vertices,firstEye){
   const weights=new Float32Array(4)
   const eyeData=vertices.subarray(firstEye*STRIDE,(firstEye+eyes.positions.length/3)*STRIDE)
   function animate(t){
@@ -116,7 +120,28 @@ export function studioMesh(scene,atlas){
       eyeData[i]=pos*100;eyeData[i+3]=normal
     }
   }
-  return {vertices,indices,uv,atlas,animate,eyeData,weights}
+  return {animate,eyeData,weights}
+}
+
+export function fromBase64(text){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(text)
+  const binary=atob(text),bytes=new Uint8Array(binary.length)
+  for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
+  return bytes
+}
+
+export async function textureImage(bytes,type){
+  const blob=new Blob([bytes],{type})
+  if(typeof createImageBitmap==='function'){
+    try{return await createImageBitmap(blob)}catch{}
+  }
+  // Older mobile engines can decode WebP in an image but not an ImageBitmap.
+  const src=URL.createObjectURL(blob),image=new Image()
+  try{
+    image.src=src
+    await image.decode()
+    return image
+  }finally{URL.revokeObjectURL(src)}
 }
 
 export async function loadStudio(signal){
@@ -126,15 +151,7 @@ export async function loadStudio(signal){
     if(!response.ok)throw Error('Portrait unavailable')
     source=await response.json()
   }
-  let bytes
-  if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(source.glb)
-  else {
-    // Avoid a multi-million-element intermediate array on older mobile browsers.
-    const binary=atob(source.glb)
-    bytes=new Uint8Array(binary.length)
-    for(let i=0;i<bytes.length;i++)bytes[i]=binary.charCodeAt(i)
-  }
-  const scene=decodeStudio(bytes)
-  const atlas=await createImageBitmap(new Blob([scene.png],{type:'image/png'}))
+  const scene=decodeStudio(fromBase64(source.glb))
+  const atlas=await textureImage(scene.png,'image/png')
   return studioMesh(scene,atlas)
 }

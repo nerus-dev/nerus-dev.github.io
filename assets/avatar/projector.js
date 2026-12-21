@@ -1,4 +1,4 @@
-import {STRIDE, joint} from './figure.js';
+import {STRIDE, joint} from './rig.js';
 
 const projection = `
 uniform float uAspect;
@@ -228,7 +228,7 @@ function program(gl,vs,fs) {
     use(pose,matrices,isStudio=false){
       gl.useProgram(p);
       gl.uniform1i(studio,isStudio);
-      gl.uniform1f(aspect,gl.drawingBufferWidth/gl.drawingBufferHeight);
+      gl.uniform1f(aspect,pose.aspect??gl.drawingBufferWidth/gl.drawingBufferHeight);
       gl.uniform2f(camera,pose.center??90.5,pose.span??99.5);
       gl.uniform1f(height,gl.drawingBufferHeight);
       gl.uniform1f(time,pose.reduce?0:pose.time);

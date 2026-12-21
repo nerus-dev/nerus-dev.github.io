@@ -1,14 +1,14 @@
-import {figure} from '../assets/avatar/figure.js';
 import {initialPose, advance, matrices} from '../assets/avatar/pose.js';
 import {projector} from '../assets/avatar/projector.js';
 import {software} from '../assets/avatar/software.js';
 import {loadStudio} from '../assets/avatar/studio.js';
+import {loadMobile} from '../assets/avatar/mobile.js';
 
 /**
  * Mount a self-contained, transparent 3D projection. The host owns positioning,
  * interaction and narration. See docs/avatar.md for the local mesh interface.
  */
-export function createHologram(container) {
+export function createHologram(container,mobile=false) {
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const pose=initialPose(motion.matches);
   const controller=new AbortController();
@@ -16,6 +16,8 @@ export function createHologram(container) {
   let disposed=false,paused=false,visible=true;
   let raf=0, then=0, dirty=true;
   const delayed=new Set();
+  let desk,profile,loading=false;
+  let fixedSurface=false;
 
   function surface() {
     const c=document.createElement('canvas');
@@ -55,10 +57,24 @@ export function createHologram(container) {
   }
   function measure() {
     if(disposed) return;
+    const density=Math.max(hardware?1.38:1.16,Math.min(mobile&&hardware?3:2,window.devicePixelRatio||1));
+    if(mobile&&hardware){
+      // WebKit can lose the composited layer after resizing a live WebGL
+      // canvas. Size it once for the closer view and let CSS scale the desk.
+      const aspect=container.clientWidth/Math.max(1,container.clientHeight)
+      if(pose.aspect!==aspect){pose.aspect=aspect;redraw()}
+      if(!fixedSurface){
+        const long=Math.max(innerWidth,innerHeight),short=Math.min(innerWidth,innerHeight)
+        const target=Math.max(180,Math.max(long*.34,short-110)*.885)
+        canvas.height=Math.min(980,Math.round(target*density))
+        canvas.width=Math.round(canvas.height*.62)
+        fixedSurface=true
+      }
+      return
+    }
     const box=container.getBoundingClientRect();
     const aspect=box.height>0 ? box.width/box.height : .59;
     const target=Math.max(120,box.height||container.clientHeight||245);
-    const density=Math.max(hardware?1.38:1.16,Math.min(2,window.devicePixelRatio||1));
     const cap=hardware?(pose.focused?1120:600):(pose.focused?752:388);
     const h=Math.min(cap,Math.round(target*density)),w=Math.round(h*Math.max(.12,Math.min(2,aspect)));
     if(canvas.height!==h||canvas.width!==w) {
@@ -67,7 +83,7 @@ export function createHologram(container) {
       redraw();
     }
   }
-  function active(){ return !disposed && !document.hidden && visible; }
+  function active(){ return !disposed && !document.hidden && visible && mesh.indices.length>0; }
   function schedule(){
     if(active()&&!raf&&(dirty||(!paused&&!pose.reduce))) raf=window.requestAnimationFrame(frame);
   }
@@ -102,6 +118,7 @@ export function createHologram(container) {
     }
   }
   function resizeFollowingTransition() {
+    if(mobile&&hardware)return;
     for(const timer of delayed) window.clearTimeout(timer);
     delayed.clear();
     for (const ms of [350,900,1600]) {
@@ -123,6 +140,30 @@ export function createHologram(container) {
   visibility?.observe(container);
   measure();
   redraw();
+  function display(model,detail){
+    if(mesh===model)return;
+    engine.upload(model);
+    mesh=model;
+    container.dataset.portrait=model.atlas?'16':container.dataset.avatarSrc?'custom':'fallback';
+    container.dataset.detail=detail;
+    measure();
+    redraw();
+  }
+  async function selectDetail(){
+    if(!desk||disposed)return;
+    if(!pose.focused)return display(desk,'desk');
+    if(profile)return display(profile,'profile');
+    if(loading)return;
+    loading=true;
+    try{
+      const model=await loadMobile('profile',controller.signal);
+      if(disposed){model.atlas.close?.();return}
+      profile=model;
+      if(pose.focused)display(profile,'profile');
+    }catch(error){
+      if(!disposed)console.warn('Keeping the desk portrait.',error);
+    }finally{loading=false}
+  }
   async function mount(){
     let model;
     if(container.dataset.avatarSrc){
@@ -131,26 +172,36 @@ export function createHologram(container) {
         model=await loadPortrait(container.dataset.avatarSrc,controller.signal);
       }catch(error){if(!disposed)console.warn('Custom portrait unavailable.',error)}
     }
+    if(!model&&mobile&&!disposed){
+      try{
+        const model=await loadMobile('desk',controller.signal);
+        if(disposed){model.atlas.close?.();return}
+        desk=model;
+        display(desk,'desk');
+        if(pose.focused)selectDetail();
+        return;
+      }catch(error){
+        if(!disposed)console.warn('Mobile projection unavailable.',error);
+      }
+    }
     if(!model&&!disposed){
       try{ model=await loadStudio(controller.signal); }
       catch(error){
         if(disposed)return;
         console.warn('Using the fallback portrait.',error);
+        const {figure}=await import('../assets/avatar/figure.js');
         model=figure();
       }
     }
-    if(disposed){model?.atlas?.close();return}
-    engine.upload(model);
-    mesh=model;
-    container.dataset.portrait=model.atlas?'16':container.dataset.avatarSrc?'custom':'fallback';
-    measure();
-    redraw();
+    if(disposed){model?.atlas?.close?.();return}
+    display(model,'original');
   }
   mount();
   return {
     setFocused(value){
       if(pose.focused===!!value) return;
       pose.focused=!!value;
+      selectDetail();
       if(!pose.focused) pose.speaking=false;
       resizeFollowingTransition();
       measure();
@@ -183,7 +234,8 @@ export function createHologram(container) {
       visibility?.disconnect();
       bounds?.disconnect();
       engine.destroy();
-      mesh.atlas?.close();
+      for(const model of new Set([mesh,desk,profile]))model?.atlas?.close?.();
+      desk=profile=null;
       canvas.remove();
       mesh=null;
     }

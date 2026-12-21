@@ -15,7 +15,7 @@ const lines=[
 export function createWasher(root,getLang){
   const button=root.querySelector('button'),image=root.querySelector('img')
   const bubble=root.querySelector('#quip')
-  let draw,visible=false,moving=false,frame=0,last=0,timeout
+  let draw,visible=false,moving=false,covered=false,frame=0,last=0,timeout
   let index=-1,untilLine=2.6,wind=0,stroke=0,gaze=0
   let anchor=0,limit=0,scaleY=1,beside=false
   function align(){
@@ -54,6 +54,10 @@ export function createWasher(root,getLang){
   }
   function sync(){
     root.hidden=!visible||!draw
+    if(covered&&moving&&!root.hidden&&!document.hidden){
+      cancelAnimationFrame(frame);frame=0
+      return
+    }
     if(root.hidden||document.hidden||!moving){
       cancelAnimationFrame(frame);frame=0
       hide()
@@ -76,6 +80,9 @@ export function createWasher(root,getLang){
     menu(open){
       if(open)clearTimeout(timeout)
       else translate()
+      const next=open&&document.body.classList.contains('phone')
+      // A manually requested line stays visible in reduced-motion mode.
+      if(covered!==next){covered=next;if(moving)sync()}
     },
     state(show,animate){
       if(visible===show&&moving===animate)return

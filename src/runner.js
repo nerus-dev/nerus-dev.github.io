@@ -533,18 +533,16 @@ const BASE_SPEED = 122, MAX_SPEED = 195
 
 export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGame } = {}) {
   const sketch = layer(), output = canvas.getContext('2d', { alpha: false })
-  canvas.width = W * 4
-  canvas.height = H * 4
-  output.imageSmoothingEnabled = false
-  const heavens = sky(), midnight = sky(true)
+  const heavens = sky()
+  let midnight
   const planes = [[ridge(), 0.03], [city(false), 0.09], [city(true), 0.2],
     [parapet(), 0.42], [roof(), 1, FLOOR]]
   const poses = {}
-  for (const pose of ['run', 'rise', 'jump', 'fall', 'hit', 'idle']) {
-    poses[pose] = Array.from({ length: 8 }, (_, i) => raptor(i, pose))
+  function sprite(pose,frame) {
+    const frames = poses[pose] ??= []
+    const name = pose === 'blink' ? 'run' : pose === 'rest' ? 'idle' : pose
+    return frames[frame] ??= raptor(frame,name,name !== pose)
   }
-  poses.blink = Array.from({ length: 8 }, (_, i) => raptor(i, 'run', true))
-  poses.rest = Array.from({ length: 8 }, (_, i) => raptor(i, 'idle', true))
   const vents = [vent(0), vent(1), vent(2)]
   const rand = randomSource(4501)
   const snow = Array.from({ length: 92 }, () => ({
@@ -573,6 +571,12 @@ export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGa
   }
   function reset(next) {
     mode = next
+    // The demo is already rendered at 360 × 225. Only enlarge the output
+    // buffer when the game fills the screen or the desktop view needs it.
+    const scale = next === 'demo' && document.body.classList.contains('phone') ? 1 : 4
+    canvas.width = W * scale
+    canvas.height = H * scale
+    output.imageSmoothingEnabled = false
     score = 0
     pointTime = -1
     gotRecord = false
@@ -681,7 +685,7 @@ export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGa
     if (dusk < 1) c.drawImage(heavens, 0, 0)
     if (dusk > 0) {
       c.globalAlpha = dusk * dusk * (3 - 2 * dusk)
-      c.drawImage(midnight, 0, 0)
+      c.drawImage(midnight ??= sky(true), 0, 0)
     }
     for (let i = 0; i < 7; i++) {
       c.globalAlpha = (Math.sin(clock * 2.2 + i * 1.7) + 1) * 0.44
@@ -710,7 +714,7 @@ export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGa
       : mode === 'hit' ? 'hit' : vy > 135 ? 'rise' : vy < -135 ? 'fall'
       : height > 0 ? 'jump' : blink ? 'blink' : 'run'
     const frame = Math.floor(mode === 'ready' ? clock * 4 : dist / 5.5) % 8
-    c.drawImage(poses[pose][frame], HERO - 46, FLOOR - 51 - round(height))
+    c.drawImage(sprite(pose,frame), HERO - 46, FLOOR - 51 - round(height))
     if (mode === 'hit') {
       for (let i = 0; i < 3; i++) {
         const angle = clock * 4 + i * tau / 3

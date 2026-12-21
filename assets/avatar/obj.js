@@ -1,4 +1,4 @@
-import {STRIDE, clamp, joint, abs, min, max} from './figure.js';
+import {STRIDE, clamp, joint, abs, min, max} from './rig.js';
 
 const fileLimit=12*1024*1024;
 const pointLimit=120000;

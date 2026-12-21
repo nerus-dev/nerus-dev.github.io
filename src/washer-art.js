@@ -155,12 +155,12 @@ function haze(c,rnd){
   c.restore()
 }
 // The blade removes condensation on its downstroke. The pane fogs up on the return.
-function glass(){
+function glass(ratio){
   const mist=cache(36,-210,108,177,haze)
   const layer=document.createElement('canvas')
-  layer.width=324;layer.height=531
+  layer.width=108*ratio;layer.height=177*ratio
   const g=layer.getContext('2d')
-  g.setTransform(3,0,0,3,-108,630)
+  g.setTransform(ratio,0,0,ratio,-36*ratio,210*ratio)
   return (c,phase,x,y)=>{
     g.clearRect(36,-210,108,177);mist(g)
     g.save();g.globalCompositeOperation='destination-out'
@@ -183,16 +183,19 @@ function glass(){
 }
 export function painter(canvas,image){
   const c=canvas.getContext('2d')
-  c.setTransform(3,0,0,3,384,630)
+  const scale=image.naturalWidth/1254
+  const ratio=scale<1?1:3
+  canvas.width=272*ratio;canvas.height=230*ratio
+  c.setTransform(ratio,0,0,ratio,128*ratio,210*ratio)
   c.lineCap=c.lineJoin='round'
   const stage=cache(-111,-50,234,68,platform),wrap=cache(-44,-95,87,39,collar)
   const puff=cache(-14,-14,28,28,pom),tail=cache(-16,-5,32,51,scarf)
-  const tool=cache(-34,-8,68,55,blade),pane=glass()
+  const tool=cache(-34,-8,68,55,blade),pane=glass(ratio)
   const head=cache(-70,-84,130,123,(g,rnd)=>{
-    g.drawImage(image,194,8,862,586,-50,-34,100,68)
+    g.drawImage(image,194*scale,8*scale,862*scale,586*scale,-50,-34,100,68)
     hat(g,rnd)
   })
-  const torso=cache(-48,-89,88,71,g=>g.drawImage(image,46,638,700,566,-47,-87,82,67))
+  const torso=cache(-48,-89,88,71,g=>g.drawImage(image,46*scale,638*scale,700*scale,566*scale,-47,-87,82,67))
   return (time,wind,gaze)=>{
     c.clearRect(-128,-210,272,230)
     const phase=(time*1.93+.52)%(PI*2)

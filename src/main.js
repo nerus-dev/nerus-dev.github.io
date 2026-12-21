@@ -38,7 +38,7 @@ const runner=createRunner($('runner'),{lang,sound:sound.play,describeGame(mode,p
   $('phoneScore').textContent=points
 }})
 if(profile.avatar)$('avatar').dataset.avatarSrc=profile.avatar
-const avatar=createHologram($('avatar'))
+const avatar=createHologram($('avatar'),handset.matches)
 const player=createPlayer({lang:()=>lang,sound,avatar,notice,toRack:()=>enter('rack')})
 const tapeEdges=[174,327,481,630,779,931,1081,1231,1380]
 for(let i=0;i<films.length;i++){
@@ -113,6 +113,7 @@ function lampStatus(){
   aria('lamp',on?'lightOff':'lightOn')
 }
 function toggleLight(){
+  document.body.classList.add('has-night')
   document.body.classList.toggle('night')
   sound.play('lamp')
   lampStatus()
@@ -150,6 +151,7 @@ function toggleMenu(on=$('languages').hidden){
   $('languages').hidden=!on;$('langMenu').setAttribute('aria-expanded',String(on))
   $('langShield').hidden=!on||!handset.matches
   washer.menu(on)
+  if(handset.matches)syncScene()
 }
 function switchLanguage(next){
   if(!(next in languages))return
@@ -166,16 +168,20 @@ function updateFull(){
   $('fullscreen').innerHTML=icon(full?'small':'full')
   aria('fullscreen',full?'exitFull':'full')
 }
-function updateMotion(){
-  const still=!motion
-  document.body.classList.toggle('paused',still)
+function syncScene(){
+  const covered=handset.matches&&(!pointers.hidden||!$('languages').hidden)
+  const still=!motion||covered
   runner.setPaused(active!=='game'&&(still||active!=='desk'))
-  weather.pause(still||reduced.matches||!['desk','tea','profile','rack','arad','audio'].includes(active))
-  avatar.setPaused((still&&active!=='profile')||!['desk','profile'].includes(active))
-  camera.pause(still)
+  weather.pause(still||reduced.matches||!(handset.matches?['desk','profile']:['desk','tea','profile','rack','arad','audio']).includes(active))
+  avatar.setPaused(covered||(still&&active!=='profile')||!['desk','profile'].includes(active))
+}
+function updateMotion(){
+  document.body.classList.toggle('paused',!motion)
+  syncScene()
+  camera.pause(!motion)
   updateWasher()
-  $('motion').innerHTML=icon(still?'play':'pause')
-  aria('motion',still?'resumeMotion':'autoMotion')
+  $('motion').innerHTML=icon(motion?'pause':'play')
+  aria('motion',motion?'autoMotion':'resumeMotion')
 }
 function updateWasher(){
   washer.layout(camera.portrait,camera.deskFrame,$('hud').getBoundingClientRect().bottom,handset.matches?0:$('time').getBoundingClientRect().bottom)
@@ -219,6 +225,7 @@ function enter(view,index=-1){
   hideTip();toggleMenu(false);showHints(false)
   $('notice').classList.remove('show')
   document.body.dataset.view=view
+  if(view==='arad'||view==='tea')document.body.classList.add('has-'+view)
   phone.show(view)
   $('brand').hidden=$('time').hidden=$('guide').hidden=!base
   $('back').hidden=base
@@ -272,6 +279,7 @@ function showHints(on){
   pointers.replaceChildren()
   pointers.hidden=!on
   world.inert=on&&handset.matches
+  syncScene()
   updateWasher()
   $('explore').setAttribute('aria-expanded',String(on))
   $('explore').querySelector('span').textContent=tr(handset.matches?(on?'close':'menu'):(on?'hideHelp':'help'))
@@ -430,7 +438,7 @@ function keys(e){
 }
 document.addEventListener('keydown',keys)
 document.addEventListener('pointerdown',e=>{
-  if(!e.target.closest('#mute'))sound.unlock()
+  if(!e.target.closest('#mute'))sound.unlock(handset.matches&&!!e.target.closest('#projector,#game,#tea'))
   if(!e.target.closest('#locale'))toggleMenu(false)
   if(!pointers.hidden&&!e.target.closest('button,#pointers')&&!handset.matches)showHints(false)
 },true)

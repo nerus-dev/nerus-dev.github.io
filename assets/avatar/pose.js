@@ -1,4 +1,4 @@
-import { sin, cos, abs, exp, clamp, mix, joint } from './figure.js';
+import { sin, cos, abs, exp, clamp, mix, joint } from './rig.js';
 
 // Column-major matrices, with the parent transform applied to a rotation about
 // an anatomical pivot. All joint pivots refer to the neutral mesh.

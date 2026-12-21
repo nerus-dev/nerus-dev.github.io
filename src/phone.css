@@ -1,4 +1,40 @@
 /* Phone UI is independent of the photographic camera transform. */
+/* Select the right assets before JS measures the stage. Prevent speculative
+   downloads of the desktop painting or scenes behind the desk. */
+@media (pointer:coarse) and (max-width:700px), (pointer:coarse) and (max-height:560px) and (max-width:1040px){
+  #room{--draft:url(../assets/atelier-first.webp)}
+  @media (max-aspect-ratio:108/100){
+    #room{--draft:url(../assets/handset-first.webp)}
+  }
+  /* Cover the first paint while the camera takes its measurements. */
+  body:not(.ready) #room > *{visibility:hidden}
+  body:not(.ready) #room::before{content:"";position:absolute;inset:0;background:var(--draft) center 25%/cover no-repeat}
+  @media (max-aspect-ratio:108/100){
+    body:not(.ready) #room::before{
+      background-size:100% clamp(min(177.54vw,118.38vh),100vh,203.88vw);
+      background-size:100% clamp(min(177.54vw,118.38dvh),100dvh,203.88vw)
+    }
+    @media (max-aspect-ratio:49/100){
+      body:not(.ready) #room::before{background-position:center}
+    }
+  }
+  .phone #world{background:var(--draft) center/100% 100% no-repeat}
+  .phone #world::before,.phone #world::after{background-image:var(--base),var(--draft)}
+  body:not(.ready) #world{--base:none;--dark:none}
+  body:not(.ready) :is(.prop,.rack-frame,.well,#quiet,.robot .head,.robot .arm,.robot .chest){background-image:none}
+  .prop{background-image:url(../assets/props-phone.webp)}
+  .rack-frame,.tape:not(.gilded){background-image:url(../assets/rack-phone.webp)}
+}
+.phone.ready:not(.portrait) #world{--base:url(../assets/atelier-phone.webp)}
+@supports (background-image:image-set(url("data:,") type("image/avif"))){
+  .phone.portrait #world{
+    --base:image-set(url(../assets/handset.avif) type("image/avif"),url(../assets/handset.webp) type("image/webp"))
+  }
+}
+.phone:not(.has-night) #night,.phone:not(.has-tea) #quiet,
+.phone:not(.has-arad) :is(.well,.robot .head,.robot .arm,.robot .chest){background-image:none}
+.phone.has-arad .robot :is(.head,.chest,.arm){background-image:url(../assets/robot.webp),url(../assets/robot-phone.webp)}
+
 body.phone {
   --edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));
   --cap-top:max(12px,env(safe-area-inset-top));
