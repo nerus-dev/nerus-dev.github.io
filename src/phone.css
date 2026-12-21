@@ -2,9 +2,9 @@
 /* Select the right assets before JS measures the stage. Prevent speculative
    downloads of the desktop painting or scenes behind the desk. */
 @media (pointer:coarse) and (max-width:700px), (pointer:coarse) and (max-height:560px) and (max-width:1040px){
-  #room{--draft:url(../assets/atelier-first.webp)}
+  #room{--draft:url(../assets/wide-studio.webp)}
   @media (max-aspect-ratio:108/100){
-    #room{--draft:url(../assets/handset-first.webp)}
+    #room{--draft:url(../assets/turntable.webp)}
   }
   /* Cover the first paint while the camera takes its measurements. */
   body:not(.ready) #room > *{visibility:hidden}
@@ -18,18 +18,10 @@
       body:not(.ready) #room::before{background-position:center}
     }
   }
-  .phone #world{background:var(--draft) center/100% 100% no-repeat}
-  .phone #world::before,.phone #world::after{background-image:var(--base),var(--draft)}
   body:not(.ready) #world{--base:none;--dark:none}
   body:not(.ready) :is(.prop,.rack-frame,.well,#quiet,.robot .head,.robot .arm,.robot .chest){background-image:none}
   .prop{background-image:url(../assets/props-phone.webp)}
   .rack-frame,.tape:not(.gilded){background-image:url(../assets/rack-phone.webp)}
-}
-.phone.ready:not(.portrait) #world{--base:url(../assets/atelier-phone.webp)}
-@supports (background-image:image-set(url("data:,") type("image/avif"))){
-  .phone.portrait #world{
-    --base:image-set(url(../assets/handset.avif) type("image/avif"),url(../assets/handset.webp) type("image/webp"))
-  }
 }
 .phone:not(.has-night) #night,.phone:not(.has-tea) #quiet,
 .phone:not(.has-arad) :is(.well,.robot .head,.robot .arm,.robot .chest){background-image:none}
@@ -93,19 +85,6 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
   background:linear-gradient(180deg,#050d1ac7,#0b1220aa 55%,#0e0c0bf2);backdrop-filter:blur(15px);
   padding:var(--header) var(--edge) var(--base-pad);scroll-padding:var(--header) 0 var(--base-pad)
 }
-.phone #pointers{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-content:safe center;
-  padding-bottom:calc(var(--base-pad) + var(--hit) + 18px);background:#060e1de6
-}
-.phone #pointers button{
-  position:relative;transform:none;gap:9px;flex-direction:column;background:linear-gradient(145deg,#273347bf,#101c2be0);
-  min-height:calc(var(--hit) + 29px);padding:13px 4px;border-radius:19px;letter-spacing:0;
-  white-space:normal;overflow-wrap:anywhere;font-size:var(--control);line-height:1.23;color:#fff5e5;
-  border-color:#ebd2a436;box-shadow:inset 0 1px #ffffff0c;text-wrap:balance
-}
-.phone #pointers button::before{display:none}
-.phone #pointers button svg:first-child{width:28px;height:28px;color:var(--honey);flex:none}
-.phone #pointers button:active{border-color:#f8ca7c}
 .phone #langShield{position:fixed;inset:0;background:#020916bd;backdrop-filter:blur(9px);z-index:16}
 .phone #languages,.phone .inlay{
   padding:18px;border-radius:26px;border:var(--rim);background:var(--sheet);color:#fff7e8;
@@ -206,41 +185,9 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
 .phone .links .qr::after{content:attr(aria-label);line-height:1.3;text-align:left}
 .phone #qrCard h2{margin:0 60px 24px 0;min-height:52px;font-size:var(--title)}
 .phone #qrCard img{width:min(100%,65vh)}
-/* Movie, introduction and game */
 #reading{display:contents}
-.phone:is([data-view=film],[data-view=profile]) #reading{
-  display:block;position:absolute;z-index:7;top:var(--read-top);bottom:calc(var(--base-pad) + 126px);
-  left:0;right:0;padding:14px calc(var(--edge) + 7px) 20px;overflow-y:auto;overscroll-behavior:contain;
-  background:linear-gradient(180deg,#08111dec,#060d19 88%);border-top:1px solid #a9d5ff25
-}
-.phone #reading :is(#projectName,#caption,#bio){position:static;transform:none;width:auto;max-height:none;text-align:left}
-.phone #reading #projectName{font-size:var(--text);flex-wrap:wrap;gap:8px;letter-spacing:.02em}
-.phone #reading #projectName span{white-space:normal}
-.phone #reading #projectName span:last-child{font-size:16px;color:#e3d4bd}
-.phone #reading #benefit{width:100%;order:3;font-size:var(--text);line-height:1.34;text-align:left}
-.phone #reading #bio{display:grid;grid-template-columns:1fr 19%;align-items:center;gap:8px}
-.phone #reading #bio .channel{display:none}
-.phone #reading #bio h1{font-size:var(--title);margin:0;white-space:normal;line-height:1.2}
-.phone #reading #bio #wave{grid-row:1;grid-column:2;height:30px;width:100%}
-.phone #reading #bio :is(.role,.motto){font-size:var(--text);line-height:1.3;grid-column:1/-1;margin:0}
-.phone #reading #caption{font-size:var(--text);line-height:1.43;border-top:1px solid #f8dcab40;margin-top:12px;padding-top:12px;color:#fff}
-.phone:is([data-view=film],[data-view=profile]) #transport{
-  left:0;right:0;top:auto;bottom:0;width:auto;height:calc(var(--base-pad) + 126px);
-  padding:0 var(--edge) var(--base-pad);background:#060d19;border-radius:0;justify-content:space-between
-}
-.phone #seek{height:56px;background-size:100% 6px}
-.phone #seek::-webkit-slider-thumb{width:26px;height:26px;transform:none}
-.phone #seek::-moz-range-thumb{width:26px;height:26px}
-.phone #transport .ctl{gap:12px;justify-content:space-between}
-.phone .ctl .filler{display:none}
-.phone #transport button,.phone #ecoPlay{width:var(--hit);height:var(--hit);min-width:var(--hit);border:var(--rim);background:var(--glass)}
-.phone #transport button i,.phone #transport button svg,.phone #ecoPlay svg{width:29px;height:29px;min-width:0;min-height:0}
-.phone #transport #play{color:#21170b;background:#ffda9e}
-.phone #transport #elapsed{font-size:var(--text);letter-spacing:0;line-height:1.2;text-align:center}
-.phone #transport .ctl:has(#mapButton:not([hidden])) #elapsed{position:absolute;right:var(--edge);top:18px;font-size:16px}
-.phone #transport:has(#mapButton:not([hidden])) #seek{width:calc(100% - 116px)}
-.phone #transport #mapButton{width:auto;padding:0 12px;font-size:var(--control);border-radius:36px;flex:auto}
-.phone #phoneJump{position:absolute;z-index:8;bottom:var(--base-pad);left:50%;transform:translateX(-50%);min-height:var(--hit);min-width:52%;font-size:var(--text);color:var(--honey);background:var(--glass)}
+.phone #ecoPlay{width:var(--hit);height:var(--hit);min-width:var(--hit);border:var(--rim);background:var(--glass)}
+.phone #ecoPlay svg{width:29px;height:29px}
 /* Ecosystem */
 .phone #ecosystem{display:block;overflow:auto;padding:var(--header) var(--edge) var(--base-pad);overscroll-behavior:contain}
 .phone .eco-stage{height:auto;min-height:100%;width:auto;padding:0;gap:18px;align-items:center;flex-direction:column}
@@ -256,8 +203,8 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
 .phone #sequence .forward svg{flex:none}
 
 .phone #quip{font-size:var(--text);padding:8px 10px}
-.phone.portrait #quip{border-radius:16px;padding:10px 12px;line-height:1.22;letter-spacing:-.01em;text-wrap:balance}
-.phone.portrait #quip::after{bottom:calc(50% - 8px);background:#f7ebd3;clip-path:polygon(0 0,100% 50%,0 100%)}
+.phone.portrait #quip{max-width:min(var(--available),9.65em);border-radius:11px;padding:4px 7px;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.phone.portrait #quip::after{bottom:calc(50% - 6px);height:12px;width:10px;right:-8px;background:#f7ebd3;clip-path:polygon(0 0,100% 50%,0 100%)}
 @media(max-height:620px){
   .phone.portrait #quip{line-height:1.12;padding:5px 8px;text-wrap:pretty}
 }
@@ -293,12 +240,6 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
 .phone.portrait[data-view=desk] #drawer::before{content:"";position:absolute;inset:-30% 0 -20%}
 .phone.portrait[data-view=desk] #tea::before{content:"";position:absolute;inset:-15% 0 -15% -16%}
 .phone.portrait[data-view=desk] #deskCard::after{content:"";position:absolute;inset:-6% 0 -23%}
-.phone #reading #caption{overflow-wrap:anywhere}
-@media(max-height:740px),(orientation:landscape){
-  .phone:is([data-view=film],[data-view=profile]) #reading{display:flex;flex-direction:column}
-  .phone #reading #caption{order:-1;border-top:none;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #ffdfad4f}
-  .phone #reading>*{flex:none}
-}
 @media (max-width:370px){
   .phone #brand small,.phone #guide #reach i,.phone #guide #explore i{display:none}
   .phone #right #reach{padding:0;width:var(--hit)}
@@ -319,14 +260,10 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
   .phone #brand small{display:none}
   .phone #guide{right:var(--edge);left:auto;max-width:420px}
   .phone #guide #explore,.phone #guide #reach{padding:0 16px}
-  .phone #pointers{align-content:start;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .phone #pointers button{min-height:var(--hit);flex-direction:row;padding:12px}
   .phone .eco-stage{flex-direction:row;align-items:start}
   .phone #orbit{width:45%;position:sticky;top:0}
   .phone #legend{width:50%}
   .phone #orbit .node span{display:none}
-  .phone:is([data-view=film],[data-view=profile]) #reading{top:var(--header);left:48%;border-radius:18px 0 0 0;padding:12px}
-  .phone:is([data-view=film],[data-view=profile]) #transport{left:48%;padding-left:12px}
   .phone #notebook #paper{flex:1;max-width:620px;width:100%}
   .phone #quip{font-size:16px}
 }
@@ -336,22 +273,3 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
 }
 
 .phone :is(.round,.pill):active,.phone :is(.round,.pill):hover{transform:none}
-.phone #phoneJump:is(:hover,:active){transform:translateX(-50%)}
-.phone #phoneScore{position:absolute;z-index:7;bottom:calc(var(--base-pad) + var(--hit) + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:6px 14px;font-size:var(--text);background:#091120ed;border-radius:16px;text-align:center;font-variant-numeric:tabular-nums}
-@media (orientation:landscape){
-  .phone #phoneJump{left:auto;right:var(--edge);min-width:36%;transform:none}
-  .phone #phoneJump:is(:hover,:active){transform:none}
-  .phone #phoneScore{bottom:var(--base-pad);left:var(--edge);transform:none;max-width:55%;min-height:var(--hit);display:grid;place-items:center}
-}
-.phone #sheetItems .tape::before{
-  flex:none;width:40px;text-align:center;padding:0 0 20px;line-height:1.2;
-  background:radial-gradient(circle at 27% 80%,#080b11 2px,#e1d2ba 2.5px 4px,transparent 4.5px),
-    radial-gradient(circle at 73% 80%,#080b11 2px,#e1d2ba 2.5px 4px,transparent 4.5px),
-    linear-gradient(#080b11,#18202a) center bottom 2px/100% 14px no-repeat;
-  border-radius:2px
-}
-.phone #sheetItems .tape .spine-copy{min-width:0}
-@media(max-width:369px){
-  .phone #sheetItems .tape{gap:10px;padding-inline:10px}
-  .phone #sheetItems .tape::before{width:34px}
-}

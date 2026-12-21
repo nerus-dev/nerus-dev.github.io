@@ -143,42 +143,99 @@ function blade(c,rnd){
     for(let i=0;i<3;i++)box(c,-6,i*5-7,16,4.8,2,metal(c,-6,16))
   })
 }
-function haze(c,rnd){
-  const g=c.createRadialGradient(90,-123,0,90,-123,56)
-  g.addColorStop(0,'#ebf7ff85');g.addColorStop(.7,'#c6e7ff62');g.addColorStop(1,'#c6e7ff00')
-  c.save();c.translate(90,-123);c.scale(.95,1.55);c.translate(-90,123)
-  box(c,34,-179,112,112,32,g)
-  for(let i=0;i<180;i++){
-    const a=rnd()*2*PI,r=rnd()**.5*51,x=90+cos(a)*r,y=-123+sin(a)*r
-    ellipse(c,x,y,.5+rnd(),1.6,'#e2f4ff73')
+function droplet(c,x,y,r){
+  // A dark meniscus at the lower edge and a small refracted sky highlight.
+  ellipse(c,x,y,r,r*1.48,'#08182776')
+  ellipse(c,x,y+.23*r,r*.83,r*1.23,'#badff76e')
+  ellipse(c,x-r*.28,y-r*.7,r*.36,r*.57,'#edf9ffde')
+}
+function condensate(c,rnd){
+  c.save()
+  c.translate(57,-118);c.scale(1,.93)
+  const fog=c.createRadialGradient(22,0,0,0,0,97)
+  fog.addColorStop(0,'#dcf3ff99');fog.addColorStop(.46,'#bee8ff50')
+  fog.addColorStop(.85,'#82bad813');fog.addColorStop(1,'#badaff00')
+  c.fillStyle=fog;c.fillRect(-98,-98,196,196)
+  for(let i=0;i<490;i++){
+    const a=rnd()*PI*2,d=rnd()**.56*94,r=.32+1.8*rnd()**4
+    c.globalAlpha=(1-d/98)*.92
+    droplet(c,cos(a)*d,sin(a)*d,r)
   }
   c.restore()
 }
-// The blade removes condensation on its downstroke. The pane fogs up on the return.
+function reflection(c,rnd){
+  // Room lights reflect in the inner face of the glass. Their position
+  // stays fixed while the arm moves on the other side.
+  c.save()
+  const falloff=c.createRadialGradient(6,-94,37,6,-94,125)
+  falloff.addColorStop(0,'#80bbd527');falloff.addColorStop(1,'#7ec2ed00')
+  c.fillStyle=falloff;c.fillRect(-128,-210,272,230)
+  c.translate(-20,-97);c.rotate(.32)
+  const sky=shade(c,0,-91,0,106,'#d5efff00','#e2f2ff18','#bee2ff0e','#def7ff00')
+  for(const [x,w] of [[-54,1.8],[-50,5],[-39,16],[-18,1.2],[29,6],[37,1]]){
+    c.fillStyle=sky;c.fillRect(x,-91,w,197)
+  }
+  c.restore()
+  for(let i=0;i<86;i++){
+    const a=rnd()*PI*2,d=36+rnd()*70
+    c.globalAlpha=.18+rnd()*.43
+    droplet(c,cos(a)*d,-104+sin(a)*d,.55+rnd()**3*1.48)
+  }
+  c.globalAlpha=1
+  for(const [x,y,r] of [[-73,-139,7],[-63,-146,3],[-61,-126,2],[19,-62,4],[-43,-48,3]]){
+    const lamp=c.createRadialGradient(x,y,0,x,y,r)
+    lamp.addColorStop(0,'#ffc16b38');lamp.addColorStop(.67,'#ffc68126');lamp.addColorStop(1,'#ff9b4600')
+    ellipse(c,x,y,r,r,lamp)
+  }
+}
+const bladeX=y=>84-8*((y+116)/50)**2
 function glass(ratio){
-  const mist=cache(36,-210,108,177,haze)
+  const mist=cache(-44,-210,188,192,condensate)
+  const glint=cache(-128,-210,272,230,reflection)
   const layer=document.createElement('canvas')
-  layer.width=108*ratio;layer.height=177*ratio
+  layer.width=188*ratio;layer.height=192*ratio
   const g=layer.getContext('2d')
-  g.setTransform(ratio,0,0,ratio,-36*ratio,210*ratio)
-  return (c,phase,x,y)=>{
-    g.clearRect(36,-210,108,177);mist(g)
-    g.save();g.globalCompositeOperation='destination-out'
-    g.globalAlpha=phase<PI?1:(1-cos(phase))*.5
-    box(g,63,-185,54,phase<PI?185+y:122,5,'black')
+  g.setTransform(ratio,0,0,ratio,44*ratio,210*ratio)
+  return (c,phase,wind,x,y,angle)=>{
+    g.clearRect(-44,-210,188,192);mist(g)
+    g.save()
+    const end=phase<PI?y:-66
+    const wiped=phase<PI?1:(1-cos(phase))*.5
+    // Trace the rubber edge, including the wrist's curved path across the pane.
+    g.globalCompositeOperation='destination-out'
+    g.globalAlpha=wiped
+    g.beginPath()
+    for(let j=-169;j<end;j+=2)g.lineTo(bladeX(j)-27,j)
+    const cx=bladeX(end),dy=27*sin(phase<PI?angle:.12)
+    g.lineTo(cx-27,end-dy);g.lineTo(cx+27,end+dy)
+    for(let j=end;j>=-169;j-=2)g.lineTo(bladeX(j)+27,j)
+    g.closePath();g.fill()
     g.restore()
-    c.drawImage(layer,36,-210,108,177)
-    for(let i=0;i<4;i++){
-      const t=(phase*.65+i*.32)%1
-      c.globalAlpha=.78*(1-t)
-      ellipse(c,x+25-i*16,y+5+t*t*25,1.1,2.3,'#effbff')
+    c.drawImage(layer,-44,-210,188,192)
+    c.save()
+    c.globalAlpha=wiped*.44
+    for(const edge of [-27,25]){
+      c.beginPath()
+      for(let j=-168;j<end;j+=2)c.lineTo(bladeX(j)+edge+sin(j*.95)*.5,j)
+      c.strokeStyle='#dceeffad';c.lineWidth=1.1;c.stroke()
+    }
+    c.restore()
+    glint(c)
+    place(c,x,y,angle,()=>{
+      box(c,-26,-5,52,1.2,.55,'#ccedff9e')
+      for(let i=0;i<8;i++){
+        const px=-23+i*6.6
+        droplet(c,px,4+sin(wind*3+i*7)*1.5,1+sin(i*10+phase)*.55)
+      }
+    })
+    for(let i=0;i<6;i++){
+      const t=(wind*.57+i*.391)%1
+      const px=49+i*11+sin(i*17+t*2),py=-70+t*t*50
+      c.globalAlpha=sin(PI*t)*.83
+      c.fillStyle='#c6ecff5c';c.fillRect(px,py-t*t*19,.9,t*t*19)
+      droplet(c,px,py,1.2)
     }
     c.globalAlpha=1
-    const shine=Math.max(0,1-Math.abs(phase-2.85)*2.4)
-    if(shine)place(c,84,-139,.24,()=>{
-      c.scale(shine,shine)
-      shape(c,'M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12','#faffff')
-    })
   }
 }
 export function painter(canvas,image){
@@ -199,8 +256,8 @@ export function painter(canvas,image){
   return (time,wind,gaze)=>{
     c.clearRect(-128,-210,272,230)
     const phase=(time*1.93+.52)%(PI*2)
-    const x=90,y=-116-50*cos(phase)
-    const hx=x-14,hy=y+28
+    const y=-116-50*cos(phase),x=bladeX(y),angle=-.12*cos(phase)
+    const hx=x-14*cos(angle)-28*sin(angle),hy=y-14*sin(angle)+28*cos(angle)
     // Two equal links meet at the outer intersection of the shoulder and wrist arcs.
     const sx=26,sy=-64,dx=hx-sx,dy=hy-sy,d=Math.hypot(dx,dy)
     const k=Math.sqrt(Math.max(0,46**2-d*d/4))/d
@@ -214,7 +271,7 @@ export function painter(canvas,image){
     })
     place(c,-21,-73,.39+.18*sin(wind*3)+.11*sin(wind*5),()=>tail(c))
     wrap(c)
-    pane(c,phase,x,y)
-    place(c,x,y,0,()=>tool(c))
+    place(c,x,y,angle,()=>tool(c))
+    pane(c,phase,wind,x,y,angle)
   }
 }

@@ -1,0 +1,324 @@
+/* Embedded mobile type. Files come with the unmodified SIL OFL notices in
+   assets/font-licenses.txt. Only the scripts actually used are downloaded. */
+@font-face{font-family:Manrope;src:url(../assets/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;src:url(../assets/lora-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lora;src:url(../assets/lora-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(../assets/noto-sans-armenian.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0530-058F,U+FB13-FB17}
+@font-face{font-family:Lora;src:url(../assets/noto-serif-armenian.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0530-058F,U+FB13-FB17}
+body.phone{
+  --sans:Manrope,"Segoe UI",Arial,sans-serif;--serif:Lora,Georgia,"Sylfaen",serif;
+  --metal:linear-gradient(178deg,#403830,#231e1b 45%,#1a1817);
+  --bezel:inset 0 1px 1px #ffe1a969,0 2px 0 #080605,0 4px 8px #07020084;
+  font-family:var(--sans);font-weight:550
+}
+.phone.portrait[data-view=desk] #brand small,.phone #sheetTitle,.phone .languageHeading strong,
+.phone #largeText>span,.phone #paper :is(h1,h2,h3){font-family:var(--serif)}
+.phone :is(#sheetItems,#languages) [data-lang],.phone #quip,.phone .jacket :is(small,strong),
+.phone #paper :is(p,li,button,textarea,input),.phone #legend p{font-family:var(--sans)}
+.phone .jacket strong{font-weight:800}
+.phone.portrait[data-view=desk] #brand small{font-size:min(7.3vw,4.1dvh);letter-spacing:-.044em;line-height:1.15}
+.phone:not(.portrait) #brand b{line-height:1.3}
+.phone.portrait[data-view=desk] #brand b{font-weight:800}
+.phone:lang(hy) :is(#brand small,#brand b,#pointers>button,.jacket small,#bio h1){letter-spacing:-.02em}
+.phone:lang(hy).portrait[data-view=desk] #brand small{font-size:min(5.55vw,3.39dvh)}
+.phone:lang(hy).portrait #pointers>button{font-size:min(var(--label),6.4vw)}
+.phone:lang(hy).portrait #guide #reach{font-size:min(var(--keyText),5.1vw)}
+@media(max-height:550px){
+  .phone:lang(hy).portrait #pointers>button{font-size:min(4.6vw,19px)}
+}
+@media(max-width:900px){
+  .phone:lang(hy):not(.portrait) #deck :is(#deckProjects,#deckServices) i{display:none}
+}
+@media(min-width:741px){
+  .phone:lang(hy):not(.portrait) #deck :is(#deckProjects,#deckServices){font-size:clamp(16px,2.1vw,21px)}
+}
+.phone #room:has(#pointers:not([hidden])) #guide #reach{font-weight:760}
+.phone :is(#reading,#guide,#hud,#pointers,#transport,#phoneJump,#phoneScore,#sheetItems,#paper,#drum){
+  font-variation-settings:"wght" 560
+}
+.phone :is(#brand b,#brand small,#deck button,.jacket strong,#reading #projectName,#sheetItems b){font-variation-settings:"wght" 720}
+.phone :is(#pointers>button,#reading #bio h1,.ctl button,#hud button,#guide button,#sheetTitle,#phoneJump){font-variation-settings:"wght" 630}
+.phone #reading #benefit{font-variation-settings:"wght" 550}
+.phone #right #reach{font-size:var(--control)}
+.phone:not([data-view=desk]) #hud :is(#back,#langMenu,#mute){
+  color:#ffe9c6;background:linear-gradient(150deg,#1a2534ed,#080f19f2);
+  border-color:#997448;box-shadow:inset 0 1px 0 #ffe4b539,inset 0 0 0 3px #0b121e,0 3px 6px #0005
+}
+
+/* No layer from the computer desk remains in a handheld close-up. */
+.phone:not([data-view=desk]) #world{
+  --base:none;--dark:none;position:relative;inset:auto;grid-area:1/1;
+  width:100%;height:100%;min-width:0;min-height:0;container-type:size;background:#071525
+}
+.phone:not([data-view=desk]) #world::before,.phone:not([data-view=desk]) #world::after,
+.phone:not([data-view=desk]) #world :is(#photo,#night,#lamp,#tea,#deskCard,#library,#console,#journal,#chair,.projector-base),
+.phone:not([data-view=desk],[data-view=arad]) #drawer,
+.phone:not([data-view=desk],[data-view=profile]) #projector,
+.phone:not([data-view=desk],[data-view=profile],[data-view=film],[data-view=game],[data-view=arad]) #weather,
+.phone:not([data-view=desk],[data-view=film],[data-view=game]) #monitor{display:none}
+.phone:not([data-view=desk]) #room{background:#061221}
+.phone:is([data-view=film],[data-view=game],[data-view=profile],[data-view=arad]) #shade{
+  background:linear-gradient(#0308186b,transparent 15%);pointer-events:none
+}
+.phone:is([data-view=film],[data-view=profile]) #room{
+  display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto auto;
+  background:linear-gradient(#061323,#171313 75%,#0d0b0b)
+}
+.phone:is([data-view=profile],[data-view=arad]) #world{
+  background:linear-gradient(0deg,#0907058f,transparent 12%),url(../assets/booth.webp) center/100% 100% no-repeat,#071727
+}
+.phone.night:is([data-view=profile],[data-view=arad]) #world{background-blend-mode:normal,soft-light,normal;background-color:#414c56}
+.phone:is([data-view=profile],[data-view=arad]) #weather{height:100%!important}
+.phone[data-view=profile] #projector{
+  left:50%;transform:translateX(-50%);top:auto;bottom:22%;
+  height:min(73%,calc(78% - var(--header) + 3px));width:auto;aspect-ratio:.62;max-width:62%
+}
+.phone[data-view=profile] #projector::after,.phone[data-view=profile] #projector::before{display:none}
+.phone[data-view=profile] #projector #avatar{inset:0;width:100%;height:100%;mask-image:linear-gradient(#000 92%,#000b 98%,transparent)}
+.phone[data-view=profile] #projector .beam{bottom:-1%;height:66%;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+.phone[data-view=arad] #drawer{left:50%;top:78%;width:min(70vw,57dvh);height:min(15vw,12dvh);transform:translateX(-50%);overflow:visible}
+.phone[data-view=arad] #drawer :is(.front,.well){display:none}
+.phone[data-view=arad] #drawer .robot-bay{bottom:100%;height:310%;mask-image:linear-gradient(#000 95%,transparent)}
+.phone[data-view=arad] #drawer .robot{width:60%;left:18%;height:84%}
+.phone[data-view=arad] #drawer.awake .robot{bottom:0}
+.phone[data-view=tea] #quiet.on{transition:opacity .34s}
+.phone:is([data-view=book],[data-view=eco]) #world{
+  background:linear-gradient(#04102488,#1f0c04b5),url(../assets/booth.webp) center/cover
+}
+
+/* The screen is a live 16:10 viewport. The trim extends past the screen,
+   never past the stage. Its VHS slot aligns below the moving picture. */
+.phone:is([data-view=film],[data-view=game]) #world{
+  --upper:var(--header);--lower:9px;
+  --screen:min(81cqw,calc((100cqh - var(--upper) - var(--lower)) * 1.185));
+  overflow:hidden;background:url(../assets/turntable.webp) center 58%/100% 900%,#130c0b
+}
+.phone:is([data-view=film],[data-view=game]) #world::before{
+  content:"";display:block;inset:0 0 auto;transform:none;mask-image:none;
+  height:calc(100% - var(--screen) * .64 - var(--lower));
+  background:linear-gradient(#040f2566,transparent 55%,#0808010d),url(../assets/panorama.webp) center 43%/cover no-repeat,#071526
+}
+.phone:is([data-view=film],[data-view=game]) #weather{
+  height:calc(100% - var(--screen) * .64 - var(--lower))!important
+}
+.phone:is([data-view=film],[data-view=game]) #world::after{
+  content:"";display:block;inset:82% 0 0;transform:none;height:auto;mask-image:none;
+  background:linear-gradient(#0f06053b,#0e0906bf),url(../assets/turntable.webp) center 58%/100% 1000%
+}
+.phone:is([data-view=film],[data-view=game]) #monitor{
+  width:var(--screen);height:auto;aspect-ratio:1.6;overflow:visible;
+  left:calc(50% - var(--screen) * .549);top:calc(100% - var(--lower) - var(--screen) * .791);
+  border-radius:0;background:transparent;box-shadow:none
+}
+.phone:is([data-view=film],[data-view=game]) #monitor::before{
+  content:"";position:absolute;z-index:-1;inset:-6.4% -15.4% -26.7% -5.5%;border-radius:3%;
+  background:url(../assets/receiver.webp) center/100% 100% no-repeat,#120c0a;
+  box-shadow:0 5px 7px #0b0302bf,0 13px 14px #06040396
+}
+.phone:is([data-view=film],[data-view=game]) #monitor :is(#game,#cinema,.glass){
+  clip-path:inset(0 round 9% / 13%);border-radius:28% / 8%;
+  overflow:hidden
+}
+.phone:is([data-view=film],[data-view=game]) #monitor .glass{
+  background:linear-gradient(148deg,#deefff2b,transparent 23%),repeating-linear-gradient(#0b031005 0 2px,#15030f14 2px 3px);
+  box-shadow:inset 0 0 16px #120d2187,inset 0 1px 2px #a1c5d45c
+}
+.phone[data-view=game] #world{height:calc(100% - var(--hit) - var(--base-pad) - 22px);--upper:calc(var(--header) + 62px);--lower:3.5cqh}
+.phone[data-view=game] #phoneScore{
+  position:absolute;top:calc(var(--header) + 1dvh);width:max-content;max-width:95%;left:50%;transform:translateX(-50%);
+  z-index:6;letter-spacing:.03em;font-size:clamp(18px,5.7vw,29px);font-weight:750;text-align:center;color:#ffdda2;
+  font-variant-numeric:tabular-nums;text-shadow:0 2px 9px #040609
+}
+.phone #phoneJump{
+  position:absolute;z-index:8;bottom:var(--base-pad);left:var(--edge);right:var(--edge);width:auto;min-height:var(--hit);
+  color:#241508;background:linear-gradient(#ffe2a7,#ecaf62);border:1px solid #a36127;box-shadow:var(--bezel);
+  border-radius:13px;font-size:calc(var(--text) + 3px);font-weight:800;transform:none
+}
+.phone #phoneJump::before{content:"";border:8px solid transparent;border-left:13px solid;display:inline-block}
+.phone[data-view=game] #room{background:linear-gradient(#160e0a80,#100907c7),url(../assets/turntable.webp) center 58%/100% 400%}
+
+/* An inset paper label and the spoken line share one intrinsic-height row.
+   Only the picture grows into additional space on tall displays. */
+.phone:is([data-view=film],[data-view=profile]) #reading{
+  display:flex;position:relative;z-index:7;grid-area:2/1;flex-direction:column;min-width:0;min-height:0;
+  max-height:39dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:0 var(--edge);background:linear-gradient(180deg,#251710,#100e0e 68%,#100f10);
+  color:#ffeed2
+}
+.phone #reading :is(#projectName,#caption,#bio){position:static;transform:none;width:auto;max-height:none;text-align:left;flex:none}
+.phone #reading :is(#bio,#projectName){
+  position:relative;inset:auto;isolation:isolate;overflow:hidden;
+  padding:clamp(12px,1.8dvh,20px) clamp(14px,4.5vw,25px);
+  border:1px solid #926c45;border-radius:6px;box-shadow:0 1px 0 #edba7352,0 2px 6px #080506de,inset 0 1px 1px #fff8e8;
+  background:linear-gradient(120deg,#dfbf93,#fff2d3 18%,#f8e7c8 65%,#e7cba0);
+  color:#241913;text-shadow:none
+}
+.phone #reading :is(#bio,#projectName)::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(8deg,#8e58230a 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(100deg,#593a2305 0 1px,transparent 1px 2.5px)
+}
+.phone #reading #bio{display:grid;grid-template-columns:minmax(0,1fr) 20%;align-items:center;gap:6px}
+.phone #reading #bio .channel{display:none}
+.phone #reading #bio h1{
+  margin:0;font:650 clamp(25px,min(7.1vw,4.1dvh),38px)/1.16 var(--serif);letter-spacing:-.038em;white-space:normal
+}
+.phone #reading #bio #wave{
+  grid-column:2;grid-row:1;width:100%;height:32px
+}
+.phone #reading #bio :is(.role,.motto){grid-column:1/-1;margin:0;letter-spacing:0;line-height:1.34;text-wrap:pretty}
+.phone #reading #bio .role{font:570 max(16px,calc(var(--text) - 1px))/1.34 var(--sans);color:#483220}
+.phone #reading #bio .motto{
+  font:600 var(--text)/1.29 var(--serif);color:#833811;
+  border-top:1px solid #925d3357;padding-top:7px;margin-top:3px
+}
+.phone #reading #projectName{flex-wrap:wrap;gap:5px 10px;font-size:clamp(18px,5.25vw,24px);letter-spacing:-.025em;font-weight:800;line-height:1.22}
+.phone #reading #projectName span{white-space:normal;flex-shrink:1}
+.phone #reading #projectName span:first-child::before{border-radius:1px;transform:skew(-14deg);box-shadow:-3px 0 #fffbef,-6px 0 var(--accent);margin-left:6px}
+.phone #reading #projectName span:last-child{font:700 14px/1.15 var(--sans);letter-spacing:.08em;color:#80411d;border:1.5px solid;padding:2px 5px}
+.phone #reading #benefit{width:100%;font:550 var(--text)/1.32 var(--serif);color:#5e341d;order:3;text-align:left;text-wrap:pretty}
+.phone #reading #caption{
+  --rows:3;margin:0;display:flex;align-items:center;padding:13px 2vw 1px;
+  font:550 max(var(--text),min(4.8vw,2.44dvh))/1.4 var(--sans);letter-spacing:0;min-height:calc(1.4em * var(--rows) + 14px);
+  color:#fff7ea;text-shadow:none;overflow-wrap:anywhere;text-wrap:wrap
+}
+.phone #reading #caption span{min-width:0}
+@media(min-width:510px){.phone.portrait #reading #caption{--rows:2}}
+
+/* Transport, like the keys on the desk, is separate from the still image. */
+.phone:is([data-view=film],[data-view=profile]) #transport{
+  position:relative;grid-area:3/1;inset:auto;width:auto;min-width:0;height:auto;z-index:8;
+  padding:0 var(--edge) var(--base-pad);background:linear-gradient(#100f10,#191615);border-radius:0;justify-content:space-between
+}
+.phone #transport #seek{
+  height:49px;background:linear-gradient(90deg,#e4af64 var(--filled),#54483c var(--filled)) 0 50% /100% 5px no-repeat
+}
+.phone #seek::-webkit-slider-thumb{
+  width:25px;height:25px;transform:none;border:1px solid #442817;
+  background:radial-gradient(#312119 0 14%,transparent 17%),conic-gradient(#f6c582,#a6672e,#ffdda3,#b17531,#f6c582);
+  box-shadow:0 1px 4px #0009,inset 0 0 0 2px #fcd399
+}
+.phone #seek::-moz-range-thumb{width:25px;height:25px;background:#f7cd8c}
+.phone #transport .ctl{gap:10px;justify-content:space-between}
+.phone #transport .filler{display:none}
+.phone #transport button{
+  flex:none;width:var(--hit);height:var(--hit);min-width:var(--hit);border-radius:12px;
+  border:1px solid #705443;background:var(--metal);box-shadow:var(--bezel);color:#fce8ca
+}
+.phone #transport button :is(i,svg){width:28px;height:28px;min-width:0;min-height:0}
+.phone #transport button[aria-pressed=true]{color:#ffcf82;border-color:#c58d50}
+.phone #transport #play{border-radius:50%;color:#21170b;background:linear-gradient(150deg,#fff2c4,#e8a757);border-color:#fac885}
+.phone #transport #elapsed{
+  flex:1;font:650 var(--text)/1.3 var(--sans);color:#ffd293;letter-spacing:.035em;white-space:nowrap;
+  font-variant-numeric:tabular-nums;text-align:center;text-shadow:0 0 9px #ff912e52
+}
+.phone #transport .ctl:has(#mapButton:not([hidden])) #elapsed{
+  position:absolute;right:var(--edge);top:15px;font-size:16px;letter-spacing:0
+}
+.phone #transport:has(#mapButton:not([hidden])) #seek{width:calc(100% - 110px)}
+.phone #transport #mapButton{width:auto;padding:0 4px;font:700 var(--control)/1.2 var(--sans);flex:1}
+@media(max-width:370px){
+  .phone #transport .ctl{gap:6px}
+  .phone #transport #elapsed{font-size:16px;letter-spacing:0}
+  .phone #transport #mapButton{font-size:16px}
+}
+@media(max-height:740px),(orientation:landscape){
+  .phone #reading :is(#bio,#projectName){padding:9px 13px}
+  .phone #reading #bio h1{font-size:24px}
+  .phone #reading #bio{gap:4px}
+  .phone #reading #bio .motto{margin-top:1px;padding-top:4px}
+  .phone #transport #seek{height:45px}
+  .phone:is([data-view=film],[data-view=profile]) #reading{max-height:36dvh}
+}
+#notes{display:none}
+/* A short screen still fits the live picture, readable captions and controls.
+   A tap on the label reveals the full sleeve notes without interrupting sound. */
+.phone #reading.compact:has(#caption:not([hidden])) #notes{
+  position:absolute;inset:0 var(--edge) auto;display:flex;align-items:center;justify-content:flex-end;z-index:9;
+  height:52px;padding:0 10px;color:#683414;outline-offset:-3px
+}
+.phone #notes svg{width:24px;height:24px;transform:rotate(90deg)}
+.phone #notes[aria-expanded=true] svg{transform:rotate(-90deg)}
+.phone #reading.compact:has(#caption:not([hidden])) :is(#bio,#projectName){
+  min-height:52px;padding:6px 39px 6px 12px;gap:4px 7px
+}
+.phone #reading.compact:has(#caption:not([hidden])) #bio{grid-template-columns:1fr 14%}
+.phone #reading.compact:has(#caption:not([hidden])) #bio h1{font-size:clamp(20px,6.2vw,26px)}
+.phone #reading.compact:has(#caption:not([hidden])) #projectName{font-size:clamp(15px,4.4vw,20px)}
+.phone #reading.compact #projectName span:last-child{font-size:12px}
+.phone #reading.compact:has(#caption:not([hidden])):has(#notes[aria-expanded=false]) :is(.role,.motto,#benefit){display:none}
+.phone #reading.compact #caption{
+  --rows:3;padding:10px 2px 0;line-height:1.32;min-height:calc(var(--rows) * 1.32em + 10px)
+}
+@media(max-height:590px){
+  .phone #reading.compact #caption{--rows:2}
+}
+@media(max-height:490px){
+  .phone.portrait #reading.compact:has(#caption:not([hidden])):has(#notes[aria-expanded=false]) #wave{display:none}
+  .phone.portrait #reading.compact:has(#caption:not([hidden])) #bio{grid-template-columns:1fr}
+}
+.phone:not(.portrait):is([data-view=film],[data-view=profile]) #room{
+  grid-template-columns:50% 50%;grid-template-rows:minmax(0,1fr) auto;
+  background:linear-gradient(#0c141f,#100f10 70%);padding-top:var(--header)
+}
+.phone:not(.portrait):is([data-view=film],[data-view=profile]) #world{grid-area:1/1/3/2;align-self:center;max-height:50vw}
+.phone:not(.portrait):is([data-view=film],[data-view=profile]) #reading{
+  grid-area:1/2;padding:0 12px;background:transparent;align-self:end;max-height:100%
+}
+.phone:not(.portrait) #reading #caption{--rows:2;min-height:calc(2.64em + 10px);line-height:1.32;padding:10px 2px 0}
+.phone:not(.portrait) #reading #bio{padding-block:6px;gap:3px}
+.phone:not(.portrait) #reading #bio :is(.role,.motto){font-size:max(16px,calc(var(--text) - 2px));line-height:1.2;margin-top:0}
+.phone:not(.portrait) #reading #bio .motto{padding-top:4px}
+@media(orientation:landscape) and (max-height:344px){
+  .phone:not(.portrait):is([data-view=film],[data-view=profile]) #room{padding-top:calc(var(--header) - 10px)}
+  .phone:not(.portrait) #transport{--base-pad:max(5px,env(safe-area-inset-bottom))}
+  .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) :is(#bio,#projectName,#notes){min-height:44px}
+  .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) #notes{height:44px}
+  .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) #bio h1{font-size:21px}
+  .phone:not(.portrait) #reading.compact #caption{padding-top:3px;min-height:calc(2.64em + 3px)}
+}
+.phone:not(.portrait):is([data-view=film],[data-view=profile]) #transport{
+  grid-area:2/2;padding-left:12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:none
+}
+.phone:not(.portrait)[data-view=profile] #projector{height:75%}
+.phone:not(.portrait)[data-view=film] #world{--upper:5px;--lower:8px}
+.phone:not(.portrait):is([data-view=game],[data-view=film]) #monitor{top:50%;transform:translateY(-60%)}
+.phone:not(.portrait):is([data-view=game],[data-view=film]) #world::before,
+.phone:not(.portrait):is([data-view=game],[data-view=film]) #weather{height:83%!important}
+.phone:not(.portrait)[data-view=game] #world{height:100%;--screen:min(53cqw,(100cqh - 16px) * 1.18)}
+.phone:not(.portrait)[data-view=game] #hud :is(#reach,#mute){position:fixed;top:calc(var(--header) + 4px)}
+.phone:not(.portrait)[data-view=game] #hud #reach{left:var(--edge);padding:0;width:var(--hit)}
+.phone:not(.portrait)[data-view=game] #hud #reach i{display:inline-flex}
+.phone:not(.portrait)[data-view=game] #hud #reach span{display:none}
+.phone:not(.portrait)[data-view=game] #hud #mute{right:var(--edge)}
+.phone:not(.portrait)[data-view=game] #phoneScore{font-size:16px;max-width:17vw;left:1vw;transform:none;top:auto;bottom:var(--base-pad)}
+.phone:not(.portrait)[data-view=game] #phoneJump{left:auto;width:16vw;right:1.15vw;font-size:clamp(15px,2.2vw,20px);padding:0 2px;white-space:normal;line-height:1.2}
+.phone:not(.portrait)[data-view=game] #phoneJump::before{display:none}
+@media(orientation:landscape) and (max-width:710px){
+  .phone:not(.portrait):is([data-view=film],[data-view=profile]) #room{grid-template-columns:46% 54%}
+  .phone:not(.portrait) #transport{--hit:60px}
+  .phone:not(.portrait) #transport .ctl{gap:5px}
+  .phone:not(.portrait)[data-view=film] #transport #elapsed{position:absolute;top:13px;right:var(--edge);letter-spacing:0}
+  .phone:not(.portrait)[data-view=film] #transport #seek{width:calc(100% - 108px)}
+  .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) #projectName{font-size:16px;gap:2px 6px}
+  .phone:not(.portrait) #transport #elapsed,.phone:not(.portrait) #transport #mapButton{font-size:16px}
+}
+
+/* Matching sleeves make the library scannable, even without opening a tape. */
+.phone[data-view=rack] #phoneSheet{background:linear-gradient(#101925f2,#0b1118eb),url(../assets/booth.webp) center/cover}
+.phone #sheetItems .tape[data-cover]{gap:12px;padding:10px 12px;border-left-width:3px}
+.phone #sheetItems .tape[data-cover=firstPrint]{--print:url(../assets/covers-1.webp)}
+.phone #sheetItems .tape[data-cover=secondPrint]{--print:url(../assets/covers-2.webp)}
+.phone #sheetItems .tape[data-cover]::before{
+  content:"";width:min(23vw,112px);height:auto;aspect-ratio:1.52;flex:none;display:block;border:2px solid #221810;
+  border-radius:4px;background:var(--print) var(--print-pos)/203% 204% no-repeat;
+  box-shadow:0 0 0 1px #e4b48670,0 3px 7px #080402aa
+}
+.phone #sheetItems .tape .spine-copy{min-width:0}
+.phone #sheetItems .tape .spine-copy b{letter-spacing:-.02em;font-weight:800}
+.phone #sheetItems .tape .spine-copy span{font-weight:530}
+@media(max-width:359px){
+  .phone #sheetItems .tape[data-cover]{gap:8px;padding:8px}
+  .phone #sheetItems .tape[data-cover]::before{width:18vw}
+}

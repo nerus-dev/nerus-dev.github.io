@@ -11,6 +11,7 @@ import { profile } from './content.js'
 import { library as films, benefitFor } from './catalog.js'
 import { teaCloseup } from './tea.js'
 import { createPhone,handset } from './phone.js'
+import { createDrum } from './drum.js'
 
 const $=id=>document.getElementById(id)
 const all=selector=>[...document.querySelectorAll(selector)]
@@ -74,6 +75,9 @@ for(let i=0;i<films.length;i++){
   $('tapes').append(tape)
 }
 const tapes=all('.tape')
+const drum=createDrum($('drum'),films,()=>lang,key=>tr(key),()=>sound.play('tick'),index=>enter('film',index))
+$('deckProjects').onclick=()=>enter('rack')
+$('deckServices').onclick=()=>enter('book')
 const phone=createPhone({store,sound,films,tapes,getLang:()=>lang,t:key=>tr(key),resize:()=>camera.resize()})
 phone.show(active)
 handset.addEventListener('change',()=>{
@@ -138,6 +142,7 @@ function updateLocale(){
   $('langMenu').querySelector('span').textContent=lang.toUpperCase()
   washer.translate()
   phone.labels()
+  drum.labels()
   if(handset.matches&&pointers.hidden)$('explore').querySelector('span').textContent=tr('menu')
   $('tea').setAttribute('aria-label',tr('break'))
   player.setLanguage();runner.setLang(lang)
@@ -150,7 +155,7 @@ function toggleMenu(on=$('languages').hidden){
   if(on!==$('languages').hidden)return
   $('languages').hidden=!on;$('langMenu').setAttribute('aria-expanded',String(on))
   $('langShield').hidden=!on||!handset.matches
-  washer.menu(on)
+  washer.menu(on||!pointers.hidden)
   if(handset.matches)syncScene()
 }
 function switchLanguage(next){
@@ -171,8 +176,9 @@ function updateFull(){
 function syncScene(){
   const covered=handset.matches&&(!pointers.hidden||!$('languages').hidden)
   const still=!motion||covered
+  phone.pauseMenu(!motion||reduced.matches||!$('languages').hidden)
   runner.setPaused(active!=='game'&&(still||active!=='desk'))
-  weather.pause(still||reduced.matches||!(handset.matches?['desk','profile']:['desk','tea','profile','rack','arad','audio']).includes(active))
+  weather.pause(still||reduced.matches||!(handset.matches?['desk','profile','game','film','arad']:['desk','tea','profile','rack','arad','audio']).includes(active))
   avatar.setPaused(covered||(still&&active!=='profile')||!['desk','profile'].includes(active))
 }
 function updateMotion(){
@@ -185,10 +191,13 @@ function updateMotion(){
 }
 function updateWasher(){
   washer.layout(camera.portrait,camera.deskFrame,$('hud').getBoundingClientRect().bottom,handset.matches?0:$('time').getBoundingClientRect().bottom)
-  washer.state(active==='desk'&&pointers.hidden,motion&&!reduced.matches)
+  const menu=handset.matches
+  washer.menu(!$('languages').hidden||(menu&&!pointers.hidden))
+  washer.state(active==='desk'&&(menu||pointers.hidden),motion&&!reduced.matches)
 }
 function resize(portrait,view,box){
   weather.layout(portrait)
+  phone.labels()
   updateWasher()
   if(player.active)player.layout(box)
   if(!pointers.hidden)showHints(true)
@@ -220,11 +229,13 @@ function enter(view,index=-1){
   if(prev==='eco'){player.close();ecosystem?.close();$('ecosystem').hidden=true}
   if((prev==='film'&&view!=='eco')||prev==='profile'){player.close();sound.play('eject')}
   active=view;selected=index
+  if(view==='film'&&handset.matches)drum.select(index)
   sound.setScene(view)
   const base=view==='desk'
   hideTip();toggleMenu(false);showHints(false)
   $('notice').classList.remove('show')
   document.body.dataset.view=view
+  if(handset.matches)weather.layout(camera.portrait)
   if(view==='arad'||view==='tea')document.body.classList.add('has-'+view)
   phone.show(view)
   $('brand').hidden=$('time').hidden=$('guide').hidden=!base
@@ -276,15 +287,18 @@ async function openSystem(){
   player.showMap()
 }
 function showHints(on){
+  phone.clearMenu()
   pointers.replaceChildren()
   pointers.hidden=!on
   world.inert=on&&handset.matches
+  $('deck').inert=on
   syncScene()
   updateWasher()
   $('explore').setAttribute('aria-expanded',String(on))
   $('explore').querySelector('span').textContent=tr(handset.matches?(on?'close':'menu'):(on?'hideHelp':'help'))
   $('explore').querySelector('i').innerHTML=icon(on?'close':handset.matches?'menu':'hint')
   $('motion').hidden=!on||reduced.matches
+  $('gain').hidden=!on||!handset.matches
   if(!on)return
   hideTip()
   const spots=[
@@ -299,7 +313,11 @@ function showHints(on){
     ['drawer','drawer',()=>enter('arad'),.15,.8],
     ['chair','card',()=>enter('book','contact'),.87,.79]
   ]
-  if(handset.matches)return phone.menu(spots,()=>showHints(false))
+  if(handset.matches){
+    phone.menu(spots,()=>showHints(false))
+    syncScene()
+    return
+  }
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
   svg.setAttribute('aria-hidden','true');pointers.append(svg)
   const used=[]
@@ -473,6 +491,7 @@ $('journal').onclick=()=>enter('book')
 $('chair').onclick=()=>enter('book','contact')
 $('plaque').onclick=$('enlarge').onclick=()=>enter('rack')
 $('openConsole').onclick=()=>enter('audio')
+$('gain').onclick=()=>enter('audio')
 $('console').addEventListener('click',e=>{if(e.target===$('console')&&active==='desk')enter('audio')})
 $('mute').onclick=()=>sound.toggle()
 $('langMenu').onclick=()=>toggleMenu()

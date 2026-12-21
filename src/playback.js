@@ -17,10 +17,36 @@ export function translateTime(time,from,to) {
 const el = id => document.getElementById(id)
 const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
 
+// Split at actual line boundaries on compact screens. The original wording
+// and audio timeline remain intact, including translation and seeking.
+export function captionPages(line,rows,limit,measure){
+  const lines=[]
+  let run=''
+  for(const word of line.match(/\S+\s*/gu)||[]){
+    if(run&&measure((run+word).trimEnd())>limit){lines.push(run);run=''}
+    run+=word
+  }
+  if(run)lines.push(run)
+  const pages=[]
+  for(let i=0;i<lines.length;){
+    let count=Math.ceil((lines.length-i)/Math.ceil((lines.length-i)/rows))
+    // A single long word can itself wrap, especially in Armenian at large
+    // text sizes. Give it its own page, leaving the word and timing intact.
+    for(let j=0;count>1&&j<count;j++){
+      if(measure(lines[i+j].trimEnd())>limit){count=Math.max(1,j);break}
+    }
+    pages.push(lines.slice(i,i+count).join(''))
+    i+=count
+  }
+  return pages
+}
+
 export function createPlayer({lang,sound,avatar,notice,toRack}) {
   const cinema=el('cinema'), film=el('film'), ctx=film.getContext('2d',{alpha:false})
   const bio=el('bio'), wave=el('wave'), pen=wave.getContext('2d')
   const caption=el('caption'), controls=el('transport'), seek=el('seek')
+  const reading=el('reading'),notes=el('notes'),measure=document.createElement('canvas').getContext('2d')
+  let pages=[],pageAt=-1,mobile=false
   const name=el('projectName'), label=el('elapsed'), voice=new Audio(), movie=el('movie')
   let showCC=true, active=false, playing=false, index=0, intro=false
   let duration, cues, t=0, started=0, lastPaint=-1000, lastCue=null, animation=0
@@ -47,14 +73,46 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     }
     el('cc').setAttribute('aria-pressed',String(showCC))
   }
+  function displayCaption(force){
+    const cue=cues.findLast(c=>c.at<=t && (c.until==null||t<c.until))
+    const line=cue?.text||''
+    if(cue!==lastCue||force){
+      lastCue=cue
+      caption.hidden=!(showCC&&line)
+      pages=[];pageAt=-1
+      caption.textContent=line
+      if(mobile&&!caption.hidden){
+        const style=getComputedStyle(caption)
+        const width=caption.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+        const rows=parseInt(style.getPropertyValue('--rows'),10)
+        if(rows>0&&width>0){
+          measure.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily
+          const parts=captionPages(line,rows,width-2,s=>measure.measureText(s).width)
+          if(parts.length>1){
+            const end=cue.until??cues[cues.indexOf(cue)+1]?.at??duration
+            let start=0
+            caption.replaceChildren()
+            for(const text of parts){
+              const part=document.createElement('span')
+              part.textContent=text;part.hidden=true;caption.append(part)
+              pages.push({part,at:cue.at+(end-cue.at)*start/line.length})
+              start+=text.length
+            }
+          }
+        }
+      }
+    }
+    if(!pages.length)return
+    const next=Math.max(0,pages.findLastIndex(p=>p.at<=t))
+    if(next!==pageAt){
+      if(pageAt>=0)pages[pageAt].part.hidden=true
+      pages[next].part.hidden=false;pageAt=next
+    }
+  }
   function paint(force=false){
     if(!active)return
     if(gold)return
-    const line = cues.findLast(c=>c.at<=t && (c.until==null||t<c.until))?.text||''
-    if(line!==lastCue||force){
-      caption.textContent=line;lastCue=line
-      caption.hidden=!(showCC&&line)
-    }
+    displayCaption(force)
     seek.value=t
     const pct=(100*t/duration).toFixed(3)
     seek.style.setProperty('--filled',pct+'%')
@@ -67,12 +125,13 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
       energy=measured==null?0:Math.max(measured,energy*.68)
       avatar.setEnergy(measured==null?null:energy)
       const amp=live?.09+energy:playing&&t%6<5.4?.86:.08
-      for(let i=0; i<107; i++){
-        const v=(.2+.8*Math.pow(Math.sin(i/106*Math.PI),1.1)) *
+      const bars=mobile?24:107
+      for(let i=0; i<bars; i++){
+        const v=(.2+.8*Math.pow(Math.sin(i/(bars-1)*Math.PI),1.1)) *
           Math.abs(Math.sin(t*6.9+i*.56)+Math.cos(t*5.1+i*.36)*.5+Math.sin(i*.71+t*3)*.4)
-        const h=4+amp*52*v
-        pen.fillStyle='rgba(118,217,255,'+(.67+.26*Math.cos(i*.08-t))+')'
-        pen.beginPath();pen.roundRect(i*7.5,50-h/2,3,h,1.5);pen.fill()
+        const h=(mobile?9:4)+amp*52*v
+        pen.fillStyle=mobile?'#7d411d':'rgba(118,217,255,'+(.67+.26*Math.cos(i*.08-t))+')'
+        pen.beginPath();pen.roundRect(i*800/bars,50-h/2,mobile?17:3,h,mobile?8:1.5);pen.fill()
       }
     } else if(!hasVideo) {
       if(playing&&!films[index].custom)sound.score.frame(index,t,hasVoice)
@@ -206,6 +265,8 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
   }
   function layout(box,repaint=true){
     const wrap=el('room')
+    mobile=document.body.classList.contains('phone')
+    if(repaint&&active&&!gold)displayCaption(true)
     const m=Math.min(1,box.w/1040)
     // Keep the 1440 × 900 drawing coordinates, rasterize only the pixels
     // that a phone can show and redraw paused frames on rotation.
@@ -238,6 +299,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
   }
   function open(which,box,delay){
     close();active=true;intro=which==='intro';gold=false;index=intro?0:which
+    notes.setAttribute('aria-expanded','false')
     cinema.hidden=intro;el('game').hidden=!intro
     name.hidden=intro;bio.hidden=!intro;controls.hidden=false
     layout(box,false);setLanguage(true)
@@ -258,7 +320,12 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
   }
   function toggle(){playing?pause():play()}
   el('play').onclick=toggle
-  el('cc').onclick=()=>{showCC=!showCC;playerIcon();paint(true)}
+  notes.onclick=()=>{
+    notes.setAttribute('aria-expanded',String(notes.getAttribute('aria-expanded')!=='true'))
+    reading.scrollTop=0
+  }
+  document.fonts?.addEventListener('loadingdone',()=>{if(active&&mobile&&!gold)displayCaption(true)})
+  el('cc').onclick=()=>{showCC=!showCC;reading.scrollTop=0;playerIcon();paint(true)}
   el('toRack').onclick=toRack
   seek.oninput=()=>seekTo(+seek.value)
   cinema.onclick=toggle

@@ -8,7 +8,7 @@
   <meta name="description" content="Suren Shaboyan · Interactive workspace. Business, CRM, automation and digital products in a winter studio.">
   <title>Suren Shaboyan · Workspace</title>
   <link rel="icon" type="image/svg+xml" href="assets/sign.svg">
-  <link rel="preload" as="image" href="assets/handset-first.webp" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/turntable.webp" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="high">
   <link rel="stylesheet" href="src/scene.css">
   <link rel="stylesheet" href="src/washer.css">
   <link rel="stylesheet" href="src/closeups.css">
@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="src/ecosystem.css">
   <link rel="stylesheet" href="src/tea.css">
   <link rel="stylesheet" href="src/phone.css">
+  <link rel="stylesheet" href="src/deck.css">
+  <link rel="stylesheet" href="src/handset.css">
   <link rel="modulepreload" href="src/main.js">
   <link rel="modulepreload" href="src/hologram.js">
   <link rel="modulepreload" href="src/runner.js">
@@ -29,7 +31,6 @@
   <link rel="modulepreload" href="src/washer-art.js">
   <link rel="modulepreload" href="src/score.js">
   <link rel="modulepreload" href="src/music.js">
-  <link rel="preload" as="image" type="image/avif" href="assets/handset.avif" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="low">
 </head>
 <body data-view="desk">
   <main id="room" data-label="room">
@@ -97,6 +98,17 @@
     </div>
     <div id="quiet" aria-hidden="true"><canvas></canvas></div>
     <div id="shade"></div>
+    <div id="deck">
+      <div id="drum" role="group" data-label="toRack">
+        <button id="previousTape" data-label="prev" data-icon="prev"></button>
+        <button id="cassette" aria-live="polite" aria-atomic="true">
+          <span class="rotor" aria-hidden="true"></span>
+        </button>
+        <button id="nextTape" data-label="next" data-icon="next"></button>
+      </div>
+      <button id="deckProjects"><i data-icon="play"></i><span data-text="rack"></span></button>
+      <button id="deckServices"><i data-icon="book"></i><span data-text="services"></span></button>
+    </div>
     <div id="pointers" hidden></div>
     <section id="phoneSheet" hidden aria-labelledby="sheetTitle">
       <div class="inlay">
@@ -131,6 +143,7 @@
     </aside>
     <div id="guide">
       <button id="explore" class="pill" aria-expanded="false" aria-controls="pointers"><i data-icon="hint"></i><span data-text="help"></span></button>
+      <button id="gain" class="round" data-target="console" data-label="volume" aria-controls="phoneSheet" hidden><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M5 4v11m0 5v4M14 4v4m0 5v11M23 4v9m0 5v6"/><circle cx="5" cy="17.5" r="2.5"/><circle cx="14" cy="10.5" r="2.5"/><circle cx="23" cy="15.5" r="2.5"/></svg></button>
       <button id="motion" class="round" data-label="autoMotion" hidden></button>
     </div>
     <div id="phoneScore" hidden></div>
@@ -145,6 +158,7 @@
       <canvas id="wave" width="800" height="100"></canvas>
     </div>
     <div id="caption" class="display-overlay" hidden></div>
+    <button id="notes" data-label="more" aria-expanded="false" aria-controls="bio projectName" data-icon="next"></button>
     </div>
     <div id="transport" hidden>
       <input id="seek" type="range" min="0" max="24" step="0.01" value="0" data-label="track">

@@ -740,8 +740,9 @@ export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGa
     }
     output.drawImage(c.canvas, 0, 0, canvas.width, canvas.height)
     if (hint) {
-      const fontSize = touch.matches ? 58 : 46
-      output.font = '600 ' + fontSize + 'px "Segoe UI", "Noto Sans Armenian", Arial, sans-serif'
+      const phone = document.body.classList.contains('phone')
+      const fontSize = phone ? 65 : touch.matches ? 58 : 46
+      output.font = '600 ' + fontSize + 'px ' + (phone ? 'Manrope, ' : '') + '"Segoe UI", "Noto Sans Armenian", Arial, sans-serif'
       output.textAlign = 'center'
       output.textBaseline = 'middle'
       output.fillStyle = mode === 'play' ? '#ffda82' : '#fff6e9'

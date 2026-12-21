@@ -21,7 +21,18 @@ export function createWasher(root,getLang){
   function align(){
     if(bubble.hidden)return
     const height=bubble.offsetHeight/scaleY
-    bubble.style.bottom=Math.min(beside?anchor-height/2:anchor,limit-height)+'px'
+    if(beside){
+      // A short viewport cannot always fit headline, speech and portrait together.
+      const available=500-height
+      const hud=document.getElementById('hud')
+      const brand=document.getElementById('brand')
+      brand.classList.remove('shortQuote','fullQuote')
+      if(hud.getBoundingClientRect().bottom/scaleY+8>available)brand.classList.add('shortQuote')
+      if(hud.getBoundingClientRect().bottom/scaleY+8>available)brand.classList.add('fullQuote')
+      const above=hud.getBoundingClientRect().bottom/scaleY+8
+      const top=Math.min(available,Math.max(above,440-anchor-height/2))
+      bubble.style.bottom=(440-top-height)+'px'
+    }else bubble.style.bottom=Math.min(anchor,limit-height)+'px'
   }
   function translate(){
     if(bubble.hidden)return
@@ -32,6 +43,7 @@ export function createWasher(root,getLang){
   }
   function hide(){
     clearTimeout(timeout)
+    document.getElementById('brand').classList.remove('shortQuote','fullQuote')
     bubble.hidden=true;bubble.textContent=''
   }
   function speak(){
@@ -89,19 +101,24 @@ export function createWasher(root,getLang){
       visible=show;moving=animate;sync()
     },
     layout(tall,{sx,sy,x,y},hudBottom,clockBottom){
-      beside=tall&&document.body.classList.contains('phone')
-      const end=tall?718:332
+      const mobile=document.body.classList.contains('phone')
+      beside=tall&&mobile
+      const end=tall?718:mobile?474:332
       const top=Math.max(tall?42:12,(Math.max(hudBottom,clockBottom)+7-y)/sy)
       // Give the small illustration a large, stable touch area in the right window pane.
-      const size=beside?1.5:Math.max(.47,Math.min(tall?1.57:.98,(end-top)/212))
-      const floor=beside?Math.max(top+202*size,(innerHeight*.18-y)/sy+95.5*size):
+      const size=beside?Math.max(1,60/(213*sy)):mobile?Math.max(1.03,60/(213*sy)):Math.max(.47,Math.min(tall?1.57:.88,(end-top)/212))
+      const floor=beside?440:mobile?467:
         Math.min(end,Math.max(tall?572:298,top+205*size))
-      const left=beside?713:tall?595:1175
+      // Keep the suspension in the *outside* pane. The right jamb is in
+      // front of the cables, fog and platform, even on compressed screens.
+      const pane=beside?808:tall?846:mobile?1625:1414
+      const left=beside?714:tall?595:mobile?1340:1319
       root.style.left=left+'px';root.style.top=floor+'px'
       root.style.setProperty('--size',size)
+      root.style.setProperty('--pane',(pane-left)/(size*(beside?.85:1))+'px')
       anchor=102*size;scaleY=sy
       limit=floor-(hudBottom+5-y)/sy
-      const right=(beside?60:111)*size
+      const right=111*size
       bubble.style.right=right+'px'
       bubble.style.setProperty('--ix',1/sx)
       bubble.style.setProperty('--iy',1/sy)

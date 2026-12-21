@@ -1,0 +1,324 @@
+/* The portrait-only VCR photograph measures 880 × 1787. Controls live outside
+   the camera so their text is sharp even at fractional device scales. */
+#deck{display:none}
+@media (pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100){
+  body:not(.ready) #room::before{background-size:100% 100%}
+}
+.phone.portrait[data-view=desk]{
+  --label:clamp(18px,min(6.35vw,3.3dvh),32px);
+  --tape-title:clamp(14px,min(4.45vw,2.24dvh),23px);
+  --tape-copy:clamp(13px,min(4vw,1.96dvh),19px);
+  --keyText:clamp(16px,5.45vw,26px);
+  --toolbar:max(60px,min(7.5dvh,70px))
+}
+.phone.portrait.largeText[data-view=desk]{
+  --tape-title:clamp(16px,4.8vw,25px);--tape-copy:clamp(14px,4.05vw,21px);
+  --label:clamp(21px,7vw,36px);--keyText:clamp(17px,5.85vw,32px)
+}
+.phone.portrait[data-view=desk] #world{
+  --base:url(../assets/turntable.webp);--dark:none;background:#100f15
+}
+.phone.portrait[data-view=desk] #world::after,.phone.portrait[data-view=desk] #world::before,
+.phone.portrait[data-view=desk] :is(#night,#library,#console,#journal,#chair,#deskCard,#drawer,#tea,.projector-base,#time){display:none}
+.phone.portrait[data-view=desk] #shade{background:none}
+.phone.portrait[data-view=desk] #lamp{left:94px;top:324px;width:227px;height:157px}
+.phone.portrait.night[data-view=desk] #photo{filter:brightness(.49) saturate(.64) hue-rotate(8deg)}
+.phone.portrait[data-view=desk] #projector{left:124px;top:507px;width:120px;height:316px}
+.phone.portrait[data-view=desk] #projector::after{display:none}
+.phone.portrait[data-view=desk] #monitor{
+  left:285px;top:510px;width:282px;height:211px;border-radius:46% 46% 45% 45% / 12% 12% 11% 11%;
+  clip-path:inset(0 round 20% / 13%);box-shadow:none
+}
+.phone.portrait[data-view=desk] #runner{object-fit:cover}
+.phone.portrait[data-view=desk] .glass{
+  background:repeating-linear-gradient(transparent 0 3px,#16030f3d 3px 5px),linear-gradient(155deg,#a7deff41,transparent 50%);
+  box-shadow:inset 0 0 38px #070412bc;border-radius:inherit
+}
+.phone.portrait #washer .gantry{transform:scale(.85)}
+.phone.portrait #quip{z-index:3}
+.phone.portrait #room:has(#pointers[hidden]) #brand.shortQuote small,
+.phone.portrait #room:has(#pointers[hidden]) #brand.fullQuote{display:none}
+.phone.portrait #windowCrew:has(#quip:not([hidden])){z-index:3}
+.phone.portrait[data-view=desk] #room:has(#pointers[hidden]) #hud{top:max(2.8dvh,var(--cap-top));left:6vw;right:3vw}
+.phone.portrait[data-view=desk] #brand{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.5dvh 3vw;
+  padding:0;pointer-events:none;color:#fff4dd
+}
+.phone.portrait[data-view=desk] #brand div{display:contents}
+.phone.portrait[data-view=desk] #brand img{display:block;width:11vw;max-width:58px;filter:brightness(0) invert(1)}
+.phone.portrait[data-view=desk] #brand b{font-size:clamp(17px,min(5.25vw,2.9dvh),29px)}
+.phone.portrait[data-view=desk] #brand small{
+  display:block;grid-column:1/-1;max-width:74vw;text-wrap:balance;font:700 min(7.6vw,4.45dvh)/1.04 Georgia,"Times New Roman",serif;
+  letter-spacing:-.03em;color:#fff4df;text-shadow:0 2px 6px #0008
+}
+:lang(hy).phone.portrait[data-view=desk] #brand small{font-size:min(6.1vw,3.52dvh);line-height:1.15}
+.phone.portrait[data-view=desk] #room:has(#pointers[hidden]) :is(#right,#mute){display:none}
+.phone.portrait[data-view=desk] #room:has(#pointers[hidden]) #deck{
+  display:block;position:absolute;inset:0;z-index:5;pointer-events:none
+}
+#deck button{pointer-events:auto;color:#fff1dc;outline-offset:-2px}
+#deckProjects,#deckServices{
+  position:absolute;left:6%;width:88%;height:7.65%;min-height:44px;display:flex;align-items:center;
+  gap:6vw;padding:0 7vw;font-weight:650;font-size:var(--label);text-shadow:0 2px 4px #000;border-radius:12px
+}
+#deckProjects{top:68.25%}
+#deckServices{top:77.15%}
+#deck button:active,#room:has(#deck) #guide .pill:active{background-color:#ffe9b31c}
+#deckProjects i,#deckServices i{width:8vw;height:8vw;max-width:4.8dvh;max-height:4.8dvh;color:#ffe7b8;filter:drop-shadow(0 0 5px #ff8f23)}
+#deckProjects::after,#deckServices::after{
+  content:"";margin-left:auto;width:2.9vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff 5%,#ffda77 45%,#fe7606 75%);box-shadow:0 0 4px #fb9503,0 0 13px #fc7707,0 0 0 3px #341608
+}
+:lang(hy).phone.portrait #deck :is(#deckProjects,#deckServices){font-size:calc(var(--label) * .85);gap:3vw;padding-inline:5vw}
+.phone.portrait[data-view=desk] #room:has(#pointers[hidden]) #guide{
+  top:90.7%;transform:translateY(-50%);bottom:auto;left:6%;right:6%;height:max(60px,8.8%);max-width:none;
+  display:grid;grid-template-columns:37% 60%;gap:3%
+}
+.phone.portrait[data-view=desk] #room:has(#pointers[hidden]) #guide :is(#reach,#explore){
+  display:flex;align-items:center;width:100%;height:100%;gap:2vw;font-size:var(--keyText);
+  padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none;border-radius:12px;font-weight:650
+}
+.phone.portrait[data-view=desk] #guide #explore{color:#fff2d9}
+.phone.portrait[data-view=desk] #guide #explore i{color:inherit}
+.phone.portrait[data-view=desk] #guide :is(#reach,#explore) i{display:flex;width:6.2vw;height:6.2vw}
+.phone.portrait[data-view=desk] #guide #reach{color:#23160c}
+
+/* A full-height case pivots behind the slit. The text and print share its exposed half. */
+#drum{
+  position:absolute;left:0;right:0;top:46.9%;height:17.6%;
+  pointer-events:none;isolation:isolate;--case-width:clamp(49vw,23dvh,53vw)
+}
+#drum::before,#drum::after{
+  content:"";position:absolute;left:5%;width:90%;pointer-events:none;
+  border-radius:5px/50%;transform:perspective(100px) rotateX(19deg)
+}
+#drum::before{
+  bottom:0;height:9%;background:#0b0604;
+  box-shadow:0 -2px 2px #270d04,0 -3px 1px #d0863c,0 3px 2px #130502,0 -6px 14px #321504
+}
+#drum::after{
+  bottom:-1%;height:4%;background:linear-gradient(#0d0706,#925631 32%,#351708 69%,#100905);
+  box-shadow:0 1px 2px #ffa258,inset 0 1px #321206
+}
+#drum>button:not(#cassette){
+  position:absolute;top:52%;transform:translateY(-50%);display:grid;place-items:center;
+  height:clamp(52px,7.3dvh,72px);width:clamp(52px,15vw,76px);
+  border-radius:50%;border:2px solid #150b04;
+  background:radial-gradient(ellipse at 32% 0,#493527,#201914 65%,#120a03);
+  box-shadow:inset 0 1px 1px #d5b07a,inset 0 -4px 2px #060403,0 1px 1px #f9af59,0 5px 7px #1c0804;
+  z-index:2
+}
+#previousTape{left:5%}
+#nextTape{right:5%}
+#drum>button:not(#cassette):active{filter:brightness(1.6)}
+#drum:has(.turning)>button:not(#cassette){opacity:.32}
+#drum:has(.turning) #nextTape::after{opacity:0}
+#drum>button svg{width:32px;height:32px;color:#ffdc98;filter:drop-shadow(0 0 4px #ef9b4f)}
+#cassette{
+  position:absolute;z-index:1;inset:0 3% 2%;width:94%;height:98%;touch-action:none;cursor:grab;
+  clip-path:inset(-24% 0 0);border-radius:3px
+}
+#cassette:active{cursor:grabbing}
+#cassette:focus-visible{outline:none}
+#cassette:focus-visible .jacket{outline:3px solid #88deff}
+.rotor{position:absolute;inset:0;pointer-events:none}
+#drum::after{z-index:3}
+.jacket{
+  position:absolute;top:2%;height:196%;width:var(--case-width);left:calc(50% - var(--case-width) / 2);
+  transform-origin:50% 112%;display:flex;flex-direction:column;align-items:stretch;
+  padding:5px 6px 0 9px;border-radius:7px 7px 3px 3px;
+  background:linear-gradient(90deg,#15110f,#604636 2%,#171518 3.5%,#080505 4%,#2b1f1a 93%,#171214 98%,#593521);
+  box-shadow:inset 0 1px 1px #ffe8bc,inset 1px 2px 2px #905c42,0 3px 4px #060400,4px 2px 9px #190901b0;
+  color:#201712;pointer-events:none
+}
+.jacket::before{
+  content:"";position:absolute;inset:5px 6px 50% 9px;
+  background:linear-gradient(108deg,#fff2,transparent 29%,transparent 77%,#0001);
+  box-shadow:inset 0 -8px 9px #1d0c0680,inset 2px 0 1px #31180150;pointer-events:none
+}
+.jacket>span{padding:3% 3% 2%;background:linear-gradient(115deg,#ffe2ae,#fff2d8 52%,#e7c79c);text-align:left}
+.jacket strong{font:900 var(--tape-title)/1.02 "Arial",sans-serif;letter-spacing:-.045em;display:block;white-space:nowrap}
+.jacket small{display:block;font:600 var(--tape-copy)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin-top:2px}
+.jacket i{width:100%;flex:1;background:var(--stripe) center/203% 204% no-repeat;max-height:33%}
+.jacket .firstPrint{background-image:url(../assets/covers-1.webp)}
+.jacket .secondPrint{background-image:url(../assets/covers-2.webp)}
+#drum #cassette::after{
+  content:"";position:absolute;left:calc(50% - var(--case-width) / 2 + 15px);bottom:8%;
+  width:clamp(26px,3.8dvh,38px);aspect-ratio:1;border-radius:50%;background:#160f0ce6;
+  border:1px solid #ffe2ac;box-shadow:0 1px 5px #1309018c;pointer-events:none;
+  color:#ffe8be
+}
+#drum #cassette::before{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:calc(50% - var(--case-width) / 2 + 16px + clamp(13px,1.9dvh,19px));
+  bottom:calc(8% + 1px + clamp(13px,1.9dvh,19px));transform:translate(-35%,50%);
+  border:solid transparent;border-width:6px 0 6px 10px;border-left-color:#ffe2ac
+}
+#drum #cassette.turning::before,#drum #cassette.turning::after{display:none}
+#drum>button#nextTape::after{
+  content:attr(data-count);position:absolute;top:calc(100% + 7px);color:#ffe4a8;
+  font:700 clamp(12px,3.3vw,16px)/1 monospace;white-space:nowrap;text-shadow:0 1px 3px #120400
+}
+@media(max-height:620px){
+  #drum>button#nextTape::after{display:none}
+  .jacket>span{padding-block:2%}
+}
+@media(max-width:359px){
+  #drum{--case-width:51vw}
+  #previousTape{left:4%}#nextTape{right:4%}
+  .phone.portrait.largeText[data-view=desk]{--tape-title:15px;--tape-copy:13.5px}
+}
+
+/* Wide touch screens keep the same TV and projector, with the navigation
+   keys arranged along the bottom edge of the desk. */
+.phone:not(.portrait)[data-view=desk] #world{--base:url(../assets/wide-studio.webp);--dark:none}
+.phone:not(.portrait)[data-view=desk] :is(#night,#library,#console,#journal,#chair,#deskCard,#drawer,.projector-base,#time),
+.phone:not(.portrait)[data-view=desk] #world::before,.phone:not(.portrait)[data-view=desk] #world::after{display:none}
+.phone:not(.portrait)[data-view=desk] #monitor{
+  left:583px;top:306px;width:436px;height:380px;
+  border-radius:32% / 11%;clip-path:inset(0 round 11% / 16%)
+}
+.phone:not(.portrait)[data-view=desk] .glass{background:repeating-linear-gradient(transparent 0 4px,#1303103b 4px 6px);box-shadow:inset 0 0 22px #020309ba}
+.phone:not(.portrait)[data-view=desk] #projector{left:281px;top:334px;width:187px;height:532px}
+.phone:not(.portrait)[data-view=desk] #projector::after,.phone:not(.portrait)[data-view=desk] #lamp::before{display:none}
+.phone:not(.portrait)[data-view=desk] #lamp{left:146px;top:150px;width:278px;height:204px}
+.phone:not(.portrait)[data-view=desk] #tea{left:1410px;top:642px;width:190px;height:195px}
+.phone:not(.portrait).night[data-view=desk] #photo{filter:brightness(.49) saturate(.64) hue-rotate(8deg)}
+.phone:not(.portrait)[data-view=desk] #room:has(#pointers[hidden]) :is(#deck,#guide){
+  display:flex;position:absolute;gap:8px;bottom:max(5px,env(safe-area-inset-bottom));max-width:none;z-index:6;
+  align-items:center;justify-content:center;left:var(--edge);right:calc(50% + 4px);height:var(--hit)
+}
+.phone:not(.portrait)[data-view=desk] #room:has(#pointers[hidden]) #guide{left:calc(50% + 4px);right:var(--edge)}
+.phone:not(.portrait) #deck #drum,.phone:not(.portrait) #deck button::after{display:none}
+.phone:not(.portrait) #deck :is(#deckServices,#deckProjects),.phone:not(.portrait) #guide :is(#reach,#explore){
+  position:static;width:auto;flex:1 1 0;min-width:0;min-height:var(--hit);justify-content:center;gap:8px;
+  padding:4px;border:1px solid #a57543;border-radius:12px;background:linear-gradient(#382b23,#181315);font-size:clamp(16px,2.45vw,21px)
+}
+.phone:not(.portrait) #deck :is(#deckServices,#deckProjects) i{width:22px;height:22px;max-height:none}
+.phone:not(.portrait) #guide #reach{color:#211209;background:linear-gradient(#ffe5ac,#ecad62)}
+.phone:not(.portrait)[data-view=desk] #room:has(#pointers[hidden]) #mute{display:none}
+.phone:not(.portrait)[data-view=desk] #brand b{text-shadow:0 2px 5px #000,0 0 16px #000}
+@media(orientation:landscape) and (max-width:740px){
+  .phone:not(.portrait) #deck i,.phone:not(.portrait) #guide :is(#reach,#explore) i{display:none}
+  :lang(hy).phone:not(.portrait) #deck :is(#deckServices,#deckProjects){font-size:14px}
+}
+
+/* The illustrated menu is a second view of the studio window. Objects in
+   the painting are buttons. The four titles are the only navigation rows. */
+.phone[data-view=desk] #room:has(#pointers:not([hidden])){background:#03111f}
+.phone[data-view=desk] #room:has(#pointers:not([hidden])) :is(#world,#shade){visibility:hidden}
+.phone[data-view=desk] #room:has(#pointers:not([hidden])) #hud{align-items:start;left:var(--edge);top:var(--cap-top)}
+.phone #room:has(#pointers:not([hidden])) #brand{visibility:visible;gap:1.1dvh 2vw}
+.phone.portrait #room:has(#pointers:not([hidden])) #brand small{max-width:93vw;font-size:min(8.4vw,4.27dvh);line-height:1.09}
+:lang(hy).phone.portrait #room:has(#pointers:not([hidden])) #brand small{font-size:min(6.15vw,3.55dvh)}
+.phone.portrait #room:has(#pointers:not([hidden])) #brand b{font-size:min(4.65vw,2.45dvh)}
+.phone.portrait #room:has(#pointers:not([hidden])) #brand img{width:min(9.5vw,5dvh)}
+.phone #room:has(#pointers:not([hidden])) :is(#motion,#largeText,#fullscreen){
+  position:fixed;top:var(--cap-top);left:auto;right:calc(100px + var(--edge));height:48px;width:48px;min-width:0;
+  background:transparent;box-shadow:none;border:none;backdrop-filter:none
+}
+.phone #room:has(#pointers:not([hidden])) #largeText{right:var(--edge)}
+.phone #room:has(#pointers:not([hidden])) #largeText[aria-pressed=true]{color:#ffce77}
+.phone #room:has(#pointers:not([hidden])) #fullscreen{right:calc(50px + var(--edge))}
+.phone #room:has(#pointers:not([hidden])) #guide{
+  max-width:none;top:auto;bottom:var(--base-pad);background:#03111f;transform:none
+}
+.phone.portrait #room:has(#pointers:not([hidden])) #guide #reach{flex:1.35;border-radius:14px}
+.phone.portrait #room:has(#pointers:not([hidden])) #guide #explore{border:0;background:none;box-shadow:none}
+.phone.portrait #room:has(#pointers:not([hidden])) :is(#langMenu,#mute,#gain){
+  position:fixed;left:var(--edge);bottom:calc(var(--base-pad) + var(--hit) + 6px);
+  display:flex;width:calc((100vw - 2 * var(--edge) - var(--hit)) * .51);height:var(--toolbar);align-items:center;justify-content:center;
+  border:0;background:none;box-shadow:none;gap:1.6vw;border-radius:0;backdrop-filter:none;font-size:clamp(15px,4.6vw,22px)
+}
+.phone.portrait #room:has(#pointers:not([hidden])) #mute{
+  left:auto;right:calc(var(--edge) + var(--hit));width:calc((100vw - 2 * var(--edge) - var(--hit)) * .49)
+}
+.phone.portrait #room:has(#pointers:not([hidden])) #gain{left:auto;right:var(--edge);width:var(--hit);color:#efc489}
+.phone.portrait #room:has(#pointers:not([hidden])) :is(#mute,#gain){border-left:1px solid #cca27044}
+.phone.portrait #room:has(#pointers:not([hidden])) #langMenu i{display:inline-flex;width:22px;height:22px}
+.phone.portrait #room:has(#pointers:not([hidden])) :is(#langMenu,#mute)::before{content:attr(data-caption);order:1}
+.phone.portrait #room:has(#pointers:not([hidden])) #langMenu span{order:2;color:#ffd787}
+.phone.portrait #room:has(#pointers:not([hidden])) #mute::after{content:"";order:2;width:34px;height:21px;border-radius:22px;background:radial-gradient(circle at 11px,#fff 7px,transparent 8px),#425064}
+.phone.portrait #room:has(#pointers:not([hidden])) #mute[aria-pressed=true]::after{background:radial-gradient(circle at 23px,#fff 7px,transparent 8px),#ecaf52}
+.phone #pointers{
+  inset:calc(var(--cap-top) + 15dvh) 0 calc(var(--base-pad) + var(--hit) + var(--toolbar) + 8px);
+  padding:0 var(--edge);background:#03111f;display:flex;flex-direction:column;gap:0;backdrop-filter:none;scroll-padding:0
+}
+.phone #pointers .sill{
+  position:relative;flex:0 0 min(56.22vw,calc(100% - 4 * max(60px,8.5dvh)));min-height:110px;margin:0 calc(-1 * var(--edge));
+  background:url(../assets/menu-night.webp) center/100% 100% no-repeat;
+  mask-image:linear-gradient(transparent,#000 10%,#000 91%,transparent)
+}
+.phone.night #pointers .sill{filter:brightness(.66) saturate(.79)}
+#sillMotion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.phone #pointers button{
+  transform:none;letter-spacing:0;backdrop-filter:none;background:transparent;box-shadow:none;animation:none;
+  border:none;border-radius:0;color:#ffefd6;white-space:normal
+}
+.phone #pointers button::before{display:none}
+.phone #pointers .sill button{
+  position:absolute;min-height:60px;min-width:60px;padding:0;border-radius:30%;outline-offset:-2px
+}
+.sill [data-target=lamp]{left:3%;top:16%;width:26%;height:39%}
+.sill [data-target=tea]{left:17%;bottom:11%;width:18%;height:30%}
+.sill [data-target=drawer]{left:64%;top:30%;width:30%;height:63%}
+.phone #pointers>button{
+  position:relative;width:100%;flex:1 0 max(60px,8.5dvh);
+  padding:0 3vw 0 1.5vw;gap:4.5vw;flex-direction:row;justify-content:flex-start;text-align:left;
+  font:550 var(--label)/1.2 var(--serif);letter-spacing:-.018em;
+  border-bottom:1px solid transparent;border-image:linear-gradient(90deg,#b6824000,#b6824080 17%,#b6824060 88%,#b6824000) 1
+}
+.phone #pointers button:active{background:radial-gradient(ellipse at 30% 50%,#da943425,transparent 85%)}
+.phone #pointers>button i{
+  flex:none;display:block;width:clamp(52px,min(16vw,8.2dvh),78px);height:auto;aspect-ratio:1;
+  background:url(../assets/instruments.webp) 0 0/200% 200% no-repeat;filter:drop-shadow(0 3px 4px #0102039c)
+}
+.phone #pointers>button[data-target=journal] i{background-position:100% 0}
+.phone #pointers>button[data-target=library] i{background-position:0 100%}
+.phone #pointers>button[data-target=monitor] i{background-position:100% 100%}
+.phone #pointers>button svg{flex:none;width:clamp(26px,8vw,42px);height:20px;color:#efbc70;margin-left:auto}
+@media(max-width:380px),(max-height:640px){
+  .phone.portrait #room:has(#pointers:not([hidden])) #brand b{font-size:min(4.25vw,2.55dvh)}
+  .phone.portrait #room:has(#pointers:not([hidden])) #brand img{width:8vw}
+  .phone.portrait #room:has(#pointers:not([hidden])) #brand small{font-size:min(7.5vw,3.8dvh)}
+  .phone.portrait #room:has(#pointers:not([hidden])) #langMenu i,
+  .phone.portrait #room:has(#pointers:not([hidden])) #mute svg{display:none}
+}
+@media(max-width:440px){
+  .phone.portrait #room:has(#pointers:not([hidden])) #langMenu i{display:none}
+}
+.phone:not(.portrait) #room:has(#pointers:not([hidden])) #guide{left:51%;right:var(--edge)}
+.phone:not(.portrait) #room:has(#pointers:not([hidden])) #langMenu{
+  display:flex;position:fixed;bottom:var(--base-pad);left:var(--edge);right:auto;top:auto
+}
+.phone:not(.portrait) #room:has(#pointers:not([hidden])) :is(#mute,#gain){position:fixed;bottom:var(--base-pad);left:calc(var(--edge) + 8px + var(--hit))}
+.phone:not(.portrait) #room:has(#pointers:not([hidden])) #gain{left:calc(var(--edge) + 16px + 2 * var(--hit))}
+.phone:not(.portrait) #pointers{
+  --label:clamp(18px,3vw,27px);inset:calc(var(--cap-top) + 46px) 0 calc(var(--base-pad) + var(--hit) + 7px);
+  display:grid;grid-template-columns:49% 51%;grid-template-rows:repeat(4,minmax(60px,1fr));align-content:start
+}
+.phone:not(.portrait) #pointers .sill{grid-column:1;grid-row:1/5;align-self:center;margin:0 3vw 0 0;width:96%;aspect-ratio:1.78}
+.phone:not(.portrait) #pointers>button{min-height:60px;padding:0 1vw;gap:2.5vw}
+.phone:not(.portrait) #pointers>button i{width:clamp(52px,14dvh,75px)}
+.phone:not(.portrait).largeText #pointers>button{font-size:clamp(20px,3.55vw,31px)}
+@media(orientation:landscape) and (max-height:380px){
+  .phone:not(.portrait) #pointers{grid-template-columns:44% 28% 28%;grid-template-rows:repeat(2,minmax(78px,1fr))}
+  .phone:not(.portrait) #pointers .sill{grid-row:1/3;max-height:100%}
+  .phone:not(.portrait) #pointers>button{flex-direction:column;gap:2px;justify-content:center;min-height:78px;font-size:clamp(16px,2.8vw,21px);padding:0}
+  .phone:not(.portrait) #pointers>button i{width:48px}
+  .phone:not(.portrait) #pointers>button svg{display:none}
+  .phone:not(.portrait):lang(hy) #pointers>button{font-size:clamp(13px,2.37vw,19px)}
+}
+@media(max-height:680px){
+  .phone.portrait #room:has(#pointers:not([hidden])) #brand small{display:none}
+  .phone.portrait #room:has(#pointers:not([hidden])) #brand{min-height:46px}
+  .phone.portrait #pointers{top:calc(var(--cap-top) + 48px)}
+  .phone.portrait[data-view=desk]{--base-pad:max(9px,env(safe-area-inset-bottom))}
+}
+@media(max-height:550px){
+  .phone.portrait #pointers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(98px,1fr) repeat(2,86px)}
+  .phone.portrait #pointers .sill{grid-column:1/-1;min-height:0;max-height:52vw}
+  .phone.portrait #pointers>button{flex-direction:column;justify-content:center;gap:1px;font-size:min(5.7vw,21px);padding:2px}
+  .phone.portrait #pointers>button i{width:50px}
+  .phone.portrait #pointers>button svg{display:none}
+  .phone.portrait:lang(hy) #pointers>button{font-size:min(4.4vw,19px)}
+}

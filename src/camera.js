@@ -9,13 +9,18 @@ export function createCamera(world,onResize) {
     const ratio=vw/vh
     portrait=ratio<1.09
     document.body.classList.toggle('portrait',portrait)
-    const W=world.offsetWidth,H=world.offsetHeight
+    // Mobile close-ups have a fluid stage. The desk still has fixed photo coordinates,
+    // including when the phone was rotated while a tape was playing.
+    const mobile=document.body.classList.contains('phone')
+    const W=mobile?(portrait?898:1672):world.offsetWidth,H=mobile?(portrait?1752:941):world.offsetHeight
     let sx=vw/W, sy=vh/H
-    if(portrait&&document.body.classList.contains('phone')){
-      // Keep the full desk in frame. Crop the sky and chair on short screens.
-      sy=clamp(sy,Math.min(sx*.91,vh/1480),sx*1.045)
-      const spare=vh-H*sy
-      base={sx,sy,x:0,y:spare*(spare<0 ? .25 : .5)}
+    if(mobile){
+      // Align physical keys with their independent, viewport-sized touch targets.
+      if(!portrait){
+        const keyHeight=parseFloat(getComputedStyle(document.body).getPropertyValue('--hit'))||60
+        sy=Math.min(sy,(vh-keyHeight)/876)
+      }
+      base={sx,sy,x:0,y:0}
       updateSizes()
       return
     }
@@ -41,6 +46,7 @@ export function createCamera(world,onResize) {
   }
   function frameOf(target){
     if(target==='desk')return {...base}
+    if(document.body.classList.contains('phone'))return {sx:1,sy:1,x:0,y:0}
     const vertical=vh>vw
     let box=getBox(({game:'monitor',film:'monitor',rack:'library',audio:'console',profile:'projector',book:'journal',eco:'library',arad:'drawer',tea:'tea'})[target])
     let {w,h,x:cx,y:cy}=box
@@ -77,17 +83,6 @@ export function createCamera(world,onResize) {
       case 'tea':
         scale=Math.min(vw*.59/w,vh*.41/h);ty=.59;tx=vertical?.52:.66;break
     }
-    if(document.body.classList.contains('phone')&&['profile','film','game'].includes(target)){
-      const safe=document.getElementById('hud').getBoundingClientRect().bottom+14
-      const wide=vw>vh
-      const play=target==='game'
-      const area=wide||play?vh-safe-(play?100:16):Math.min(vh*.34,vh-safe-282)
-      const height=Math.max(100,area)
-      scale=Math.min(vw*(wide&&!play?.45:.94)/w,height/h)
-      tx=wide&&!play?.247:.5
-      ty=(safe+(wide||play?height:h*scale)/2)/vh
-      if(!play)world.parentElement.style.setProperty('--read-top',safe+h*scale+10+'px')
-    }
     // Clamp where the camera would otherwise see through the edges of the set.
     const maxX=world.offsetWidth*scale, maxY=world.offsetHeight*scale
     const sx=scale,sy=scale
@@ -112,14 +107,19 @@ export function createCamera(world,onResize) {
     if(u<1)frame=requestAnimationFrame(animate)
   }
   function go(target,ms=900){
+    const cut=document.body.classList.contains('phone')
     cancelAnimationFrame(frame)
     frame=0; view=target; started=performance.now()
     from=current||base; next=frameOf(target)
-    duration=(paused||smallMotion.matches)?0:ms
+    duration=(paused||smallMotion.matches||cut)?0:ms
     animate(started)
     return {duration,rect:rect('monitor',next)}
   }
   function rect(id,cam=current){
+    if(view!=='desk'&&document.body.classList.contains('phone')){
+      const {x,y,width:w,height:h}=document.getElementById(id).getBoundingClientRect()
+      return {x,y,w,h}
+    }
     const b=getBox(id)
     return {x:cam.x+(b.x-b.w/2)*cam.sx,y:cam.y+(b.y-b.h/2)*cam.sy,w:b.w*cam.sx,h:b.h*cam.sy}
   }

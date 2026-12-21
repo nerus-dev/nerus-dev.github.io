@@ -3,14 +3,16 @@
 #windowCrew{position:absolute;z-index:1;width:0;height:0;pointer-events:none}
 #washer{position:absolute;left:-107px;top:-202px;width:214px;height:213px;transform:scale(var(--size));transform-origin:107px 202px;pointer-events:auto;border-radius:24px}
 /* Scale the illustration and both cables together, independently of the tap target. */
-#washer .gantry{position:absolute;inset:0;pointer-events:none}
-.phone.portrait #washer .gantry{transform:scale(.4)}
+#washer .gantry{
+  position:absolute;inset:0;pointer-events:none;opacity:.96;
+  clip-path:polygon(-30% -560%,calc(50% + var(--pane)) -560%,calc(50% + var(--pane)) 115%,-30% 115%)
+}
 #washer canvas{position:absolute;top:-8px;left:-21px;width:272px;height:230px;pointer-events:none}
-#washer .gantry::before,#washer .gantry::after{content:"";position:absolute;z-index:-1;bottom:20px;width:3px;height:1200px;background:linear-gradient(90deg,#050d18db,#a7b4bbba 47%,#152135db);box-shadow:1px 0 1px #0004;pointer-events:none}
+#washer .gantry::before,#washer .gantry::after{content:"";position:absolute;z-index:-1;bottom:20px;width:3px;height:1200px;background:linear-gradient(90deg,#050d18d9,#9cb0c2a1 47%,#152135d1);box-shadow:1px 0 1px #0004;pointer-events:none}
 #washer .gantry::before{left:7.5px}
 #washer .gantry::after{right:7.5px}
 #washer:focus-visible{outline:2px solid #ffe4b6;outline-offset:6px}
-.night #washer canvas{filter:brightness(.86) saturate(.95)}
+.night #washer canvas{filter:brightness(.84) saturate(.9)}
 #quip{position:absolute;right:0;bottom:0;width:max-content;max-width:var(--available);padding:.72em 1.02em .78em;
   font:600 15px/1.34 "Segoe UI",Arial,sans-serif;color:#1a293b;background:linear-gradient(145deg,#fff9eb,#f4e3c6);
   border:1px solid #fff3d5;border-radius:19px 19px 4px 19px;box-shadow:0 5px 20px #06112470,inset 0 0 0 2px #96602527;
