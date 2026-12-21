@@ -1,5 +1,6 @@
 import { createCamera, clamp } from './camera.js'
 import { createWeather } from './weather.js'
+import { createWasher } from './washer.js'
 import { createRunner } from './runner.js'
 import { createHologram } from './hologram.js'
 import { createSound } from './sound.js'
@@ -25,6 +26,7 @@ const world=$('world'), drawer=$('drawer'), pointers=$('pointers')
 const weather=createWeather($('weather'))
 const quiet=teaCloseup($('quiet'))
 const camera=createCamera(world,resize)
+const washer=createWasher($('windowCrew'),()=>lang)
 weather.layout(camera.portrait)
 const saved=store.get('level',.46)
 const sound=createSound(Number.isFinite(saved)?clamp(saved,0,1):.46,store.get('muted',false),updateSound)
@@ -119,6 +121,7 @@ function updateLocale(){
   all('[data-label]').forEach(n=>n.setAttribute('aria-label',tr(n.dataset.label)))
   all('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)))
   $('langMenu').querySelector('span').textContent=lang.toUpperCase()
+  washer.translate()
   $('tea').setAttribute('aria-label',tr('break'))
   player.setLanguage();runner.setLang(lang)
   updateSound(sound.volume,sound.muted);lampStatus();updateMotion();updateFull();updateDetails()
@@ -127,7 +130,9 @@ function updateLocale(){
   if(active==='eco')ecosystem?.render()
 }
 function toggleMenu(on=$('languages').hidden){
+  if(on!==$('languages').hidden)return
   $('languages').hidden=!on;$('langMenu').setAttribute('aria-expanded',String(on))
+  washer.menu(on)
 }
 function switchLanguage(next){
   if(!(next in languages))return
@@ -151,11 +156,17 @@ function updateMotion(){
   weather.pause(still||reduced.matches||!['desk','tea','profile','rack','arad','audio'].includes(active))
   avatar.setPaused((still&&active!=='profile')||!['desk','profile'].includes(active))
   camera.pause(still)
+  updateWasher()
   $('motion').innerHTML=icon(still?'play':'pause')
   aria('motion',still?'resumeMotion':'autoMotion')
 }
+function updateWasher(){
+  washer.layout(camera.portrait,camera.deskFrame,$('hud').getBoundingClientRect().bottom,$('time').getBoundingClientRect().bottom)
+  washer.state(active==='desk'&&pointers.hidden,motion&&!reduced.matches)
+}
 function resize(portrait,view,box){
   weather.layout(portrait)
+  updateWasher()
   if(player.active)player.layout(box)
   if(!pointers.hidden)showHints(true)
   hideTip()
@@ -242,6 +253,7 @@ async function openSystem(){
 function showHints(on){
   pointers.replaceChildren()
   pointers.hidden=!on
+  updateWasher()
   $('explore').setAttribute('aria-expanded',String(on))
   $('explore').querySelector('span').textContent=tr(on?'hideHelp':'help')
   $('explore').querySelector('i').innerHTML=icon(on?'close':'hint')

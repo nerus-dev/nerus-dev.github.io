@@ -120,5 +120,5 @@ export function createCamera(world,onResize) {
   composition();go('desk',0)
   window.addEventListener('resize',resize)
   window.addEventListener('pointermove',drift,{passive:true})
-  return {go,rect,resize,get portrait(){return portrait},get active(){return view},pause(state){paused=state}}
+  return {go,rect,resize,get portrait(){return portrait},get deskFrame(){return base},get active(){return view},pause(state){paused=state}}
 }
