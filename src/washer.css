@@ -2,10 +2,13 @@
 #weather{pointer-events:none}
 #windowCrew{position:absolute;z-index:1;width:0;height:0;pointer-events:none}
 #washer{position:absolute;left:-107px;top:-202px;width:214px;height:213px;transform:scale(var(--size));transform-origin:107px 202px;pointer-events:auto;border-radius:24px}
+/* Scale the illustration and both cables together, independently of the tap target. */
+#washer .gantry{position:absolute;inset:0;pointer-events:none}
+.phone.portrait #washer .gantry{transform:scale(.4)}
 #washer canvas{position:absolute;top:-8px;left:-21px;width:272px;height:230px;pointer-events:none}
-#washer::before,#washer::after{content:"";position:absolute;z-index:-1;bottom:20px;width:3px;height:1200px;background:linear-gradient(90deg,#050d18db,#a7b4bbba 47%,#152135db);box-shadow:1px 0 1px #0004;pointer-events:none}
-#washer::before{left:7.5px}
-#washer::after{right:7.5px}
+#washer .gantry::before,#washer .gantry::after{content:"";position:absolute;z-index:-1;bottom:20px;width:3px;height:1200px;background:linear-gradient(90deg,#050d18db,#a7b4bbba 47%,#152135db);box-shadow:1px 0 1px #0004;pointer-events:none}
+#washer .gantry::before{left:7.5px}
+#washer .gantry::after{right:7.5px}
 #washer:focus-visible{outline:2px solid #ffe4b6;outline-offset:6px}
 .night #washer canvas{filter:brightness(.86) saturate(.95)}
 #quip{position:absolute;right:0;bottom:0;width:max-content;max-width:var(--available);padding:.72em 1.02em .78em;

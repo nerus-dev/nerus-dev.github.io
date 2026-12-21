@@ -17,9 +17,11 @@ export function createWasher(root,getLang){
   const bubble=root.querySelector('#quip')
   let draw,visible=false,moving=false,frame=0,last=0,timeout
   let index=-1,untilLine=2.6,wind=0,stroke=0,gaze=0
-  let anchor=0,limit=0,scaleY=1
+  let anchor=0,limit=0,scaleY=1,beside=false
   function align(){
-    if(!bubble.hidden)bubble.style.bottom=Math.min(anchor,limit-bubble.offsetHeight/scaleY)+'px'
+    if(bubble.hidden)return
+    const height=bubble.offsetHeight/scaleY
+    bubble.style.bottom=Math.min(beside?anchor-height/2:anchor,limit-height)+'px'
   }
   function translate(){
     if(bubble.hidden)return
@@ -79,19 +81,26 @@ export function createWasher(root,getLang){
       if(visible===show&&moving===animate)return
       visible=show;moving=animate;sync()
     },
-    layout(tall,{sx,sy,y},hudBottom,clockBottom){
-      const left=tall?595:1175,end=tall?718:332
+    layout(tall,{sx,sy,x,y},hudBottom,clockBottom){
+      beside=tall&&document.body.classList.contains('phone')
+      const end=tall?718:332
       const top=Math.max(tall?42:12,(Math.max(hudBottom,clockBottom)+7-y)/sy)
-      const size=Math.max(.47,Math.min(tall?1.57:.98,(end-top)/212))
-      const floor=Math.min(end,Math.max(tall?572:298,top+205*size))
+      // Give the small illustration a large, stable touch area in the right window pane.
+      const size=beside?1.5:Math.max(.47,Math.min(tall?1.57:.98,(end-top)/212))
+      const floor=beside?Math.max(top+202*size,(innerHeight*.18-y)/sy+95.5*size):
+        Math.min(end,Math.max(tall?572:298,top+205*size))
+      const left=beside?713:tall?595:1175
       root.style.left=left+'px';root.style.top=floor+'px'
       root.style.setProperty('--size',size)
       anchor=102*size;scaleY=sy
       limit=floor-(hudBottom+5-y)/sy
-      bubble.style.right=111*size+'px'
+      const right=(beside?60:111)*size
+      bubble.style.right=right+'px'
       bubble.style.setProperty('--ix',1/sx)
       bubble.style.setProperty('--iy',1/sy)
-      bubble.style.setProperty('--available',Math.min(innerHeight<520?255:205,(left-111*size-(tall?104:340))*sx-8)+'px')
+      const available=beside?(left-right)*sx+x-12:
+        Math.min(innerHeight<520?255:205,(left-right-(tall?104:340))*sx-8)
+      bubble.style.setProperty('--available',available+'px')
       align()
     }
   }

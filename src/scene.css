@@ -93,9 +93,9 @@ body[data-view=desk] #console{cursor:zoom-in}
 #console [data-lang=ru]{left:33.5%}
 #console [data-lang=en]{left:53.15%}
 #console [data-lang] i{width:73%;height:auto;aspect-ratio:1.65;border-radius:1px;box-shadow:inset 0 0 2px #0008,0 .4px 1px #fff8;filter:saturate(.91) brightness(.89);transition:filter .2s}
-#console [data-lang=hy] i{background:linear-gradient(#db163c 33.3%,#17479e 33.3% 66.66%,#ffaa20 66.66%)}
-#console [data-lang=ru] i{background:linear-gradient(#fff 33.3%,#154bad 33.3% 66.66%,#e13636 66.66%)}
-#console [data-lang=en] i{background:linear-gradient(transparent 39%,#c61938 39% 61%,transparent 61%),linear-gradient(90deg,transparent 44%,#c61938 44% 56%,transparent 56%),linear-gradient(transparent 33%,white 33% 67%,transparent 67%),linear-gradient(90deg,transparent 40%,white 40% 60%,transparent 60%),linear-gradient(31deg,transparent 44%,white 44% 47%,#c61938 47% 53%,white 53% 56%,transparent 56%),linear-gradient(-31deg,#153371 44%,white 44% 47%,#c61938 47% 53%,white 53% 56%,#153371 56%)}
+#console [data-lang=hy] i,.phone :is(#sheetItems,#languages) [data-lang=hy] i{background:linear-gradient(#db163c 33.3%,#17479e 33.3% 66.66%,#ffaa20 66.66%)}
+#console [data-lang=ru] i,.phone :is(#sheetItems,#languages) [data-lang=ru] i{background:linear-gradient(#fff 33.3%,#154bad 33.3% 66.66%,#e13636 66.66%)}
+#console [data-lang=en] i,.phone :is(#sheetItems,#languages) [data-lang=en] i{background:linear-gradient(transparent 39%,#c61938 39% 61%,transparent 61%),linear-gradient(90deg,transparent 44%,#c61938 44% 56%,transparent 56%),linear-gradient(transparent 33%,white 33% 67%,transparent 67%),linear-gradient(90deg,transparent 40%,white 40% 60%,transparent 60%),linear-gradient(31deg,transparent 44%,white 44% 47%,#c61938 47% 53%,white 53% 56%,transparent 56%),linear-gradient(-31deg,#153371 44%,white 44% 47%,#c61938 47% 53%,white 53% 56%,#153371 56%)}
 #console [data-lang]:is(:hover,[aria-pressed=true]){box-shadow:0 0 0 1px #ffe6b2,inset 0 0 5px #fff2c8,0 0 8px #f9bd51de;transform:translateY(1.3px)}
 #console [data-lang]:is(:hover,[aria-pressed=true]) i{filter:brightness(1.1)}
 #console [data-lang]:active{transform:translateY(2.5px)}

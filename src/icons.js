@@ -1,4 +1,11 @@
 const lines = {
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  book:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 4h4m-4 4h4"/>',
+  person:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',
+  cup:'<path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 10h2a3 3 0 0 1 0 6h-2M7 6V3m5 3V3"/>',
+  game:'<path d="M6 6h12c3 0 6 15 1 13l-4-4H9l-4 4C0 21 3 6 6 6ZM6 11h4m-2-2v4m7-2v.1m2-2v.1"/>',
+  robot:'<rect x="3" y="6" width="18" height="14" rx="5"/><path d="M12 6V2m-4 9v3m8-3v3"/>',
+  bulb:'<path d="M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4Zm1 4h4"/>',
   contact:'<path d="M5 18 3 21l6-2h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a4 4 0 0 0 2 3Z"/><path d="M8 10h8m-8 4h5"/>',
   phone:'<path d="m8 3 2 5-3 2q2 5 7 7l2-3 5 2v3q0 2-2 2C10 21 3 14 3 5q0-2 2-2Z"/>',
   email:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/>',

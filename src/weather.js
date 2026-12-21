@@ -1,16 +1,19 @@
 export function createWeather(canvas) {
   const ctx=canvas.getContext('2d'), rand=Math.random
-  let portrait=false,w,h,realH,glass,tea,dots=[],lights=[],previous=0,paused=false,wind=0,target=0,clock=0,boost=1
+  let portrait=false,w,h,glass,tea,dots=[],lights=[],previous=0,paused=false,wind=0,target=0,clock=0,boost=1
   const flake=document.createElement('canvas');flake.width=32;flake.height=32
   const f=flake.getContext('2d'), glow=f.createRadialGradient(16,16,0,16,16,16)
   for(const [k,a] of [[0,1],[.35,.92],[.57,.68],[.74,.23],[1,0]])glow.addColorStop(k,'rgba(230,244,255,'+a+')')
   f.fillStyle=glow;f.fillRect(0,0,32,32)
   function layout(isTall){
-    portrait=isTall;w=isTall?941:1672;realH=isTall?1672:941;h=isTall?893:498
+    const phone=isTall&&document.body.classList.contains('phone')
+    portrait=isTall;w=canvas.parentElement.offsetWidth
+    h=phone?991:isTall?893:498
     canvas.width=w;canvas.height=h;canvas.style.height=h+'px'
-    tea=isTall?[878,893]:[1439,497]
+    tea=phone?[816,972]:isTall?[878,893]:[1439,497]
     // Each path follows the glass, excluding the metal silhouettes and the laptop.
-    glass=new Path2D(isTall?
+    glass=new Path2D(phone?
+      'M74 0H837V719H581V688Q581 673 567 673H272Q258 673 258 688V719H77V651L258 596Q221 523 148 532L133 489L118 477L108 493L112 516L74 555Z':isTall?
       'M96 25H846V849H603V759Q603 752 589 752H350Q336 752 336 762V849H96V790L193 761Q182 696 131 707L117 689H96Z':
       'M218 0H303V225L278 228L269 254L218 287Z M220 296L273 266L275 278Q238 287 220 316Z M222 390L302 379V458H222Z M319 0H1414V457H1007V314Q1008 300 996 300H670Q659 300 659 314V458H320V376L437 345Q435 267 319 271Z M1435 0H1501V457H1435Z')
     dots=Array.from({length:isTall?442:480},()=>{
@@ -18,7 +21,8 @@ export function createWeather(canvas) {
       return {x:rand()*w,y:rand()*h,p:rand()*6.28,s:1.1+d*3.8,a:.19+rand()*.65,v:13+d*53}
     })
     const b=isTall?[321,684]:[318,228]
-    lights=(isTall?[[128,706],[711,694],[646,734],[288,742],[447,727],[669,778],[633,762],[817,739],[751,737],[212,712]]:
+    lights=(phone?[[165,514],[251,503],[329,545],[393,508],[541,494],[626,575],[656,594],[707,526],[805,546],[761,593],[352,627],[546,682]]:
+      isTall?[[128,706],[711,694],[646,734],[288,742],[447,727],[669,778],[633,762],[817,739],[751,737],[212,712]]:
       [[765,277],[1028,299],[1282,369],[1382,314],[503,248],[1197,261],[823,242],[1454,289],[1263,340],[582,293],[612,302],[618,245],[725,291],[481,390],[1146,280],[1138,351],[380,244],[1182,317],[1354,283],[1352,230],[1058,315],[854,274]])
       .map(([x,y])=>({x,y,t:rand()*7,r:rand()*2.6+1.8}))
     draw()

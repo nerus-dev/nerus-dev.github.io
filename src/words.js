@@ -1,4 +1,9 @@
 const copy = {
+  menu:['Меню','Մենյու','Menu'],
+  largeText:['Крупный текст и кнопки','Խոշոր տեքստ և կոճակներ','Larger text and buttons'],
+  about:['Обо мне','Իմ մասին','About me'],
+  window:['Арад за окном','Արադը պատուհանի մոտ','Arad at the window'],
+  contents:['Содержание','Բովանդակություն','Contents'],
   room: ['Мастерская Сурена','Սուրենի աշխատասենյակը','Suren’s workspace'],
   workspace:['Рабочее пространство','Աշխատասենյակ','Personal workspace'],
   motto:['Меньше затрат. Выше эффективность.','Ավելի քիչ ծախսեր։ Ավելի բարձր արդյունավետություն։','Lower costs. Greater efficiency.'],

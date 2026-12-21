@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="src/journal.css">
   <link rel="stylesheet" href="src/ecosystem.css">
   <link rel="stylesheet" href="src/tea.css">
+  <link rel="stylesheet" href="src/phone.css">
 </head>
 <body data-view="desk">
   <main id="room" data-label="room">
@@ -25,7 +26,7 @@
       <div id="windowCrew" hidden>
         <img id="robotParts" src="assets/robot.webp" alt="" hidden>
         <button id="washer" type="button" data-label="washer" aria-describedby="quip">
-          <canvas width="816" height="690" aria-hidden="true"></canvas>
+          <span class="gantry" aria-hidden="true"><canvas width="816" height="690"></canvas></span>
         </button>
         <span id="quip" hidden></span>
       </div>
@@ -81,19 +82,32 @@
     <div id="quiet" aria-hidden="true"><canvas></canvas></div>
     <div id="shade"></div>
     <div id="pointers" hidden></div>
+    <section id="phoneSheet" hidden aria-labelledby="sheetTitle">
+      <div class="inlay">
+        <h2 id="sheetTitle"></h2>
+        <div id="sheetItems"></div>
+        <div id="phoneVolume">
+          <label for="level"><span data-text="volume"></span><output for="level"></output></label>
+          <input type="range" id="level" min="0" max="100" data-label="volume">
+        </div>
+      </div>
+    </section>
     <aside id="hud">
       <div id="brand"><img src="assets/sign.svg" alt=""><div><b data-text="name"></b><small data-text="motto"></small></div></div>
       <button id="back" class="pill" data-label="back" hidden><i data-icon="back"></i><span data-text="back"></span></button>
       <div id="right">
         <div id="time" data-label="clock"><i data-icon="snow"></i><span data-text="city"></span><time></time></div>
         <button class="pill" id="reach" data-label="reach" aria-controls="notebook"><i data-icon="contact"></i><span data-text="reach"></span><span data-text="reachShort"></span></button>
+        <button class="round" id="largeText" hidden data-label="largeText" aria-pressed="false"><span aria-hidden="true">A<span>a</span></span></button>
         <div id="locale">
           <button class="pill" id="langMenu" data-label="language" aria-expanded="false" aria-controls="languages"><i data-icon="globe"></i><span></span></button>
           <div id="languages" hidden>
-            <button lang="hy" data-lang="hy">Հայերեն</button>
-            <button lang="ru" data-lang="ru">Русский</button>
-            <button lang="en" data-lang="en">English</button>
+            <div class="languageHeading" hidden><strong data-text="language"></strong><button id="closeLang" class="round" data-label="close" data-icon="close"></button></div>
+            <button lang="hy" data-lang="hy"><i class="flag" hidden></i>Հայերեն</button>
+            <button lang="ru" data-lang="ru"><i class="flag" hidden></i>Русский</button>
+            <button lang="en" data-lang="en"><i class="flag" hidden></i>English</button>
           </div>
+          <button id="langShield" hidden tabindex="-1" data-label="close"></button>
         </div>
         <button id="mute" class="round"></button>
         <button id="fullscreen" class="round" data-label="full"><i data-icon="full"></i></button>
@@ -103,6 +117,9 @@
       <button id="explore" class="pill" aria-expanded="false" aria-controls="pointers"><i data-icon="hint"></i><span data-text="help"></span></button>
       <button id="motion" class="round" data-label="autoMotion" hidden></button>
     </div>
+    <div id="phoneScore" hidden></div>
+    <button id="phoneJump" class="pill" hidden></button>
+    <div id="reading">
     <div id="projectName" class="display-overlay" hidden><span></span><strong id="benefit"></strong><span data-text="demo"></span></div>
     <div id="bio" class="display-overlay" hidden>
       <div class="channel"><i></i><span data-text="focus"></span></div>
@@ -112,6 +129,7 @@
       <canvas id="wave" width="800" height="100"></canvas>
     </div>
     <div id="caption" class="display-overlay" hidden></div>
+    </div>
     <div id="transport" hidden>
       <input id="seek" type="range" min="0" max="24" step="0.01" value="0" data-label="track">
       <div class="ctl">

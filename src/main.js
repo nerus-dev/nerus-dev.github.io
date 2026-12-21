@@ -10,6 +10,7 @@ import { languages, lookup } from './words.js'
 import { profile } from './content.js'
 import { library as films, benefitFor } from './catalog.js'
 import { teaCloseup } from './tea.js'
+import { createPhone,handset } from './phone.js'
 
 const $=id=>document.getElementById(id)
 const all=selector=>[...document.querySelectorAll(selector)]
@@ -23,6 +24,8 @@ let tr=lookup(lang), active='desk', selected=-1, motion=store.get('motion',true)
 let noteTimer, closeTimer, waveTimer, lastObject, book, ecosystem, focusTimer
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const world=$('world'), drawer=$('drawer'), pointers=$('pointers')
+// The camera needs the handset photograph's dimensions on its first frame.
+document.body.classList.toggle('phone',handset.matches)
 const weather=createWeather($('weather'))
 const quiet=teaCloseup($('quiet'))
 const camera=createCamera(world,resize)
@@ -30,7 +33,10 @@ const washer=createWasher($('windowCrew'),()=>lang)
 weather.layout(camera.portrait)
 const saved=store.get('level',.46)
 const sound=createSound(Number.isFinite(saved)?clamp(saved,0,1):.46,store.get('muted',false),updateSound)
-const runner=createRunner($('runner'),{lang,sound:sound.play})
+const runner=createRunner($('runner'),{lang,sound:sound.play,describeGame(mode,points){
+  $('phoneJump').textContent=tr(mode==='hit'?'restart':mode==='ready'?'games':'jump')
+  $('phoneScore').textContent=points
+}})
 if(profile.avatar)$('avatar').dataset.avatarSrc=profile.avatar
 const avatar=createHologram($('avatar'))
 const player=createPlayer({lang:()=>lang,sound,avatar,notice,toRack:()=>enter('rack')})
@@ -68,6 +74,13 @@ for(let i=0;i<films.length;i++){
   $('tapes').append(tape)
 }
 const tapes=all('.tape')
+const phone=createPhone({store,sound,films,tapes,getLang:()=>lang,t:key=>tr(key),resize:()=>camera.resize()})
+phone.show(active)
+handset.addEventListener('change',()=>{
+  phone.scale();phone.show(active)
+  showHints(!pointers.hidden)
+  targets();camera.resize()
+})
 all('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon))
 function notice(msg,duration=2050){
   clearTimeout(noteTimer)
@@ -82,6 +95,7 @@ function updateClock(){
   $('time').querySelector('time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Yerevan',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format()
 }
 function updateSound(v,mute){
+  phone.level(v)
   store.set('level',v);store.set('muted',mute)
   $('dial').style.setProperty('--angle',(v*276-138)+'deg')
   $('dial').setAttribute('aria-valuenow',Math.round(v*100))
@@ -122,6 +136,8 @@ function updateLocale(){
   all('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)))
   $('langMenu').querySelector('span').textContent=lang.toUpperCase()
   washer.translate()
+  phone.labels()
+  if(handset.matches&&pointers.hidden)$('explore').querySelector('span').textContent=tr('menu')
   $('tea').setAttribute('aria-label',tr('break'))
   player.setLanguage();runner.setLang(lang)
   updateSound(sound.volume,sound.muted);lampStatus();updateMotion();updateFull();updateDetails()
@@ -132,6 +148,7 @@ function updateLocale(){
 function toggleMenu(on=$('languages').hidden){
   if(on!==$('languages').hidden)return
   $('languages').hidden=!on;$('langMenu').setAttribute('aria-expanded',String(on))
+  $('langShield').hidden=!on||!handset.matches
   washer.menu(on)
 }
 function switchLanguage(next){
@@ -139,7 +156,7 @@ function switchLanguage(next){
   sound.play('button')
   lang=next;store.set('lang',lang);tr=lookup(lang)
   toggleMenu(false);updateLocale()
-  if(active==='audio')notice(languages[lang],920)
+  if(active==='audio'&&!handset.matches)notice(languages[lang],920)
 }
 function updateFull(){
   const ok=!!document.fullscreenEnabled
@@ -161,7 +178,7 @@ function updateMotion(){
   aria('motion',still?'resumeMotion':'autoMotion')
 }
 function updateWasher(){
-  washer.layout(camera.portrait,camera.deskFrame,$('hud').getBoundingClientRect().bottom,$('time').getBoundingClientRect().bottom)
+  washer.layout(camera.portrait,camera.deskFrame,$('hud').getBoundingClientRect().bottom,handset.matches?0:$('time').getBoundingClientRect().bottom)
   washer.state(active==='desk'&&pointers.hidden,motion&&!reduced.matches)
 }
 function resize(portrait,view,box){
@@ -180,7 +197,7 @@ function targets(){
   for(const node of all('#world > .object'))node.inert=active!=='desk'&&node.id!==map[active]
   $('tapes').inert=active==='desk' && coarse
   $('plaque').disabled=active==='rack'||(coarse&&active==='desk')
-  for(const node of all('#console [data-lang],#dial'))node.inert=active==='desk'&&coarse
+  for(const node of all('#console [data-lang],#sheetItems [data-lang],#dial'))node.inert=active==='desk'&&coarse
   $('projector').disabled=active==='profile'
   $('game').setAttribute('aria-label',tr(active==='game'?'jump':'games'))
 }
@@ -202,6 +219,7 @@ function enter(view,index=-1){
   hideTip();toggleMenu(false);showHints(false)
   $('notice').classList.remove('show')
   document.body.dataset.view=view
+  phone.show(view)
   $('brand').hidden=$('time').hidden=$('guide').hidden=!base
   $('back').hidden=base
   targets()
@@ -219,7 +237,7 @@ function enter(view,index=-1){
       player.open('intro',transition.rect,transition.duration);break
     case 'audio': case 'rack':
       sound.play('button')
-      if(useKeyboard)focusTimer=setTimeout(()=>$(view==='rack'?'tapes':'console').querySelector('button').focus({preventScroll:true}),transition.duration)
+      if(useKeyboard)focusTimer=setTimeout(()=>$(handset.matches?'sheetItems':view==='rack'?'tapes':'console').querySelector('button')?.focus({preventScroll:true}),transition.duration)
       break
     case 'tea':quiet.open(camera.portrait,!motion||reduced.matches);sound.play('tea');sound.quiet(true);break
     case 'arad':
@@ -253,10 +271,11 @@ async function openSystem(){
 function showHints(on){
   pointers.replaceChildren()
   pointers.hidden=!on
+  world.inert=on&&handset.matches
   updateWasher()
   $('explore').setAttribute('aria-expanded',String(on))
-  $('explore').querySelector('span').textContent=tr(on?'hideHelp':'help')
-  $('explore').querySelector('i').innerHTML=icon(on?'close':'hint')
+  $('explore').querySelector('span').textContent=tr(handset.matches?(on?'close':'menu'):(on?'hideHelp':'help'))
+  $('explore').querySelector('i').innerHTML=icon(on?'close':handset.matches?'menu':'hint')
   $('motion').hidden=!on||reduced.matches
   if(!on)return
   hideTip()
@@ -272,6 +291,7 @@ function showHints(on){
     ['drawer','drawer',()=>enter('arad'),.15,.8],
     ['chair','card',()=>enter('book','contact'),.87,.79]
   ]
+  if(handset.matches)return phone.menu(spots,()=>showHints(false))
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
   svg.setAttribute('aria-hidden','true');pointers.append(svg)
   const used=[]
@@ -412,7 +432,7 @@ document.addEventListener('keydown',keys)
 document.addEventListener('pointerdown',e=>{
   if(!e.target.closest('#mute'))sound.unlock()
   if(!e.target.closest('#locale'))toggleMenu(false)
-  if(!pointers.hidden&&!e.target.closest('button,#pointers'))showHints(false)
+  if(!pointers.hidden&&!e.target.closest('button,#pointers')&&!handset.matches)showHints(false)
 },true)
 // Some mobile browsers only allow the audio context to resume on touch release.
 document.addEventListener('touchend',()=>{if(sound.started)sound.unlock()},{passive:true})
@@ -428,6 +448,7 @@ $('motion').onclick=()=>{motion=!motion;store.set('motion',motion);updateMotion(
 $('back').onclick=()=>enter('desk')
 $('projector').onclick=()=>enter('profile')
 $('game').onclick=()=>active==='game'?runner.jump():enter('game')
+$('phoneJump').onclick=()=>{if(active==='game')runner.jump()}
 $('drawer').onclick=()=>enter(active==='arad'?'desk':'arad')
 $('tea').onclick=()=>enter('tea')
 $('mapButton').onclick=()=>enter('eco')
@@ -447,9 +468,10 @@ $('openConsole').onclick=()=>enter('audio')
 $('console').addEventListener('click',e=>{if(e.target===$('console')&&active==='desk')enter('audio')})
 $('mute').onclick=()=>sound.toggle()
 $('langMenu').onclick=()=>toggleMenu()
+$('langShield').onclick=$('closeLang').onclick=()=>{toggleMenu(false);$('langMenu').focus({preventScroll:true})}
 all('[data-lang]').forEach(b=>b.onclick=()=>switchLanguage(b.dataset.lang))
 setupKnob();updateClock();setInterval(updateClock,10000)
-updateLocale();targets();window.addEventListener('resize',targets)
+updateLocale();targets();showHints(false);window.addEventListener('resize',targets)
 document.body.classList.add('ready')
 const notebookPage=new URLSearchParams(location.search).get('notebook')
 if(/^[1-8]$/.test(notebookPage))enter('book',Number(notebookPage)-1)

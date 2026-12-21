@@ -531,7 +531,7 @@ function readBest() {
 const GRAVITY = 672, IMPULSE = 308
 const BASE_SPEED = 122, MAX_SPEED = 195
 
-export function createRunner(canvas, { lang = 'ru', sound = () => {} } = {}) {
+export function createRunner(canvas, { lang = 'ru', sound = () => {}, describeGame } = {}) {
   const sketch = layer(), output = canvas.getContext('2d', { alpha: false })
   canvas.width = W * 4
   canvas.height = H * 4
@@ -564,6 +564,7 @@ export function createRunner(canvas, { lang = 'ru', sound = () => {} } = {}) {
   function describe() {
     const words = labels[lang] || labels.en
     const hint = mode === 'ready' || mode === 'hit' ? instruction() : ''
+    describeGame?.(mode,words[3]+' '+score+'  ·  '+words[4]+' '+best)
     canvas.setAttribute('aria-label', [hint, words[3] + ' ' + score, words[4] + ' ' + best].filter(Boolean).join('. '))
   }
   function spawn(x) {

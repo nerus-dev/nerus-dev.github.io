@@ -21,3 +21,29 @@
 .portrait[data-view=desk] :is(#enlarge,#openConsole){display:block}
 .portrait[data-view=rack] #library{transform:none}
 .portrait[data-view=audio] #console{transform:none}
+
+/* Phone composition 01. Coordinates are measured on the 898 × 1752 plates. */
+.phone.portrait #world{
+  width:898px;height:1752px;
+  --base:url(../assets/handset.webp);--dark:url(../assets/handset-night.webp)
+}
+.phone.portrait #world::after{display:block;mask-image:linear-gradient(transparent 75%,black)}
+.phone.portrait.night #world::before,.phone.portrait.night #world::after{background-image:var(--dark)}
+.phone.portrait #monitor{left:266px;top:685px;width:307px;height:207px;border-radius:4px}
+.phone.portrait #lamp{left:32px;top:479px;width:228px;height:174px}
+.phone.portrait #lamp::before{top:141px;left:-36px;width:110px;height:320px}
+.phone.portrait #projector{left:103px;top:646px;width:134px;height:322px}
+.phone.portrait #avatar{left:-16%;width:132%}
+.phone.portrait #library{left:581px;top:722px;width:304px;height:201px;transform:none}
+.phone.portrait #plaque{font-size:14px;letter-spacing:1.7px}
+.phone.portrait #console{left:15px;top:1046px;width:260px;height:93px;transform:none}
+.phone.portrait #journal{left:281px;top:1009px;width:314px;height:149px}
+.phone.portrait #deskCard{left:599px;top:1028px;width:173px;height:104px;transform:rotate(-2deg)}
+.phone.portrait #deskCard .signed{font-size:13px}
+.phone.portrait #deskCard .engraving{font-size:14px;letter-spacing:.1em}
+.phone.portrait #tea{left:771px;top:965px;width:117px;height:114px}
+.phone.portrait #chair{left:658px;top:1238px;width:227px;height:158px}
+.phone.portrait #drawer{left:0;top:1319px;width:230px;height:168px}
+.phone.portrait .front{background-size:390.435% 1042.857%;background-position:0 83.27%}
+.phone.portrait .front span{left:43%;top:32%}
+.phone.portrait .robot{width:75%;height:39%;left:10%}

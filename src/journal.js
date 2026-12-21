@@ -293,6 +293,7 @@ export function createJournal(root,getLang,sound){
   }
   const last=pages.length-1
   const narrow=matchMedia('(max-aspect-ratio: 11/10)')
+  const single=()=>narrow.matches||document.body.classList.contains('phone')
   const still=matchMedia('(prefers-reduced-motion:reduce)')
   nav.setAttribute('aria-live','polite')
   const number=n=>String(n).padStart(2,'0')
@@ -303,6 +304,14 @@ export function createJournal(root,getLang,sound){
     prev.setAttribute('aria-label',t('prev'))
     next.setAttribute('aria-label',t('next'))
     nav.textContent=number(page+1)+(one?'':' – '+number(page+2))+'   /   '+number(pages.length)
+    if(document.body.classList.contains('phone')){
+      const picker=document.createElement('select')
+      picker.setAttribute('aria-label',t('contents'))
+      pages.forEach((entry,n)=>picker.add(new Option(number(n+1)+' · '+entry[0][locIndex(getLang())],n)))
+      picker.value=String(page)
+      picker.onchange=()=>{page=Number(picker.value);sound.play('turn');render()}
+      nav.append(picker)
+    }
   }
   function clearTurn(){
     if(!turn)return
@@ -314,7 +323,7 @@ export function createJournal(root,getLang,sound){
   }
   function render(){
     clearTurn()
-    one=narrow.matches
+    one=single()
     if(!one)page-=page%2
     root.classList.toggle('one-leaf',one)
     sheets.replaceChildren(leaf(page))
@@ -374,6 +383,6 @@ export function createJournal(root,getLang,sound){
   return {
     open(at=0){page=at==='contact'?last:at;root.hidden=false;render()},
     close(){clearTurn();start=null;root.hidden=true},step,render,
-    resize(){if(one!==narrow.matches)render()}
+    resize(){if(one!==single())render()}
   }
 }
