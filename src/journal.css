@@ -64,10 +64,13 @@
 .request small{font-size:.91em;color:#5c5144;font-weight:400}
 .request input,.request textarea{display:block;width:100%;height:3.3cqw;padding:.22cqw .5cqw;margin-top:.22cqw;border:none;border-bottom:1px solid #64513e9e;border-radius:0;background:#fffcf34d;color:var(--ink);font:400 1.96cqw/1.36 Georgia,"Segoe UI",serif;resize:none;user-select:text;-webkit-user-select:text;caret-color:var(--ink)}
 .request textarea{height:6.5cqw}
-.request textarea[readonly]{height:24cqw}
+.request textarea[readonly]:not([name]){height:24cqw}
 .request :is(input,textarea):focus{outline:1px solid var(--ink);background:#fffdf39c}
 .request button{background:var(--ink);color:#fff9e8;padding:1.19cqw 1.67cqw;border-radius:.58cqw;font-size:1.55cqw}
 .request button:hover{background:#185181}
+.request button:disabled{cursor:default;background:#36594d}
+.request.direct button[type=button]{margin-top:.5cqw;padding-block:.6cqw;background:transparent;color:var(--ink);text-decoration:underline}
+.request.direct [role=status]:not([data-result=sent]){color:#873916}
 .request button:focus-visible{outline-color:var(--accent)}
 .request [role=status]{margin-left:1.1cqw;color:#2f543d;font-size:1.36cqw}
 @container (max-width:800px){

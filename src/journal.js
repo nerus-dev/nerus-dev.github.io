@@ -97,9 +97,9 @@ export const pages = [
   ],
   [
     ['С чего начать','Առաջին քայլը','Where to start'],
-    ['Напишите мне напрямую или скопируйте заявку в сообщение.',
-     'Գրեք ինձ անմիջապես կամ պատճենեք հայտը հաղորդագրության մեջ։',
-     'Message me directly or copy this request into your message.']
+    ['Заявка придёт мне в личный чат Telegram. Я свяжусь с вами по телефону.',
+     'Հայտը կստանամ Telegram-ի անձնական զրույցում և կզանգահարեմ ձեզ։',
+     'Your request goes to my private Telegram chat. I’ll call you back.']
   ],
   [
     ['Контакты','Կապ','Contact'],
@@ -150,13 +150,46 @@ const fields=[
   ['task',['Описание проблемы или задачи','Խնդրի կամ առաջադրանքի նկարագրություն','Problem or task description']]
 ]
 
-function requestForm(i,draft){
+const deliveryURL='https://lead-bot-production-8c401502.up.railway.app/v1/inquiries'
+const copyIntro=['Напишите мне напрямую или скопируйте заявку в сообщение.',
+  'Գրեք ինձ անմիջապես կամ պատճենեք հայտը հաղորդագրության մեջ։',
+  'Message me directly or copy this request into your message.']
+
+async function deliver(draft,i,values){
+  draft.result='pending'
+  draft.refresh()
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),20000)
+  try{
+    draft.order??={...values,lang:['ru','hy','en'][i],id:crypto.randomUUID()}
+    const response=await fetch(deliveryURL,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(draft.order),signal:controller.signal,
+      credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'
+    })
+    if(response.ok&&(await response.json()).sent===true){
+      draft.result='sent'
+      draft.order=null
+      for(const [key] of fields)draft[key]=''
+    }else{
+      draft.result=({409:'wait',429:'limit',400:'invalid'})[response.status]||'error'
+    }
+  }catch{
+    draft.result='error'
+  }finally{
+    clearTimeout(timer)
+    draft.refresh()
+  }
+}
+
+function requestForm(i,draft,online){
   const form=document.createElement('form')
   form.className='request'
+  const send=document.createElement('button')
+  send.type='submit'
   const copy=document.createElement('button')
-  copy.type='submit'
-  const action=['Скопировать заявку','Պատճենել հայտը','Copy request'][i]
-  copy.textContent=action
+  copy.type=online?'button':'submit'
+  copy.textContent=['Скопировать заявку','Պատճենել հայտը','Copy request'][i]
   const status=document.createElement('span')
   status.setAttribute('role','status')
   const controls=[]
@@ -177,26 +210,62 @@ function requestForm(i,draft){
     input.value=draft[key]||''
     input.addEventListener('input',()=>{
       draft[key]=input.value
+      draft.order=null
+      draft.result=''
       status.textContent=''
       input.setCustomValidity('')
+      if(online)draft.refresh()
     })
     controls.push(input)
     label.append(input)
     form.append(label)
   }
-  form.append(copy,status)
-  form.addEventListener('submit',async e=>{
+  if(online){
+    form.classList.add('direct')
+    form.append(send,status,copy)
+    draft.refresh=()=>{
+      const result=draft.result||''
+      const pending=result==='pending',sent=result==='sent'
+      for(const control of controls){
+        control.readOnly=pending
+        if(sent)control.value=''
+      }
+      send.disabled=pending||sent
+      send.textContent=(pending?['Отправляю…','Ուղարկում եմ…','Sending…']:
+        sent?['✓ Отправлено','✓ Ուղարկված է','✓ Sent']:
+        ['Отправить заявку','Ուղարկել հայտը','Send request'])[i]
+      status.dataset.result=result
+      status.textContent=({
+        sent:['Спасибо! Я свяжусь с вами.','Շնորհակալություն։ Կկապվեմ ձեզ հետ։','Thank you! I’ll be in touch.'],
+        error:['Доставка не подтверждена.','Առաքումը չի հաստատվել։','Delivery unconfirmed.'],
+        invalid:['Проверьте данные.','Ստուգեք տվյալները։','Check your details.'],
+        limit:['Повторите через минуту.','Կրկնեք մեկ րոպեից։','Retry in a minute.'],
+        wait:['Проверьте через 5 минут.','Կրկնեք 5 րոպեից։','Retry in 5 minutes.']
+      })[result]?.[i]||''
+      copy.hidden=!status.textContent||sent
+      if(status.textContent&&form.isConnected&&document.body.classList.contains('phone')){
+        const leaf=form.closest('.leaf')
+        leaf.scrollTop=leaf.scrollHeight
+      }
+    }
+    draft.refresh()
+  }else form.append(copy,status)
+  async function submit(e){
     e.preventDefault()
+    if(draft.result==='pending'||draft.result==='sent')return
     const lines=[]
+    const values={}
     for(const [index,input] of controls.entries()){
       const value=input.value.trim()
       if(input.required&&!value)input.setCustomValidity(['Заполните поле','Լրացրեք դաշտը','Please fill in this field'][i])
-      else if(input.type==='tel'&&(!/^\+?[\d\s().-]+$/.test(value)||value.replace(/\D/g,'').length<6)){
+      else if(input.type==='tel'&&(!/^\+?[\d ().-]+$/.test(value)||value.replace(/\D/g,'').length<6)){
         input.setCustomValidity(['Проверьте номер телефона','Ստուգեք հեռախոսահամարը','Check the phone number'][i])
       }
       if(!input.reportValidity())return
+      values[input.name]=value
       if(value)lines.push(fields[index][1][i]+': '+value)
     }
+    if(online&&e.type==='submit')return deliver(draft,i,values)
     const message=lines.join('\n')
     try{
       await navigator.clipboard.writeText(message)
@@ -217,7 +286,9 @@ function requestForm(i,draft){
       text.focus()
       text.select()
     }
-  })
+  }
+  if(online)copy.addEventListener('click',submit)
+  form.addEventListener('submit',submit)
   return form
 }
 
@@ -237,7 +308,9 @@ export function createJournal(root,getLang,sound){
       section.insertAdjacentHTML('beforeend','<div class="card-sign"><img src="assets/sign.svg" alt=""><div><strong>'+t('name')+'</strong><small>'+t('location')+'</small></div></div>')
       section.append(contact(t))
     }else if(n===6){
-      section.append(requestForm(i,draft))
+      const online=location.origin==='https://nerus-dev.github.io'&&window.top===window.self
+      if(!online)section.querySelector('p').textContent=copyIntro[i]
+      section.append(requestForm(i,draft,online))
     }else{
       const list=document.createElement('ol')
       for(const [k,line] of entry[2].entries()){
