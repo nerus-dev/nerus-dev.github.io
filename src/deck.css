@@ -245,11 +245,16 @@
 }
 .phone #pointers .sill{
   position:relative;flex:0 0 min(56.22vw,calc(100% - 4 * max(60px,8.5dvh)));min-height:110px;margin:0 calc(-1 * var(--edge));
-  background:url(../assets/menu-night.webp) center/100% 100% no-repeat;
+  background:linear-gradient(#08182622,#0614266b),url(../assets/wide-studio.webp) center 5%/170% auto no-repeat;
   mask-image:linear-gradient(transparent,#000 10%,#000 91%,transparent)
 }
+.phone.portrait #pointers .sill{background-image:linear-gradient(#08182622,#0614266b),url(../assets/turntable.webp);background-position:center 9%}
 .phone.night #pointers .sill{filter:brightness(.66) saturate(.79)}
-#sillMotion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sill img,#sillMotion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sill:not(.painted) img{visibility:hidden}
+.phone #pointers .sill.unavailable{display:flex;align-items:center;justify-content:space-evenly}
+.phone #pointers .sill.unavailable button{position:relative;inset:auto;width:32%;height:auto;background:#071525dc;border-radius:12px}
+.sill.unavailable button::after{content:attr(aria-label);font:600 15px/1.2 var(--sans);overflow-wrap:anywhere}
 .phone #pointers button{
   transform:none;letter-spacing:0;backdrop-filter:none;background:transparent;box-shadow:none;animation:none;
   border:none;border-radius:0;color:#ffefd6;white-space:normal

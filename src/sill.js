@@ -66,21 +66,25 @@ function visor(c,t){
   c.fillStyle=light;c.fillRect(708,248,50,50);c.globalAlpha=1
 }
 export function createSill(scene){
+  const view=new Image(900,506)
+  view.alt=''
+  view.fetchPriority='high'
   const layer=document.createElement('canvas')
   layer.width=900;layer.height=506;layer.id='sillMotion'
   layer.setAttribute('aria-hidden','true')
-  scene.append(layer)
+  scene.append(view,layer)
   const c=layer.getContext('2d'),glass=new Path2D(windowPath),flake=softDot(24)
   const snow=Array.from({length:216},()=>{
     const depth=Math.random()**2
     return {x:Math.random()*900,y:Math.random()*390,r:1.6+depth*5.8,
       v:19+depth*63,p:Math.random()*PI*2,a:.44+Math.random()*.53}
   })
-  let last=0,time=0,frame=0,paused=true
+  let last=0,time=0,frame=0,paused=true,ready=false
   function draw(dt){
     time+=dt
     c.clearRect(0,0,900,506)
-    c.save();c.clip(glass)
+    c.save()
+    if(ready)c.clip(glass)
     for(const f of snow){
       f.y+=f.v*dt
       f.x+=dt*(sin(time*1.3+f.p)*f.r*2+f.v*.22)
@@ -90,7 +94,7 @@ export function createSill(scene){
       c.drawImage(flake,f.x,f.y,f.r,f.r*1.15)
     }
     c.restore()
-    tea(c,time);visor(c,time)
+    if(ready){tea(c,time);visor(c,time)}
   }
   function tick(now){
     if(now-last>=1000/25){
@@ -107,9 +111,22 @@ export function createSill(scene){
     }
   }
   document.addEventListener('visibilitychange',sync)
+  // While the new view loads, keep the existing snowy skyline. Never show
+  // the animated face or steam without the figure and cup underneath.
+  view.onload=()=>{
+    ready=true
+    scene.classList.add('painted')
+    draw(0)
+  }
+  view.onerror=()=>scene.classList.add('unavailable')
+  view.src='assets/menu-night.webp'
   draw(0)
   return {
     pause(value){paused=value;sync()},
-    destroy(){cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',sync)}
+    destroy(){
+      view.onload=view.onerror=null
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange',sync)
+    }
   }
 }
