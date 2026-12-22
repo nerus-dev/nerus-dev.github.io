@@ -6,7 +6,6 @@
 #projectName{top:calc(var(--my) + var(--mh)*.024);left:calc(var(--mx) + var(--mw)*.039);width:calc(var(--mw)*.922);display:flex;align-items:center;justify-content:space-between;font-size:clamp(10px,calc(var(--mw)*.011),16px);letter-spacing:.12em;font-weight:600;text-transform:uppercase;text-shadow:0 1px 4px #000c}
 #projectName span{display:flex;gap:9px;align-items:center}
 #projectName span:first-child::before{display:inline-block;content:"";background:var(--accent);width:.57em;height:.57em;border-radius:50%}
-#projectName span:last-child{font-size:.93em;color:#fffb}
 #benefit{color:#fff3dc;font:italic clamp(13px,calc(var(--mw)*.016),22px)/1.2 Georgia,"Sylfaen",serif;text-transform:none;letter-spacing:0;text-align:center;text-wrap:balance}
 #projectName{gap:10px}
 #projectName span{white-space:nowrap}

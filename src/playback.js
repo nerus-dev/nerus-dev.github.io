@@ -190,7 +190,6 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     loading.delete(isMovie?movie:voice)
     if(isMovie){
       hasVideo=false;film.hidden=false;movie.hidden=true
-      name.lastElementChild.hidden=false
       notice(text('videoError'))
     }else{
       hasVoice=false;showCC=true
@@ -254,7 +253,6 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     if(!intro&&!gold){
       name.firstElementChild.textContent=String(index+1).padStart(2,'0')+'   /   '+item.title
       el('benefit').textContent=benefitFor(item,lang())
-      name.lastElementChild.hidden=hasVideo
       name.style.setProperty('--accent',item.color)
     }
     el('room').style.setProperty('--track',intro?'#9adcff':item.color)

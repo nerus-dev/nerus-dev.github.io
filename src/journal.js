@@ -90,7 +90,7 @@ export const pages = [
      'Սկսում եմ այն գործից, որը թիմն ամեն օր ձեռքով է կրկնում։',
      'I start with a task the team repeats by hand every day.'],
     [
-      ['02   ARES','Разрабатываю ИИ-помощника, который превратит сообщения в Telegram в задачи со сроками в Trello.','Մշակում եմ ԱԲ օգնական, որը Telegram-ի նամակներից Trello-ում կստեղծի ժամկետով առաջադրանքներ։','I’m developing an AI assistant to turn Telegram messages into Trello tasks with deadlines.'],
+      ['02   ARES','ИИ-помощник превращает сообщения из Telegram в задачи со сроками в Trello.','ԱԲ օգնականը Telegram-ի հաղորդագրություններից Trello-ում ստեղծում է առաջադրանքներ և նշում վերջնաժամկետները։','An AI assistant turns Telegram messages into Trello tasks with due dates.'],
       ['05   ACCOUNTING','Платежи студентов, долги и расходы в одном месте для бухгалтерии и руководства.','Ուսանողների վճարումները, պարտքերն ու ծախսերը մեկ տեղում՝ հաշվապահության և ղեկավարության համար։','One place for accounting and management to review student payments, balances and expenses.'],
       ['06   KA.MOTIV','Подготовка роликов и планирование публикаций в Instagram, TikTok и YouTube.','Տեսանյութերի պատրաստում և հրապարակումների պլանավորում Instagram-ում, TikTok-ում և YouTube-ում։','Video production and scheduling for Instagram, TikTok and YouTube.']
     ]

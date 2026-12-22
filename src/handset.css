@@ -176,7 +176,6 @@ body.phone{
 .phone #reading #projectName{flex-wrap:wrap;gap:5px 10px;font-size:clamp(18px,5.25vw,24px);letter-spacing:-.025em;font-weight:800;line-height:1.22}
 .phone #reading #projectName span{white-space:normal;flex-shrink:1}
 .phone #reading #projectName span:first-child::before{border-radius:1px;transform:skew(-14deg);box-shadow:-3px 0 #fffbef,-6px 0 var(--accent);margin-left:6px}
-.phone #reading #projectName span:last-child{font:700 14px/1.15 var(--sans);letter-spacing:.08em;color:#80411d;border:1.5px solid;padding:2px 5px}
 .phone #reading #benefit{width:100%;font:550 var(--text)/1.32 var(--serif);color:#5e341d;order:3;text-align:left;text-wrap:pretty}
 .phone #reading #caption{
   --rows:3;margin:0;display:flex;align-items:center;padding:13px 2vw 1px;
@@ -246,7 +245,6 @@ body.phone{
 .phone #reading.compact:has(#caption:not([hidden])) #bio{grid-template-columns:1fr 14%}
 .phone #reading.compact:has(#caption:not([hidden])) #bio h1{font-size:clamp(20px,6.2vw,26px)}
 .phone #reading.compact:has(#caption:not([hidden])) #projectName{font-size:clamp(15px,4.4vw,20px)}
-.phone #reading.compact #projectName span:last-child{font-size:12px}
 .phone #reading.compact:has(#caption:not([hidden])):has(#notes[aria-expanded=false]) :is(.role,.motto,#benefit){display:none}
 .phone #reading.compact #caption{
   --rows:3;padding:10px 2px 0;line-height:1.32;min-height:calc(var(--rows) * 1.32em + 10px)

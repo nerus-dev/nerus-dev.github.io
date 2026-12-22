@@ -923,7 +923,7 @@ function ledger(c, t, tr, shot, p) {
         }
       }
       line(c,mint,2,753,582,1337,582)
-      type(c,tr('Пример отчёта','Հաշվետվության օրինակ','Sample report'),1340,628,25,mint,515,400,sans,'right')
+      type(c,labels[focus],1340,628,25,mint,515,400,sans,'right')
     }else{
       const ratios=shot===2?[.72,.28]:[.3,.52,.18]
       let angle=-Math.PI/2
@@ -934,7 +934,7 @@ function ledger(c, t, tr, shot, p) {
         angle+=part*TAU
       })
       rosette(c,1054,440,97,t*.14,'#b5d99380')
-      type(c,tr('Пример','Օրինակ','Example'),1054,440,29,ivory,199,600,sans,'center')
+      type(c,labels[focus],1054,440,29,ivory,199,600,sans,'center')
     }
     return
   }
@@ -1341,7 +1341,7 @@ function sales(c, t, tr, shot, p) {
     const stages=overview?
       [tr('Заявки','Հայտեր','Enquiries'),tr('В работе','Ընթացքում','In progress'),tr('Сделки','Գործարքներ','Deals')]:
       shot===2?[tr('Сайт','Կայք','Website'),'CRM',tr('Календарь','Օրացույց','Calendar')]:
-      [tr('Заявка','Հայտ','Enquiry'),tr('Менеджер','Մենեջեր','Owner'),tr('Демонстрация','Ցուցադրություն','Demo')]
+      [tr('Заявка','Հայտ','Enquiry'),tr('Менеджер','Մենեջեր','Owner'),tr('Встреча','Հանդիպում','Meeting')]
     const headings=[tag,tr('Воронка продаж','Վաճառքի ձագար','Sales funnel'),
       tr('Автоматизация задач','Առաջադրանքների ավտոմատացում','Task automation'),
       tr('Учёт заявок','Հայտերի գրանցում','Enquiry tracking'),
@@ -1390,15 +1390,14 @@ function sales(c, t, tr, shot, p) {
       })
     })
     layer(c, slide(detail, .45, .55), () => {
-      const rows=[tr('Пример отчёта','Հաշվետվության օրինակ','Sample report'),'12','7','3']
+      const rows=[tr('Связаться','Կապ հաստատել','Contact'),tr('Уточнить задачу','Հստակեցնել խնդիրը','Define the need'),tr('Согласовать условия','Համաձայնեցնել պայմանները','Agree on terms')]
       for(let i=0;i<3;i++){
         const x=248+i*472
-        const width=[315,207,106][i]
-        type(c,rows[i+1],x,500,66,white,220,800,sans,'center')
+        type(c,rows[i],x,500,34,white,405,600,sans,'center')
         box(c,x-158,552,316,12,'#394735',6)
-        box(c,x-158,552,width*(.3+.7*slide(p,.05,.48)),12,lime,6)
+        box(c,x-158,552,316*slide(p,i*.2,.32),12,lime,6)
       }
-      type(c,rows[0],720,631,26,lime,730,400,sans,'center')
+      type(c,tr('Воронка продаж','Վաճառքի ձագար','Sales funnel'),720,631,26,lime,730,400,sans,'center')
     })
   })
 }

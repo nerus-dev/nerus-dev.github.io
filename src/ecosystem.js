@@ -6,49 +6,49 @@ export const nodes = [
     title:['Цифровые продукты','Թվային պրոդուկտներ','Digital products'],
     label:['Продукты','Պրոդուկտներ','Products'],
     icon:'<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.75h.25M9 6.75h.25M6 13h4m-4 3h6m3-3h3v3"/>',
-    body:['На сайте академии посетитель выбирает курс и оставляет заявку. С его согласия выбранную программу и способ связи можно передать в CRM.',
-          'Ակադեմիայի կայքում այցելուն ընտրում է դասընթաց և թողնում հայտ։ Նրա համաձայնությամբ ծրագիրն ու կապի տվյալները կարելի է փոխանցել CRM-ին։',
-          'A visitor picks a course and submits a request on the academy website. With their consent, the chosen programme and contact details could reach the CRM.']
+    body:['Посетитель выбирает курс на сайте академии и оставляет заявку. С его согласия команда передаёт в CRM название курса и контактные данные.',
+          'Այցելուն ակադեմիայի կայքում ընտրում է դասընթացն ու հայտ է թողնում։ Նրա համաձայնությամբ թիմը CRM է փոխանցում դասընթացի անվանումն ու կապի տվյալները։',
+          'Visitors choose a course and apply on the academy website. With their consent, the team adds the course and contact details to the CRM.']
   },
   {
     title:['CRM','CRM','CRM'],
     label:['CRM','CRM','CRM'],
     icon:'<ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 4 16 4 16 0V6m-16 6c0 4 16 4 16 0"/>',
-    body:['CRM может проверить, нет ли уже такого запроса, и закрепить заявку за менеджером. Перед звонком он увидит выбранный курс и историю общения.',
-          'CRM-ը կարող է ստուգել կրկնվող հայտերը և հարցումը փոխանցել մենեջերին։ Զանգից առաջ նա կտեսնի ընտրված դասընթացն ու զրույցի պատմությունը։',
-          'The CRM could check for duplicates and assign the request. Before calling, the sales manager would see the course choice and previous conversations.']
+    body:['В CRM менеджер проверяет, обращался ли студент раньше. В карточке видны выбранный курс, история общения и ответственный за заявку.',
+          'Մենեջերը CRM-ում ստուգում է՝ ուսանողը նախկինում դիմե՞լ է։ Քարտում երևում են ընտրված դասընթացը, շփման պատմությունն ու հայտի պատասխանատուն։',
+          'In the CRM, the manager checks for earlier enquiries. The record shows the chosen course, past conversations and the person handling the request.']
   },
   {
     title:['Продажи','Վաճառք','Sales'],
     label:['Продажи','Վաճառք','Sales'],
     icon:'<path d="m3 17 6-6 4 4 8-10M14 5h7v7M3 21h18"/>',
-    body:['Менеджер уточняет цель обучения и согласует условия. После подтверждения сделки бухгалтерия могла бы получить данные для выставления счёта.',
-          'Մենեջերը հստակեցնում է ուսման նպատակը և պայմանները։ Գործարքի հաստատումից հետո հաշվապահությունը կարող է ստանալ հաշվի համար անհրաժեշտ տվյալները։',
-          'A manager confirms the learning goal and agrees on terms. Once the deal is approved, billing details could pass to accounting.']
+    body:['Менеджер уточняет цель обучения и согласует условия со студентом. Затем передаёт бухгалтеру данные для выставления счёта.',
+          'Մենեջերը ճշտում է ուսման նպատակը, ուսանողի հետ համաձայնեցնում պայմաններն ու հաշվապահին փոխանցում հաշիվ դուրս գրելու համար անհրաժեշտ տվյալները։',
+          'The manager asks about the student’s goals, agrees on terms and gives the accountant the details needed to issue an invoice.']
   },
   {
     title:['Бухгалтерия','Հաշվապահություն','Accounting'],
     label:['Учёт','Հաշվառում','Accounts'],
     icon:'<path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM8 9h8m-8 3h8m-8 3h4"/>',
-    body:['После сверки счёта бухгалтер подтверждает оплату. В учебную систему достаточно передать статус и номер заказа, без банковских реквизитов.',
-          'Հաշիվը ստուգելուց հետո հաշվապահը հաստատում է վճարումը։ Ուսումնական համակարգին բավական է փոխանցել կարգավիճակն ու պատվերի համարը՝ առանց բանկային տվյալների։',
-          'After matching the invoice, an accountant confirms payment. The learning platform would only need the order number and status, keeping bank details separate.']
+    body:['Бухгалтер сверяет платёж со счётом. В учебную систему передают номер заказа и статус оплаты без банковских реквизитов.',
+          'Հաշվապահը համադրում է վճարումն ու հաշիվը։ Ուսումնական համակարգ են փոխանցում պատվերի համարն ու վճարման կարգավիճակը՝ առանց բանկային տվյալների։',
+          'The accountant matches the payment to the invoice. The learning platform receives the order number and payment status. Bank details stay with accounting.']
   },
   {
     title:['Образование','Կրթություն','Education'],
     label:['Обучение','Կրթություն','Learning'],
     icon:'<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/>',
-    body:['Учебная платформа может открыть доступ к купленному курсу. Дата первого занятия станет сигналом для персонального напоминания.',
-          'Ուսումնական հարթակը կարող է բացել գնված դասընթացը։ Առաջին դասի ամսաթիվը հիմք կդառնա անհատական հիշեցման համար։',
-          'The learning platform could grant access to the course. The first lesson date could then trigger a personal reminder.']
+    body:['После оплаты студент получает доступ к курсу. В личном кабинете он видит материалы и дату первого занятия.',
+          'Վճարումից հետո ուսանողը մուտք է ստանում դասընթաց։ Անձնական էջում տեսնում է նյութերն ու առաջին դասի ամսաթիվը։',
+          'After payment, the student gets access to the course. The student dashboard shows the materials and the date of the first lesson.']
   },
   {
     title:['Автоматизация','Ավտոմատացում','Automation'],
     label:['Автоматизация','Ավտոմատացում','Automation'],
     icon:'<path d="M4 8a9 9 0 0 1 15-2l2 3m0-6v6h-6M20 16a9 9 0 0 1-15 2l-2-3m0 6v-6h6"/><circle cx="12" cy="12" r="2.5"/>',
-    body:['С разрешения студента бот мог бы напомнить о занятии и собрать обратную связь. Команда продукта увидит, какие вопросы стоит пояснить на сайте.',
-          'Ուսանողի համաձայնությամբ բոտը կարող է հիշեցնել դասի մասին և հավաքել կարծիքներ։ Թիմը կտեսնի՝ որ հարցերը պետք է ավելի լավ բացատրել կայքում։',
-          'With the student’s permission, a bot could send a reminder and gather feedback. The product team could use recurring questions to improve the website.']
+    body:['С согласия студента бот напоминает о занятии и просит поделиться впечатлениями. Частые вопросы помогают команде уточнить описание курса на сайте.',
+          'Ուսանողի համաձայնությամբ բոտը հիշեցնում է դասի մասին և խնդրում կիսվել տպավորություններով։ Կրկնվող հարցերի հիման վրա թիմը լրացնում է դասընթացի նկարագրությունը կայքում։',
+          'With the student’s permission, the bot sends a class reminder and asks for feedback. The team uses recurring questions to improve the course description.']
   }
 ]
 const tau=Math.PI*2
@@ -143,7 +143,7 @@ export function createEcosystem(root,getLang,sound){
     })
     chart.setAttribute('aria-label',t('inspect'));chart.setAttribute('role','group')
     currentLabel.textContent='0'+(current+1)+' / 06'
-    root.querySelector('.eco-note').textContent=t('concept')
+    root.querySelector('.eco-note').textContent=t('journey')
     title.textContent=data.title[l];body.textContent=data.body[l]
     next.firstElementChild.textContent=nodes[(current+1)%nodes.length].title[l]
     prev.setAttribute('aria-label',t('prev'))

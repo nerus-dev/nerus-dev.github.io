@@ -4,13 +4,13 @@ import { locIndex } from './words.js'
 
 const outcomes={
   carbonlab:['Выбрать услугу и связаться с мастером','Ընտրել ծառայությունն ու կապվել վարպետի հետ','Find a service and reach a mechanic'],
-  ares:['В разработке · Задачи из сообщений','Մշակման փուլում · Նամակից առաջադրանք','In development · Turn messages into tasks'],
+  ares:['Из сообщений Telegram в задачи Trello','Telegram-ի հաղորդագրությունից մինչև Trello-ի առաջադրանք','From Telegram messages to Trello tasks'],
   'mekstep-web':['От выбора курса до заявки','Դասընթացի ընտրությունից մինչև հայտ','From course search to enquiry'],
   'mekstep-lms':['Задания и прогресс в одном месте','Առաջադրանքներն ու առաջընթացը մեկ տեղում','Track assignments and progress in one place'],
   accounting:['Платежи и расходы в одной системе','Վճարներն ու ծախսերը մեկ համակարգում','Review payments and expenses together'],
   video:['Ka.Motiv · Меньше ручного монтажа','Ka.Motiv · Ավտոմատացված մոնտաժ','Ka.Motiv · Automate repeated editing tasks'],
   crm:['У каждой заявки есть ответственный','Յուրաքանչյուր հայտ ունի պատասխանատու','Give every lead an owner'],
-  ecosystem:['Концепция · От публикации до оплаты','Հայեցակարգ · Հրապարակումից մինչև վճարում','Concept · From a post to a payment']
+  ecosystem:['От публикации до оплаты','Հրապարակումից մինչև վճարում','From a post to a payment']
 }
 export const benefitFor=(item,lang)=>item.custom?'':outcomes[item.id][locIndex(lang)]
 
