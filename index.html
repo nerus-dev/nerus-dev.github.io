@@ -15,30 +15,9 @@
   <meta property="og:image" content="https://nerus-dev.am/assets/menu-night.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nerus-dev.am/#website","name":"Suren Shaboyan","alternateName":["Սուրեն Շաբոյան","Сурен Шабоян"],"url":"https://nerus-dev.am/","inLanguage":["hy","ru","en"],"publisher":{"@type":"Person","@id":"https://nerus-dev.am/#suren","name":"Suren Shaboyan","url":"https://nerus-dev.am/en/about/"}}</script>
   <link rel="icon" type="image/svg+xml" href="assets/sign.svg">
-  <link rel="preload" as="image" href="assets/turntable.webp" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="high">
-  <link rel="stylesheet" href="src/scene.css">
-  <link rel="stylesheet" href="src/washer.css">
-  <link rel="stylesheet" href="src/closeups.css">
-  <link rel="stylesheet" href="src/portrait.css">
-  <link rel="stylesheet" href="src/playback.css">
-  <link rel="stylesheet" href="src/journal.css">
-  <link rel="stylesheet" href="src/ecosystem.css">
-  <link rel="stylesheet" href="src/tea.css">
-  <link rel="stylesheet" href="src/phone.css">
-  <link rel="stylesheet" href="src/deck.css">
-  <link rel="stylesheet" href="src/handset.css">
-  <link rel="stylesheet" href="src/results.css">
-  <link rel="modulepreload" href="src/main.js">
-  <link rel="modulepreload" href="src/hologram.js">
-  <link rel="modulepreload" href="src/runner.js">
-  <link rel="modulepreload" href="src/catalog.js">
-  <link rel="modulepreload" href="src/films.js">
-  <link rel="modulepreload" href="src/content.js">
-  <link rel="modulepreload" href="src/narration.js">
-  <link rel="modulepreload" href="assets/avatar/rig.js">
-  <link rel="modulepreload" href="src/washer-art.js">
-  <link rel="modulepreload" href="src/score.js">
-  <link rel="modulepreload" href="src/music.js">
+  <link rel="stylesheet" href="src/start.css">
+  <link rel="modulepreload" href="src/start.js" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="assets/turntable.avif" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)">
 </head>
 <body data-view="desk">
   <main id="room" data-label="room">
@@ -48,7 +27,7 @@
       <div id="windowCrew" hidden>
         <picture hidden>
           <source media="(pointer:coarse) and (max-width:700px), (pointer:coarse) and (max-height:560px) and (max-width:1040px)" srcset="assets/robot-phone.webp">
-          <img id="robotParts" src="assets/robot.webp" fetchpriority="low" alt="" hidden>
+          <img id="robotParts" src="assets/washer.webp" fetchpriority="low" alt="" hidden>
         </picture>
         <button id="washer" type="button" data-label="washer" aria-describedby="quip">
           <span class="gantry" aria-hidden="true"><canvas width="816" height="690"></canvas></span>
@@ -210,6 +189,6 @@
     <p lang="ru"><a href="/ru/about/">Сурен Шабоян</a> · <a href="/ru/services/">Автоматизация бизнеса, CRM и снижение расходов</a></p>
     <p lang="en"><a href="/en/about/">Suren Shaboyan</a> · <a href="/en/services/">Business automation, CRM and cost reduction</a></p>
   </noscript>
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/start.js"></script>
 </body>
 </html>

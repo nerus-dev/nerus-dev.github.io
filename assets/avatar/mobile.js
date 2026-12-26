@@ -62,9 +62,21 @@ export async function loadMobile(detail,signal){
   let bytes
   if(portraitSource[detail])bytes=fromBase64(portraitSource[detail])
   else {
-    const response=await fetch(new URL('./portrait-v16-'+detail+'.bin',import.meta.url),{signal,priority:detail==='profile'?'low':'auto'})
-    if(!response.ok)throw Error('Mobile portrait unavailable')
-    bytes=new Uint8Array(await response.arrayBuffer())
+    const url=name=>new URL('./portrait-v16-'+name+'.bin',import.meta.url)
+    if(detail==='desk'&&typeof DecompressionStream==='function'){
+      try{
+        const file=await fetch(url('packed'),{signal})
+        if(file.ok&&file.body){
+          const stream=file.body.pipeThrough(new DecompressionStream('gzip'))
+          bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+        }
+      }catch(error){if(signal?.aborted)throw error}
+    }
+    if(!bytes){
+      const response=await fetch(url(detail),{signal,priority:detail==='profile'?'low':'auto'})
+      if(!response.ok)throw Error('Mobile portrait unavailable')
+      bytes=new Uint8Array(await response.arrayBuffer())
+    }
   }
   const {texture,...model}=decodeMobile(bytes)
   const atlas=await textureImage(texture,'image/webp')

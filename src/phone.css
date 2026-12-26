@@ -1,10 +1,17 @@
+:root{--vertical-set:url(../assets/turntable.webp);--horizontal-set:url(../assets/wide-studio.webp)}
+@supports (background-image:image-set(url(test.avif) type("image/avif"))){
+  :root{
+    --vertical-set:image-set(url(../assets/turntable.avif) type("image/avif"),url(../assets/turntable.webp) type("image/webp"));
+    --horizontal-set:image-set(url(../assets/wide-studio.avif) type("image/avif"),url(../assets/wide-studio.webp) type("image/webp"))
+  }
+}
 /* Phone UI is independent of the photographic camera transform. */
 /* Select the right assets before JS measures the stage. Prevent speculative
    downloads of the desktop painting or scenes behind the desk. */
 @media (pointer:coarse) and (max-width:700px), (pointer:coarse) and (max-height:560px) and (max-width:1040px){
-  #room{--draft:url(../assets/wide-studio.webp)}
+  #room{--draft:var(--horizontal-set)}
   @media (max-aspect-ratio:108/100){
-    #room{--draft:url(../assets/turntable.webp)}
+    #room{--draft:var(--vertical-set)}
   }
   /* Cover the first paint while the camera takes its measurements. */
   body:not(.ready) #room > *{visibility:hidden}
@@ -23,8 +30,8 @@
   .prop{background-image:url(../assets/props-phone.webp)}
   .rack-frame,.tape:not(.gilded){background-image:url(../assets/rack-phone.webp)}
 }
-.phone:not(.has-night) #night,.phone:not(.has-tea) #quiet,
-.phone:not(.has-arad) :is(.well,.robot .head,.robot .arm,.robot .chest){background-image:none}
+body:not(.has-night) #night,body:not(.has-tea) #quiet,
+body:not(.has-arad) :is(.well,.robot .head,.robot .arm,.robot .chest){background-image:none}
 .phone.has-arad .robot :is(.head,.chest,.arm){background-image:url(../assets/robot.webp),url(../assets/robot-phone.webp)}
 
 body.phone {

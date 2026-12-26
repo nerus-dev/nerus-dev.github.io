@@ -29,6 +29,7 @@ let noteTimer, closeTimer, waveTimer, lastObject, book, ecosystem, focusTimer
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const world=$('world'), drawer=$('drawer'), pointers=$('pointers')
 // The camera needs the handset photograph's dimensions on its first frame.
+document.body.classList.toggle('portrait',innerWidth<1.09*innerHeight)
 document.body.classList.toggle('phone',handset.matches)
 const weather=createWeather($('weather'))
 const quiet=teaCloseup($('quiet'))

@@ -145,7 +145,7 @@ body.phone.largeText[data-view=film] #transport #results :is(button,a){font-size
   body.phone[data-view=film] #reading.compact:has(#caption:not([hidden])) :is(#projectName,#notes){min-height:44px;height:44px}
   body.phone[data-view=film] #reading.compact:has(#notes[aria-expanded=true]) #projectName{height:auto}
   body.phone[data-view=film] #reading.compact #caption{padding-top:3px;margin-top:1px;min-height:calc(2.64em + 4px)}
-  .phone.portrait[data-view=film] #world{--upper:var(--header);--lower:4px}
+  .phone.portrait[data-view=film] #world{--upper:calc(var(--header) - 6px);--lower:4px}
 }
 @media(max-height:345px) and (orientation:landscape){
   body.phone[data-view=film] #transport{--dial:36px;--pad:7px}

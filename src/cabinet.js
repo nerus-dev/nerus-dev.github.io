@@ -3,6 +3,18 @@ const phone=matchMedia('(max-width: 800px)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const menus=[...document.querySelectorAll('.mast details')]
 const catalog=document.querySelector('.catalog')
+// Reserve each case's geometry, but fetch the artwork only near the shelves.
+const library=document.querySelector('.library')
+if(library){
+  if('IntersectionObserver' in window){
+    const covers=new IntersectionObserver(entries=>{
+      if(!entries.some(item=>item.isIntersecting))return
+      library.classList.add('printed')
+      covers.disconnect()
+    },{rootMargin:'240px'})
+    covers.observe(library)
+  }else library.classList.add('printed')
+}
 const pager=document.querySelector('.pager')
 const counter=pager.querySelector('output')
 const selected=catalog.querySelector('[aria-current]')?.parentElement

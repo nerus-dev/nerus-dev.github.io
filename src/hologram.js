@@ -152,14 +152,15 @@ export function createHologram(container,mobile=false) {
   async function selectDetail(){
     if(!desk||disposed)return;
     if(!pose.focused)return display(desk,'desk');
-    if(profile)return display(profile,'profile');
+    const detail=mobile?'profile':'original';
+    if(profile)return display(profile,detail);
     if(loading)return;
     loading=true;
     try{
-      const model=await loadMobile('profile',controller.signal);
+      const model=await (mobile?loadMobile('profile',controller.signal):loadStudio(controller.signal));
       if(disposed){model.atlas.close?.();return}
       profile=model;
-      if(pose.focused)display(profile,'profile');
+      if(pose.focused)display(profile,detail);
     }catch(error){
       if(!disposed)console.warn('Keeping the desk portrait.',error);
     }finally{loading=false}
@@ -172,7 +173,8 @@ export function createHologram(container,mobile=false) {
         model=await loadPortrait(container.dataset.avatarSrc,controller.signal);
       }catch(error){if(!disposed)console.warn('Custom portrait unavailable.',error)}
     }
-    if(!model&&mobile&&!disposed){
+    // The desk projection is small on both layouts. Keep it animated during zoom.
+    if(!model&&!disposed){
       try{
         const model=await loadMobile('desk',controller.signal);
         if(disposed){model.atlas.close?.();return}
@@ -181,7 +183,7 @@ export function createHologram(container,mobile=false) {
         if(pose.focused)selectDetail();
         return;
       }catch(error){
-        if(!disposed)console.warn('Mobile projection unavailable.',error);
+        if(!disposed)console.warn('Desk projection unavailable.',error);
       }
     }
     if(!model&&!disposed){

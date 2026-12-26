@@ -92,7 +92,7 @@ body.phone{
 .phone:is([data-view=film],[data-view=game]) #world{
   --upper:var(--header);--lower:9px;
   --screen:min(81cqw,calc((100cqh - var(--upper) - var(--lower)) * 1.185));
-  overflow:hidden;background:url(../assets/turntable.webp) center 58%/100% 900%,#130c0b
+  overflow:hidden;background:var(--vertical-set) center 58%/100% 900%,#130c0b
 }
 .phone:is([data-view=film],[data-view=game]) #world::before{
   content:"";display:block;inset:0 0 auto;transform:none;mask-image:none;
@@ -104,7 +104,7 @@ body.phone{
 }
 .phone:is([data-view=film],[data-view=game]) #world::after{
   content:"";display:block;inset:82% 0 0;transform:none;height:auto;mask-image:none;
-  background:linear-gradient(#0f06053b,#0e0906bf),url(../assets/turntable.webp) center 58%/100% 1000%
+  background:linear-gradient(#0f06053b,#0e0906bf),var(--vertical-set) center 58%/100% 1000%
 }
 .phone:is([data-view=film],[data-view=game]) #monitor{
   width:var(--screen);height:auto;aspect-ratio:1.6;overflow:visible;
@@ -136,7 +136,7 @@ body.phone{
   border-radius:13px;font-size:calc(var(--text) + 3px);font-weight:800;transform:none
 }
 .phone #phoneJump::before{content:"";border:8px solid transparent;border-left:13px solid;display:inline-block}
-.phone[data-view=game] #room{background:linear-gradient(#160e0a80,#100907c7),url(../assets/turntable.webp) center 58%/100% 400%}
+.phone[data-view=game] #room{background:linear-gradient(#160e0a80,#100907c7),var(--vertical-set) center 58%/100% 400%}
 
 /* An inset paper label and the spoken line share one intrinsic-height row.
    Only the picture grows into additional space on tall displays. */

@@ -16,7 +16,7 @@
   --label:clamp(21px,7vw,36px);--keyText:clamp(17px,5.85vw,32px)
 }
 .phone.portrait[data-view=desk] #world{
-  --base:url(../assets/turntable.webp);--dark:none;background:#100f15
+  --base:var(--vertical-set);--dark:none;background:#100f15
 }
 .phone.portrait[data-view=desk] #world::after,.phone.portrait[data-view=desk] #world::before,
 .phone.portrait[data-view=desk] :is(#night,#library,#console,#journal,#chair,#deskCard,#drawer,#tea,.projector-base,#time){display:none}
@@ -140,6 +140,7 @@
 .jacket small{display:block;font:600 var(--tape-copy)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin-top:2px}
 .jacket i{width:100%;flex:1;background:var(--stripe) center/203% 204% no-repeat;max-height:33%}
 .jacket .firstPrint{background-image:url(../assets/covers-1.webp)}
+.jacket:first-child .firstPrint{background-image:url(../assets/first-cover.webp);background-size:101.5% 102%}
 .jacket .secondPrint{background-image:url(../assets/covers-2.webp)}
 #drum #cassette::after{
   content:"";position:absolute;left:calc(50% - var(--case-width) / 2 + 15px);bottom:8%;
@@ -170,7 +171,7 @@
 
 /* Wide touch screens keep the same TV and projector, with the navigation
    keys arranged along the bottom edge of the desk. */
-.phone:not(.portrait)[data-view=desk] #world{--base:url(../assets/wide-studio.webp);--dark:none}
+.phone:not(.portrait)[data-view=desk] #world{--base:var(--horizontal-set);--dark:none}
 .phone:not(.portrait)[data-view=desk] :is(#night,#library,#console,#journal,#chair,#deskCard,#drawer,.projector-base,#time),
 .phone:not(.portrait)[data-view=desk] #world::before,.phone:not(.portrait)[data-view=desk] #world::after{display:none}
 .phone:not(.portrait)[data-view=desk] #monitor{
@@ -245,10 +246,10 @@
 }
 .phone #pointers .sill{
   position:relative;flex:0 0 min(56.22vw,calc(100% - 4 * max(60px,8.5dvh)));min-height:110px;margin:0 calc(-1 * var(--edge));
-  background:linear-gradient(#08182622,#0614266b),url(../assets/wide-studio.webp) center 5%/170% auto no-repeat;
+  background:linear-gradient(#08182622,#0614266b),var(--horizontal-set) center 5%/170% auto no-repeat;
   mask-image:linear-gradient(transparent,#000 10%,#000 91%,transparent)
 }
-.phone.portrait #pointers .sill{background-image:linear-gradient(#08182622,#0614266b),url(../assets/turntable.webp);background-position:center 9%}
+.phone.portrait #pointers .sill{background-image:linear-gradient(#08182622,#0614266b),var(--vertical-set);background-position:center 9%}
 .phone.night #pointers .sill{filter:brightness(.66) saturate(.79)}
 .sill img,#sillMotion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sill:not(.painted) img{visibility:hidden}
