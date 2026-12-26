@@ -150,7 +150,8 @@ const fields=[
   ['task',['Описание проблемы или задачи','Խնդրի կամ առաջադրանքի նկարագրություն','Problem or task description']]
 ]
 
-const deliveryURL='https://lead-bot-production-8c401502.up.railway.app/v1/inquiries'
+const deliveryURL='https://business-plus-sales-production.up.railway.app/v1/inquiries'
+const liveSites=new Set(['https://nerus-dev.am','https://www.nerus-dev.am','https://nerus-dev.github.io'])
 const copyIntro=['Напишите мне напрямую или скопируйте заявку в сообщение.',
   'Գրեք ինձ անմիջապես կամ պատճենեք հայտը հաղորդագրության մեջ։',
   'Message me directly or copy this request into your message.']
@@ -167,7 +168,7 @@ async function deliver(draft,i,values){
       body:JSON.stringify(draft.order),signal:controller.signal,
       credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'
     })
-    if(response.ok&&(await response.json()).sent===true){
+    if(response.status===202&&(await response.json()).accepted===true){
       draft.result='sent'
       draft.order=null
       for(const [key] of fields)draft[key]=''
@@ -232,7 +233,7 @@ function requestForm(i,draft,online){
       }
       send.disabled=pending||sent
       send.textContent=(pending?['Отправляю…','Ուղարկում եմ…','Sending…']:
-        sent?['✓ Отправлено','✓ Ուղարկված է','✓ Sent']:
+        sent?['✓ Заявка принята','✓ Հայտն ընդունվել է','✓ Request received']:
         ['Отправить заявку','Ուղարկել հայտը','Send request'])[i]
       status.dataset.result=result
       status.textContent=({
@@ -308,7 +309,7 @@ export function createJournal(root,getLang,sound){
       section.insertAdjacentHTML('beforeend','<div class="card-sign"><img src="assets/sign.svg" alt=""><div><strong>'+t('name')+'</strong><small>'+t('location')+'</small></div></div>')
       section.append(contact(t))
     }else if(n===6){
-      const online=location.origin==='https://nerus-dev.github.io'&&window.top===window.self
+      const online=liveSites.has(location.origin)&&window.top===window.self
       if(!online)section.querySelector('p').textContent=copyIntro[i]
       section.append(requestForm(i,draft,online))
     }else{
