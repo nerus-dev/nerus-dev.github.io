@@ -142,6 +142,7 @@ export function createEcosystem(root,getLang,sound){
       b.lastElementChild.textContent=nodes[i].label[l]
     })
     chart.setAttribute('aria-label',t('inspect'));chart.setAttribute('role','group')
+    currentLabel.parentNode.firstChild.textContent=t('gold')+' '
     currentLabel.textContent='0'+(current+1)+' / 06'
     root.querySelector('.eco-note').textContent=t('journey')
     title.textContent=data.title[l];body.textContent=data.body[l]

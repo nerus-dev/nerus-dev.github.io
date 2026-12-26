@@ -2,6 +2,7 @@ import { library as films, paintProject, trackFor, benefitFor } from './catalog.
 import { welcome } from './content.js'
 import { icon } from './icons.js'
 import { lookup } from './words.js'
+import { createResults, recordingFor, frameAt } from './results.js'
 
 // Translations differ in length. Switch within the same spoken phrase.
 export function translateTime(time,from,to) {
@@ -41,7 +42,7 @@ export function captionPages(line,rows,limit,measure){
   return pages
 }
 
-export function createPlayer({lang,sound,avatar,notice,toRack}) {
+export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
   const cinema=el('cinema'), film=el('film'), ctx=film.getContext('2d',{alpha:false})
   const bio=el('bio'), wave=el('wave'), pen=wave.getContext('2d')
   const caption=el('caption'), controls=el('transport'), seek=el('seek')
@@ -51,9 +52,18 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
   let showCC=true, active=false, playing=false, index=0, intro=false
   let duration, cues, t=0, started=0, lastPaint=-1000, lastCue=null, animation=0
   let source, hasVideo=false, hasVoice=false, raf=0, version=0, visibilityPause=false
+  let reel=null,frameKey=''
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const loading=new Set()
   let meter=null,energy=0,gold=false
   const text = k=>lookup(lang())(k)
+  const updateResults=createResults({lang,toMap,discuss,suspend(){
+    const running=playing||document.body.classList.contains('entering')
+    clearTimeout(animation)
+    document.body.classList.remove('entering')
+    pause()
+    return ()=>{if(running)play()}
+  }})
   const setLabel = (node,k) => {node.setAttribute('aria-label',text(k));node.title=text(k)}
   function setSound() {
     for(const m of [movie,voice]){
@@ -133,6 +143,14 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
         pen.fillStyle=mobile?'#7d411d':'rgba(118,217,255,'+(.67+.26*Math.cos(i*.08-t))+')'
         pen.beginPath();pen.roundRect(i*800/bars,50-h/2,mobile?17:3,h,mobile?8:1.5);pen.fill()
       }
+    } else if(reel){
+      const crop=frameAt(films[index].id,cues,t,reduced.matches||document.body.classList.contains('paused'))
+      const key=crop.join()
+      if(!force&&key===frameKey)return
+      frameKey=key
+      ctx.fillStyle='#090d13';ctx.fillRect(0,0,1440,900)
+      const w=mobile?1440:1016,h=w*600/1024
+      ctx.drawImage(reel,...crop,(1440-w)/2,mobile?(900-h)/2:72,w,h)
     } else if(!hasVideo) {
       if(playing&&!films[index].custom)sound.score.frame(index,t,hasVoice)
       ctx.save()
@@ -244,6 +262,18 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     cues=source.cues||item.cues[lang()]
     duration=source.duration??item.duration
     hasVideo=!!source.video && !intro
+    reel=null;frameKey=''
+    const clip=!intro&&!hasVideo&&recordingFor(item,lang())
+    if(clip){
+      const image=new Image(),id=version
+      image.onload=()=>{
+        if(!active||version!==id)return
+        reel=image
+        sound.score.stop()
+        paint(true)
+      }
+      image.src=clip
+    }
     hasVoice=!!source.voice
     if(reset)t=0;else t=Math.min(translateTime(t,previous,source),duration)
     loadTrack(movie,hasVideo?source.video:null,true);loadTrack(voice,source.voice,false)
@@ -257,7 +287,8 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
     }
     el('room').style.setProperty('--track',intro?'#9adcff':item.color)
     el('toRack').hidden=intro
-    el('mapButton').hidden=intro||gold||item.id!=='ecosystem'||item.custom
+    el('results').hidden=intro||gold
+    if(!intro)updateResults(item)
     playerIcon();paint(true)
     if(running)play()
   }
@@ -290,6 +321,13 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
       button.className='round';button.id='ecoPlay';button.onclick=toggle;header.append(button)
     }
     gold=true
+    if(!el('mapDiscuss')){
+      const action=document.createElement('button')
+      action.id='mapDiscuss'
+      el('legend').append(action)
+    }
+    updateResults(films[index])
+    if(document.activeElement===document.body)el('ecoPlay').focus({preventScroll:true})
     name.hidden=caption.hidden=cinema.hidden=controls.hidden=true
     el('game').hidden=false
     sound.score.stop()
@@ -311,7 +349,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack}) {
   function close(){
     window.clearTimeout(animation);document.body.classList.remove('entering')
     if(!active)return
-    pause();active=false;version++
+    pause();active=false;version++;reel=null
     visibilityPause=false
     loadTrack(movie,null,true);loadTrack(voice,null,false)
     bio.hidden=name.hidden=caption.hidden=cinema.hidden=controls.hidden=true;el('game').hidden=false

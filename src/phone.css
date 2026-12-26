@@ -248,8 +248,6 @@ body.phone.largeText{--hit:68px;--text:22px;--title:31px;--control:21px}
   .phone #languages,.phone .inlay{padding:12px}
   .phone :is(#languages,#sheetItems) [data-lang]{gap:10px;padding:8px 10px}
   .phone #paper .leaf{padding:16px 15px 32px}
-  .phone #transport #mapButton{padding:0 5px;font-size:17px}
-  .phone #transport .ctl:has(#mapButton:not([hidden])){gap:8px}
 }
 @media (max-width:359px){
   body.phone.largeText{--hit:64px;--control:20px;--edge:10px}

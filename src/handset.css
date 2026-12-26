@@ -212,15 +212,9 @@ body.phone{
   flex:1;font:650 var(--text)/1.3 var(--sans);color:#ffd293;letter-spacing:.035em;white-space:nowrap;
   font-variant-numeric:tabular-nums;text-align:center;text-shadow:0 0 9px #ff912e52
 }
-.phone #transport .ctl:has(#mapButton:not([hidden])) #elapsed{
-  position:absolute;right:var(--edge);top:15px;font-size:16px;letter-spacing:0
-}
-.phone #transport:has(#mapButton:not([hidden])) #seek{width:calc(100% - 110px)}
-.phone #transport #mapButton{width:auto;padding:0 4px;font:700 var(--control)/1.2 var(--sans);flex:1}
 @media(max-width:370px){
   .phone #transport .ctl{gap:6px}
   .phone #transport #elapsed{font-size:16px;letter-spacing:0}
-  .phone #transport #mapButton{font-size:16px}
 }
 @media(max-height:740px),(orientation:landscape){
   .phone #reading :is(#bio,#projectName){padding:9px 13px}
@@ -300,7 +294,7 @@ body.phone{
   .phone:not(.portrait)[data-view=film] #transport #elapsed{position:absolute;top:13px;right:var(--edge);letter-spacing:0}
   .phone:not(.portrait)[data-view=film] #transport #seek{width:calc(100% - 108px)}
   .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) #projectName{font-size:16px;gap:2px 6px}
-  .phone:not(.portrait) #transport #elapsed,.phone:not(.portrait) #transport #mapButton{font-size:16px}
+  .phone:not(.portrait) #transport #elapsed{font-size:16px}
 }
 
 /* Matching sleeves make the library scannable, even without opening a tape. */

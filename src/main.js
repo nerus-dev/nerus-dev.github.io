@@ -40,7 +40,8 @@ const runner=createRunner($('runner'),{lang,sound:sound.play,describeGame(mode,p
 }})
 if(profile.avatar)$('avatar').dataset.avatarSrc=profile.avatar
 const avatar=createHologram($('avatar'),handset.matches)
-const player=createPlayer({lang:()=>lang,sound,avatar,notice,toRack:()=>enter('rack')})
+const player=createPlayer({lang:()=>lang,sound,avatar,notice,toRack:()=>enter('rack'),
+  toMap:()=>enter('eco'),discuss:title=>enter('book',6,title)})
 const tapeEdges=[174,327,481,630,779,931,1081,1231,1380]
 for(let i=0;i<films.length;i++){
   const tape=document.createElement('button'),left=tapeEdges[i],w=tapeEdges[i+1]-left
@@ -216,7 +217,7 @@ function targets(){
   $('projector').disabled=active==='profile'
   $('game').setAttribute('aria-label',tr(active==='game'?'jump':'games'))
 }
-function enter(view,index=-1){
+function enter(view,index=-1,project){
   const prev=active
   if(prev==='desk'&&view!=='desk')lastObject=document.activeElement
   clearTimeout(focusTimer);clearTimeout(closeTimer);clearTimeout(waveTimer)
@@ -267,17 +268,17 @@ function enter(view,index=-1){
         closeTimer=setTimeout(()=>enter('desk'),775)
       },5240)
       break
-    case 'book':openJournal(index===-1?0:index);sound.play('turn');break
+    case 'book':openJournal(index===-1?0:index,project);sound.play('turn');break
     case 'eco':openSystem();sound.play('gold');break
     case 'desk':if(!['profile','film','arad'].includes(prev))sound.play('button');break
   }
   updateMotion();updateDetails()
 }
-async function openJournal(page){
+async function openJournal(page,project){
   const mod=await import('./journal.js')
   if(active!=='book')return
   book??=mod.createJournal($('notebook'),()=>lang,sound)
-  book.open(page)
+  book.open(page,project)
 }
 async function openSystem(){
   const mod=await import('./ecosystem.js')
@@ -414,7 +415,7 @@ function setupKnob(){
   })
 }
 function keys(e){
-  if($('qrCard').open)return
+  if($('qrCard').open||$('showcase').open)return
   if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.target.closest('.request')){
     if(e.key==='Escape')e.target.blur()
@@ -477,7 +478,6 @@ $('game').onclick=()=>active==='game'?runner.jump():enter('game')
 $('phoneJump').onclick=()=>{if(active==='game')runner.jump()}
 $('drawer').onclick=()=>enter(active==='arad'?'desk':'arad')
 $('tea').onclick=()=>enter('tea')
-$('mapButton').onclick=()=>enter('eco')
 $('deskCard').onclick=$('reach').onclick=()=>{
   if(active==='book'&&book){
     toggleMenu(false)

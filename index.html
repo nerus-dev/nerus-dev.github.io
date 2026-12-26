@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="src/phone.css">
   <link rel="stylesheet" href="src/deck.css">
   <link rel="stylesheet" href="src/handset.css">
+  <link rel="stylesheet" href="src/results.css">
   <link rel="modulepreload" href="src/main.js">
   <link rel="modulepreload" href="src/hologram.js">
   <link rel="modulepreload" href="src/runner.js">
@@ -166,11 +167,20 @@
         <button id="play" data-label="pause"></button>
         <span id="elapsed"></span>
         <div class="filler"></div>
-        <button id="mapButton" hidden data-label="showMap" data-text="map"></button>
+        <div id="results" hidden>
+          <a id="visit" target="_blank" rel="noopener noreferrer" hidden></a>
+          <button id="preview" hidden></button>
+          <button id="discuss"></button>
+        </div>
         <button id="toRack" data-label="toRack"><i data-icon="grid"></i></button>
         <button id="cc" data-label="captions"><i data-icon="cc"></i></button>
       </div>
     </div>
+    <dialog id="showcase" aria-labelledby="caseTitle">
+      <header><h2 id="caseTitle"></h2><button class="round" data-icon="close" data-label="close" autofocus></button></header>
+      <div id="caseBody"></div>
+      <button id="caseDiscuss"></button>
+    </dialog>
     <section id="notebook" data-label="notebook" hidden></section>
     <dialog id="qrCard" aria-labelledby="qrName" aria-describedby="scanHelp">
       <button class="round" data-label="close" data-icon="close" autofocus></button>

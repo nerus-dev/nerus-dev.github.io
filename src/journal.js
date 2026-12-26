@@ -293,8 +293,22 @@ function requestForm(i,draft,online){
   return form
 }
 
+export function projectDraft(draft,project,i){
+  if(draft.result==='pending'||draft.order)return false
+  const original=draft.task||''
+  const rest=draft.prompt&&original.startsWith(draft.prompt)?original.slice(draft.prompt.length):original
+  const prompt=['Хочу обсудить проект, похожий на «'+project+'».','Ուզում եմ քննարկել «'+project+'»-ի նման նախագիծ։','I’d like to discuss a project similar to '+project+'.'][i]
+  const combined=prompt+(rest&&!rest.startsWith('\n')?'\n':'')+rest
+  if(combined.length>2000)return false
+  draft.prompt=prompt
+  draft.task=combined
+  draft.result=''
+  return true
+}
+
 export function createJournal(root,getLang,sound){
   const draft={}
+  let subject
   let page=0,one=false,start=null,turn=null
   root.innerHTML='<div id="paper"><div class="leaves"></div></div><div class="journal-nav"><button class="round prev">'+icon('prev')+'</button><div id="bookIndex"></div><button class="round next">'+icon('next')+'</button></div>'
   const paper=root.querySelector('#paper'),sheets=paper.querySelector('.leaves'),nav=root.querySelector('#bookIndex')
@@ -309,6 +323,7 @@ export function createJournal(root,getLang,sound){
       section.insertAdjacentHTML('beforeend','<div class="card-sign"><img src="assets/sign.svg" alt=""><div><strong>'+t('name')+'</strong><small>'+t('location')+'</small></div></div>')
       section.append(contact(t))
     }else if(n===6){
+      if(subject&&draft.prompt&&draft.task?.startsWith(draft.prompt))projectDraft(draft,subject,i)
       const online=liveSites.has(location.origin)&&window.top===window.self
       if(!online)section.querySelector('p').textContent=copyIntro[i]
       section.append(requestForm(i,draft,online))
@@ -455,7 +470,12 @@ export function createJournal(root,getLang,sound){
   })
   paper.addEventListener('pointercancel',()=>{start=null})
   return {
-    open(at=0){page=at==='contact'?last:at;root.hidden=false;render()},
+    open(at=0,project){
+      if(project){
+        if(projectDraft(draft,project,locIndex(getLang())))subject=project
+      }
+      page=at==='contact'?last:at;root.hidden=false;render()
+    },
     close(){clearTurn();start=null;root.hidden=true},step,render,
     resize(){if(one!==single())render()}
   }
