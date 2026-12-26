@@ -258,7 +258,8 @@ function enter(view,index=-1,project){
     case 'game': sound.play('button');runner.setFocused(true);break
     case 'film':
       tapes[index].classList.add('active')
-      sound.play('tape');player.open(index,transition.rect,transition.duration);break
+      if(!switching)sound.play('tape')
+      player.open(index,transition.rect,transition.duration);break
     case 'profile':
       avatar.setFocused(true);sound.play('holo')
       player.open('intro',transition.rect,transition.duration);break

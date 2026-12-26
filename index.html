@@ -164,16 +164,17 @@
     <div id="transport" hidden>
       <input id="seek" type="range" min="0" max="24" step="0.01" value="0" data-label="track">
       <div class="ctl">
+        <button id="prevProject" class="project-step" data-icon="skipBack" data-label="prevProject"></button>
         <button id="play" data-label="pause"></button>
+        <button id="nextProject" class="project-step" data-icon="skipAhead" data-label="nextProject"></button>
         <span id="elapsed"></span>
+        <svg id="counter" aria-hidden="true" fill="currentColor"><path/></svg>
         <div class="filler"></div>
         <div id="results" hidden>
           <a id="visit" target="_blank" rel="noopener noreferrer" hidden></a>
           <button id="preview" hidden></button>
           <button id="discuss"></button>
         </div>
-        <button id="prevProject" class="project-step" data-icon="prev" data-label="prevProject"></button>
-        <button id="nextProject" class="project-step" data-icon="next" data-label="nextProject"></button>
         <button id="toRack" data-label="toRack"><i data-icon="grid"></i></button>
         <button id="cc" data-label="captions"><i data-icon="cc"></i></button>
       </div>

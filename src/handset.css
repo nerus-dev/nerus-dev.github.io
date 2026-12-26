@@ -207,7 +207,7 @@ body.phone{
 }
 .phone #transport button :is(i,svg){width:28px;height:28px;min-width:0;min-height:0}
 .phone #transport button[aria-pressed=true]{color:#ffcf82;border-color:#c58d50}
-.phone #transport #play{border-radius:50%;color:#21170b;background:linear-gradient(150deg,#fff2c4,#e8a757);border-color:#fac885}
+.phone[data-view=profile] #transport #play{border-radius:50%;color:#21170b;background:linear-gradient(150deg,#fff2c4,#e8a757);border-color:#fac885}
 .phone #transport #elapsed{
   flex:1;font:650 var(--text)/1.3 var(--sans);color:#ffd293;letter-spacing:.035em;white-space:nowrap;
   font-variant-numeric:tabular-nums;text-align:center;text-shadow:0 0 9px #ff912e52
@@ -291,8 +291,6 @@ body.phone{
   .phone:not(.portrait):is([data-view=film],[data-view=profile]) #room{grid-template-columns:46% 54%}
   .phone:not(.portrait) #transport{--hit:60px}
   .phone:not(.portrait) #transport .ctl{gap:5px}
-  .phone:not(.portrait)[data-view=film] #transport #elapsed{position:absolute;top:13px;right:var(--edge);letter-spacing:0}
-  .phone:not(.portrait)[data-view=film] #transport #seek{width:calc(100% - 108px)}
   .phone:not(.portrait) #reading.compact:has(#caption:not([hidden])) #projectName{font-size:16px;gap:2px 6px}
   .phone:not(.portrait) #transport #elapsed{font-size:16px}
 }

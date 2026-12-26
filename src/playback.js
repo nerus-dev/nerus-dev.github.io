@@ -19,6 +19,26 @@ export function translateTime(time,from,to) {
 const el = id => document.getElementById(id)
 const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')
 
+// Draw only when the second changes. The adjacent text remains machine readable.
+const segments=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgcde','abc','abcdefg','abcdfg']
+function displayTime(svg,value){
+  let x=2,d=''
+  for(const char of value){
+    if(char===':')d+='M'+x+' 5h2v2h-2zM'+x+' 12h2v2h-2z'
+    if(char==='/')d+='M'+x+' 18l6-17h2l-6 17z'
+    if(segments[char]){
+      for(const part of segments[char]){
+        const offset='bc'.includes(part)?9:0
+        const y={a:0,b:1,c:10,d:18,e:10,f:1,g:9}[part]
+        d+='M'+(x+offset)+' '+y+('agd'.includes(part)?'m1 1 1-1h7l1 1-1 1H'+(x+2)+'z':'m1 0 1 1v6l-1 1-1-1v-6z')
+      }
+    }
+    x+=char===' '?4:char===':'?6:char==='/'?11:14
+  }
+  svg.setAttribute('viewBox','0 0 '+(x+3)+' 20')
+  svg.firstElementChild.setAttribute('d',d)
+}
+
 // Split at actual line boundaries on compact screens. The original wording
 // and audio timeline remain intact, including translation and seeking.
 export function captionPages(line,rows,limit,measure){
@@ -74,6 +94,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
   }
   function playerIcon(){
     const k=playing?'pause':t>=duration?'restart':'play'
+    controls.dataset.state=playing?'playing':k==='restart'?'ended':'paused'
     el('play').innerHTML=icon(k==='restart'?'replay':k)
     setLabel(el('play'),k)
     if(gold){
@@ -128,7 +149,10 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
     const pct=(100*t/duration).toFixed(3)
     seek.style.setProperty('--filled',pct+'%')
     const info=clock(t)+' / '+clock(duration)
-    if(label.textContent!==info)label.textContent=info
+    if(label.textContent!==info){
+      label.textContent=info
+      displayTime(el('counter'),info)
+    }
     if(intro){
       pen.clearRect(0,0,800,100)
       const live=playing&&hasVoice&&meter&&!sound.muted
@@ -366,6 +390,14 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
     bio.hidden=name.hidden=caption.hidden=cinema.hidden=controls.hidden=true;el('game').hidden=false
   }
   function toggle(){playing?pause():play()}
+  controls.addEventListener('click',event=>{
+    const key=event.target.closest('button,a')
+    if(!key||intro||!active)return
+    sound.play('deckKey')
+    if(reduced.matches||document.body.classList.contains('paused'))return
+    key.animate([{transform:'translateY(2px)',filter:'brightness(.84)'},{transform:'none',filter:'brightness(1)'}],
+      {duration:145,easing:'cubic-bezier(.3,0,.2,1)'})
+  },true)
   el('play').onclick=toggle
   notes.onclick=()=>{
     notes.setAttribute('aria-expanded',String(notes.getAttribute('aria-expanded')!=='true'))

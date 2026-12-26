@@ -1,4 +1,6 @@
 const lines = {
+  skipBack:'<path fill="currentColor" stroke="none" d="M4 4h2.4v16H4zM20 4 8 12l12 8z"/>',
+  skipAhead:'<path fill="currentColor" stroke="none" d="M20 4h-2.4v16H20zM4 4l12 8-12 8z"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
   book:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 8h4m-4 4h4m-4 4h4"/>',
   person:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',

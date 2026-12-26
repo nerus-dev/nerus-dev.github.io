@@ -71,6 +71,14 @@ export function createSound(initialVolume, initialMute, onChange) {
   function play(name){
     if(!ctx||muted||!level)return
     switch(name){
+      case 'deckKey':
+        // The latch seats, then a spring returns against a felt stop.
+        touchNoise(3400,.019,.25,0,0,1850)
+        tone(270,.056,.105,'triangle',.003,112,0,.001)
+        touchNoise(890,.045,.24,.006,0,530)
+        touchNoise(2850,.022,.13,.066,0,1440)
+        tone(202,.036,.045,'sine',.068,116,0,.001)
+        break
       case 'tape':
         touchNoise(4100,.075,.49,0,.3)
         tone(320,.115,.22,'triangle',.01,84,.3)

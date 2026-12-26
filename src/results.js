@@ -150,7 +150,7 @@ export function createResults({lang,toMap,discuss,suspend}){
     visit.removeAttribute('href')
     if(site){
       visit.href=site
-      visit.textContent=['Открыть сайт','Բացել կայքը','Visit website'][i]+' ↗'
+      visit.textContent=['Открыть сайт','Բացել կայքը','Visit website'][i]
       visit.onclick=()=>suspend()
     }
     preview.hidden=!!site||item.custom
