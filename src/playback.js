@@ -244,11 +244,18 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
   }
   function stepMedia(){
     const id=version
+    // An inbound project link may open before the browser allows audio.
+    // Keep the track available for the visitor's first press of Play.
+    function blocked(error,isMovie){
+      if(error.name==='NotAllowedError'){
+        if(active&&id===version&&playing)pause()
+      }else if(error.name!=='AbortError')fallback(isMovie,id)
+    }
     if(hasVoice){
       meter??=sound.meter(voice)
-      voice.play().catch(e=>{if(e.name!=='AbortError')fallback(false,id)})
+      voice.play().catch(e=>blocked(e,false))
     }
-    if(hasVideo)movie.play().catch(e=>{if(e.name!=='AbortError')fallback(true,id)})
+    if(hasVideo)movie.play().catch(e=>blocked(e,true))
   }
   function play(){
     if(!active||playing||(gold&&!hasVoice))return

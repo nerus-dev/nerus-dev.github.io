@@ -62,7 +62,7 @@ export async function loadMobile(detail,signal){
   let bytes
   if(portraitSource[detail])bytes=fromBase64(portraitSource[detail])
   else {
-    const response=await fetch('./assets/avatar/portrait-v16-'+detail+'.bin',{signal,priority:detail==='profile'?'low':'auto'})
+    const response=await fetch(new URL('./portrait-v16-'+detail+'.bin',import.meta.url),{signal,priority:detail==='profile'?'low':'auto'})
     if(!response.ok)throw Error('Mobile portrait unavailable')
     bytes=new Uint8Array(await response.arrayBuffer())
   }

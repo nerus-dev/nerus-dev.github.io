@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nerus-dev.am/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/about/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/cost-reduction/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/business-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/crm/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/sales/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/ai-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/consulting/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/websites/</loc></url>
+  <url><loc>https://nerus-dev.am/hy/services/analytics/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/about/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/cost-reduction/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/business-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/crm/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/sales/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/ai-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/consulting/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/websites/</loc></url>
+  <url><loc>https://nerus-dev.am/ru/services/analytics/</loc></url>
+  <url><loc>https://nerus-dev.am/en/about/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/cost-reduction/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/business-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/crm/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/sales/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/ai-automation/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/consulting/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/websites/</loc></url>
+  <url><loc>https://nerus-dev.am/en/services/analytics/</loc></url>
   <url><loc>https://nerus-dev.am/blog/</loc></url>
   <url><loc>https://nerus-dev.am/blog/repeated-work/</loc></url>
   <url><loc>https://nerus-dev.am/blog/crm-follow-up/</loc></url>

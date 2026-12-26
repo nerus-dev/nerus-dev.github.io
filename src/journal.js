@@ -1,6 +1,7 @@
 import { lookup, locIndex } from './words.js'
 import { profile, phone, whatsapp, vCard } from './content.js'
 import { icon } from './icons.js'
+import { services,journalServices } from './services.js'
 
 export const pages = [
   [
@@ -297,7 +298,9 @@ export function projectDraft(draft,project,i){
   if(draft.result==='pending'||draft.order)return false
   const original=draft.task||''
   const rest=draft.prompt&&original.startsWith(draft.prompt)?original.slice(draft.prompt.length):original
-  const prompt=['Хочу обсудить проект, похожий на «'+project+'».','Ուզում եմ քննարկել «'+project+'»-ի նման նախագիծ։','I’d like to discuss a project similar to '+project+'.'][i]
+  const prompt=project.service
+    ? ['Меня интересует услуга «'+services[project.service][i]+'».','Ինձ հետաքրքրում է «'+services[project.service][i]+'» ծառայությունը։','I’m interested in '+services[project.service][i]+'.'][i]
+    : ['Хочу обсудить проект, похожий на «'+project+'».','Ուզում եմ քննարկել «'+project+'»-ի նման նախագիծ։','I’d like to discuss a project similar to '+project+'.'][i]
   const combined=prompt+(rest&&!rest.startsWith('\n')?'\n':'')+rest
   if(combined.length>2000)return false
   draft.prompt=prompt
@@ -328,6 +331,14 @@ export function createJournal(root,getLang,sound){
       if(!online)section.querySelector('p').textContent=copyIntro[i]
       section.append(requestForm(i,draft,online))
     }else{
+      const links=n===0&&location.protocol.startsWith('http')
+      if(links){
+        const heading=section.querySelector('h2')
+        const a=document.createElement('a')
+        a.href='/'+lang+'/services/'
+        a.textContent=heading.textContent
+        heading.replaceChildren(a)
+      }
       const list=document.createElement('ol')
       for(const [k,line] of entry[2].entries()){
         const li=document.createElement('li')
@@ -349,7 +360,8 @@ export function createJournal(root,getLang,sound){
         }else{
           const marker=document.createElement('em')
           marker.textContent=n===0?'✓':k+1
-          const content=document.createElement('span')
+          const content=document.createElement(links?'a':'span')
+          if(links)content.href='/'+lang+'/services/'+journalServices[k]+'/'
           content.textContent=line[i]
           li.append(marker,content)
         }

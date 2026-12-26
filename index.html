@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
   <meta name="theme-color" content="#0a1020">
   <meta name="music-credits" content="Frédéric Chopin, Nocturne in E-flat major, Op. 9 No. 2. Musopen, CC0 1.0. https://commons.wikimedia.org/wiki/File:Nocturne_Op._9_no._2_in_E_flat_major.mp3">
-  <meta name="description" content="Suren Shaboyan · Interactive workspace. Business, CRM, automation and digital products in a winter studio.">
-  <title>Suren Shaboyan · Workspace</title>
+  <meta name="description" content="Бизнес-консультант из Еревана. Помогаю компаниям внедрять CRM, управлять продажами и сокращать расходы. Работаю по всему миру. Первая консультация бесплатна.">
+  <title>Сурен Шабоян — автоматизация бизнеса и снижение расходов</title>
+  <link rel="canonical" href="https://nerus-dev.am/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Сурен Шабоян — автоматизация бизнеса и снижение расходов">
+  <meta property="og:description" content="Консультации по управлению, продажам и внедрению CRM. Ереван и весь мир.">
+  <meta property="og:url" content="https://nerus-dev.am/">
+  <meta property="og:image" content="https://nerus-dev.am/assets/menu-night.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://nerus-dev.am/#website","name":"Suren Shaboyan","alternateName":["Սուրեն Շաբոյան","Сурен Шабоян"],"url":"https://nerus-dev.am/","inLanguage":["hy","ru","en"],"publisher":{"@type":"Person","@id":"https://nerus-dev.am/#suren","name":"Suren Shaboyan","url":"https://nerus-dev.am/en/about/"}}</script>
   <link rel="icon" type="image/svg+xml" href="assets/sign.svg">
   <link rel="preload" as="image" href="assets/turntable.webp" media="(pointer:coarse) and (max-width:700px) and (max-aspect-ratio:108/100)" fetchpriority="high">
   <link rel="stylesheet" href="src/scene.css">
@@ -122,7 +129,7 @@
       </div>
     </section>
     <aside id="hud">
-      <div id="brand"><img src="assets/sign.svg" alt=""><div><b data-text="name"></b><small data-text="motto"></small></div></div>
+      <div id="brand"><img src="assets/sign.svg" alt=""><div><b><a id="aboutLink" href="/ru/about/" data-text="name">Сурен Шабоян</a></b><small data-text="motto">Меньше затрат. Выше эффективность.</small></div></div>
       <button id="back" class="pill" data-label="back" hidden><i data-icon="back"></i><span data-text="back"></span></button>
       <div id="right">
         <div id="time" data-label="clock"><i data-icon="snow"></i><span data-text="city"></span><time></time></div>
@@ -196,7 +203,13 @@
     <div id="tip" role="tooltip" hidden></div>
     <div id="notice" role="status" aria-live="polite"></div>
   </main>
-  <noscript>This interactive workspace needs JavaScript.</noscript>
+  <noscript>
+    <style>#room{display:none}html,body{height:auto;overflow:auto}body{padding:6vw;line-height:1.8}noscript a{color:#ffd184}</style>
+    <h1>Suren Shaboyan</h1>
+    <p lang="hy"><a href="/hy/about/">Սուրեն Շաբոյան</a> · <a href="/hy/services/">Բիզնեսի ավտոմատացում, CRM և ծախսերի կրճատում</a></p>
+    <p lang="ru"><a href="/ru/about/">Сурен Шабоян</a> · <a href="/ru/services/">Автоматизация бизнеса, CRM и снижение расходов</a></p>
+    <p lang="en"><a href="/en/about/">Suren Shaboyan</a> · <a href="/en/services/">Business automation, CRM and cost reduction</a></p>
+  </noscript>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

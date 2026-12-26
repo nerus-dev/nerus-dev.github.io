@@ -6,7 +6,8 @@ import { createHologram } from './hologram.js'
 import { createSound } from './sound.js'
 import { createPlayer } from './playback.js'
 import { icon } from './icons.js'
-import { languages, lookup } from './words.js'
+import { languages, lookup, locIndex } from './words.js'
+import { services,studioTitle,studioDescription } from './services.js'
 import { profile } from './content.js'
 import { library as films, benefitFor } from './catalog.js'
 import { teaCloseup } from './tea.js'
@@ -19,7 +20,9 @@ const store={
   get(k,other){try{const v=localStorage.getItem('winter.'+k);return v===null?other:JSON.parse(v)}catch{return other}},
   set(k,v){try{localStorage.setItem('winter.'+k,JSON.stringify(v))}catch{}}
 }
-let lang=store.get('lang','ru')
+const entryParams=new URLSearchParams(location.search)
+const entryLang=entryParams.get('lang')
+let lang=Object.hasOwn(languages,entryLang)?entryLang:store.get('lang','ru')
 if(!Object.hasOwn(languages,lang))lang='ru'
 let tr=lookup(lang), active='desk', selected=-1, motion=store.get('motion',true)
 let noteTimer, closeTimer, waveTimer, lastObject, book, ecosystem, focusTimer
@@ -142,9 +145,11 @@ function updateLocale(){
     const item=films[index]
     tape.setAttribute('aria-label',[String(index+1).padStart(2,'0'),item.title,benefitFor(item,lang)].filter(Boolean).join(' · '))
   })
-  document.title=profile.name+' · '+tr('workspace')
+  document.title=studioTitle[locIndex(lang)]
+  if(location.protocol.startsWith('http'))$('aboutLink').href='/'+lang+'/about/'
+  else $('aboutLink').removeAttribute('href')
   all('[data-text]').forEach(n=>n.textContent=tr(n.dataset.text))
-  document.querySelector('meta[name=description]').content=tr('name')+' · '+tr('role')+'. '+tr('motto')
+  document.querySelector('meta[name=description]').content=studioDescription[locIndex(lang)]
   all('[data-label]').forEach(n=>n.setAttribute('aria-label',tr(n.dataset.label)))
   all('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)))
   $('langMenu').querySelector('span').textContent=lang.toUpperCase()
@@ -509,5 +514,11 @@ all('[data-lang]').forEach(b=>b.onclick=()=>switchLanguage(b.dataset.lang))
 setupKnob();updateClock();setInterval(updateClock,10000)
 updateLocale();targets();showHints(false);window.addEventListener('resize',targets)
 document.body.classList.add('ready')
-const notebookPage=new URLSearchParams(location.search).get('notebook')
-if(/^[1-8]$/.test(notebookPage))enter('book',Number(notebookPage)-1)
+const notebookPage=entryParams.get('notebook')
+const service=entryParams.get('service')
+const tapeIndex=films.findIndex(item=>item.id===entryParams.get('project'))
+if(/^[1-8]$/.test(notebookPage)){
+  const subject=notebookPage==='7'&&Object.hasOwn(services,service)?{service}:undefined
+  enter('book',Number(notebookPage)-1,subject)
+}else if(tapeIndex>=0)enter('film',tapeIndex)
+else if(entryParams.get('view')==='profile')enter('profile')
