@@ -150,7 +150,7 @@
     <div id="phoneScore" hidden></div>
     <button id="phoneJump" class="pill" hidden></button>
     <div id="reading">
-    <div id="projectName" class="display-overlay" hidden><span></span><strong id="benefit"></strong></div>
+    <div id="projectName" class="display-overlay" hidden><span aria-live="polite" aria-atomic="true"></span><strong id="benefit"></strong></div>
     <div id="bio" class="display-overlay" hidden>
       <div class="channel"><i></i><span data-text="focus"></span></div>
       <h1 data-text="profile"></h1>
@@ -172,6 +172,8 @@
           <button id="preview" hidden></button>
           <button id="discuss"></button>
         </div>
+        <button id="prevProject" class="project-step" data-icon="prev" data-label="prevProject"></button>
+        <button id="nextProject" class="project-step" data-icon="next" data-label="nextProject"></button>
         <button id="toRack" data-label="toRack"><i data-icon="grid"></i></button>
         <button id="cc" data-label="captions"><i data-icon="cc"></i></button>
       </div>

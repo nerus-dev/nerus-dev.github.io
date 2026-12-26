@@ -69,6 +69,8 @@ const copy = {
   voiceError:['Озвучка недоступна. Включены субтитры.','Ձայնագրությունն անհասանելի է։ Ենթագրերը միացված են։','Voice track unavailable. Captions are on.'],
   noVoice:['Без озвучки','Առանց ձայնագրության','Captions only'],
   toRack:['Все кассеты','Բոլոր տեսաերիզները','Tape library'],
+  prevProject:['Предыдущий проект','Նախորդ նախագիծը','Previous project'],
+  nextProject:['Следующий проект','Հաջորդ նախագիծը','Next project'],
   page:['Страница','Էջ','Page'],
   save:['Сохранить контакт','Պահպանել կոնտակտը','Save contact'],
   clock:['Местное время в Ереване','Երևանի տեղական ժամը','Local time in Yerevan'],

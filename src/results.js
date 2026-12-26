@@ -1,4 +1,5 @@
 import {locIndex} from './words.js'
+import {mountShort} from './short.js'
 
 const channels=[
   ['YouTube Shorts','https://www.youtube.com/@ka.motiv2/shorts'],
@@ -87,13 +88,31 @@ function example(id,i){
   return states[id]
 }
 
+function transport(count){
+  const deck=node('div','','caseDeck')
+  deck.setAttribute('aria-hidden','true')
+  const lights=node('div','','caseTrack'),counter=node('span','','caseCount')
+  for(let n=0;n<count;n++)lights.append(node('b',''))
+  deck.append(node('i','','hub leftHub'),node('i','','hub rightHub'),node('i','','meterNeedle'),lights,counter)
+  return {deck,step(stage){
+    deck.style.setProperty('--turn',stage*125+'deg')
+    deck.style.setProperty('--level',(-48+stage*90/(count-1))+'deg')
+    counter.textContent='0'+(stage+1)+' / 0'+count
+    Array.from(lights.children).forEach((lamp,n)=>{
+      lamp.classList.toggle('on',n<=stage)
+      lamp.textContent=n<=stage?'✓':''
+    })
+  }}
+}
+
 function showExample(body,id,i){
   const steps=example(id,i)
   const info=node('p',['Закрытый проект · Вымышленные данные','Փակ նախագիծ · Հորինված տվյալներ','Private project · Fictional data'][i],'sample')
+  const player=transport(steps.length)
   const card=node('article','','caseCard')
   card.setAttribute('aria-live','polite')
   const advance=node('button','','advance')
-  body.append(info,card,advance)
+  body.append(player.deck,card,advance,info)
   let stage=0
   function display(){
     const [label,title,rows,action]=steps[stage]
@@ -101,9 +120,8 @@ function showExample(body,id,i){
     head.append(node('span','0'+(stage+1)+' / 0'+steps.length))
     const list=node('dl','')
     for(const [key,value] of rows)list.append(node('dt',key),node('dd',value))
-    const track=node('div','','caseTrack')
-    for(let n=0;n<steps.length;n++)track.append(node('i','',n<=stage?'on':''))
-    card.replaceChildren(head,track,node('h3',title),list)
+    player.step(stage)
+    card.replaceChildren(head,node('h3',title),list)
     advance.textContent=action+(stage===steps.length-1?'  ↺':'  →')
   }
   advance.onclick=()=>{stage=(stage+1)%steps.length;display()}
@@ -112,9 +130,9 @@ function showExample(body,id,i){
 
 export function createResults({lang,toMap,discuss,suspend}){
   const dialog=$('showcase'),visit=$('visit'),preview=$('preview'),body=$('caseBody')
-  let resume
+  let resume,unmount
   dialog.querySelector('header button').onclick=()=>dialog.close()
-  dialog.onclose=()=>{body.replaceChildren();resume?.();resume=null}
+  dialog.onclose=()=>{unmount?.();unmount=null;body.replaceChildren();resume?.();resume=null}
   function update(item){
     const i=locIndex(lang()),site=siteFor(item,lang())
     const title=item.id==='video'&&!item.custom?'Ka.Motiv':item.title
@@ -138,7 +156,7 @@ export function createResults({lang,toMap,discuss,suspend}){
     preview.hidden=!!site||item.custom
     const social=item.id==='video',map=item.id==='ecosystem'
     preview.dataset.kind=map?'map':social?'channels':'example'
-    preview.textContent=(social?['Каналы Ka.Motiv','Ka.Motiv-ի ալիքները','Ka.Motiv channels']:
+    preview.textContent=(social?['Смотреть ролик','Դիտել հոլովակը','Watch short']:
       map?['Открыть схему','Բացել սխեման','Explore map']:
       ['Посмотреть пример','Դիտել օրինակ','Try an example'])[i]
     preview.onclick=()=>{
@@ -146,13 +164,17 @@ export function createResults({lang,toMap,discuss,suspend}){
       resume=suspend()
       $('caseTitle').textContent=title
       body.replaceChildren()
+      dialog.classList.toggle('socialCase',social)
       if(social){
+        unmount=mountShort(body,i)
+        const links=node('div','','socialLinks')
         for(const [label,href] of channels){
           const link=node('a',label)
           link.append(node('span','↗'))
           link.href=href;link.target='_blank';link.rel='noopener noreferrer'
-          body.append(link)
+          links.append(link)
         }
+        body.append(links)
       }else showExample(body,item.id,i)
       dialog.showModal()
     }

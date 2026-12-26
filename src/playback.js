@@ -3,6 +3,7 @@ import { welcome } from './content.js'
 import { icon } from './icons.js'
 import { lookup } from './words.js'
 import { createResults, recordingFor, frameAt } from './results.js'
+import { createExcerpt } from './short.js'
 
 // Translations differ in length. Switch within the same spoken phrase.
 export function translateTime(time,from,to) {
@@ -52,7 +53,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
   let showCC=true, active=false, playing=false, index=0, intro=false
   let duration, cues, t=0, started=0, lastPaint=-1000, lastCue=null, animation=0
   let source, hasVideo=false, hasVoice=false, raf=0, version=0, visibilityPause=false
-  let reel=null,frameKey=''
+  let reel=null,frameKey='',excerpt=null
   const reduced=matchMedia('(prefers-reduced-motion:reduce)')
   const loading=new Set()
   let meter=null,energy=0,gold=false
@@ -152,6 +153,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
       const w=mobile?1440:1016,h=w*600/1024
       ctx.drawImage(reel,...crop,(1440-w)/2,mobile?(900-h)/2:72,w,h)
     } else if(!hasVideo) {
+      if(excerpt?.draw(ctx,t,cues,duration,lang(),mobile,reduced.matches||document.body.classList.contains('paused'),force))return
       if(playing&&!films[index].custom)sound.score.frame(index,t,hasVoice)
       ctx.save()
       paintProject(ctx,index,t,lang(),{cues,duration})
@@ -262,6 +264,8 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
     cues=source.cues||item.cues[lang()]
     duration=source.duration??item.duration
     hasVideo=!!source.video && !intro
+    excerpt?.close()
+    excerpt=!intro&&!hasVideo&&!item.custom&&item.id==='video'?createExcerpt(()=>paint(true)):null
     reel=null;frameKey=''
     const clip=!intro&&!hasVideo&&recordingFor(item,lang())
     if(clip){
@@ -284,6 +288,11 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
       name.firstElementChild.textContent=String(index+1).padStart(2,'0')+'   /   '+item.title
       el('benefit').textContent=benefitFor(item,lang())
       name.style.setProperty('--accent',item.color)
+      for(const [key,delta] of [['prevProject',-1],['nextProject',1]]){
+        const next=films[(index+delta+films.length)%films.length]
+        el(key).title=text(key)+' · '+next.title
+        el(key).setAttribute('aria-label',el(key).title)
+      }
     }
     el('room').style.setProperty('--track',intro?'#9adcff':item.color)
     el('toRack').hidden=intro
@@ -335,6 +344,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
   }
   function open(which,box,delay){
     close();active=true;intro=which==='intro';gold=false;index=intro?0:which
+    reading.scrollTop=0
     notes.setAttribute('aria-expanded','false')
     cinema.hidden=intro;el('game').hidden=!intro
     name.hidden=intro;bio.hidden=!intro;controls.hidden=false
@@ -350,6 +360,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
     window.clearTimeout(animation);document.body.classList.remove('entering')
     if(!active)return
     pause();active=false;version++;reel=null
+    excerpt?.close();excerpt=null
     visibilityPause=false
     loadTrack(movie,null,true);loadTrack(voice,null,false)
     bio.hidden=name.hidden=caption.hidden=cinema.hidden=controls.hidden=true;el('game').hidden=false

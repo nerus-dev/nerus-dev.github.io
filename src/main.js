@@ -76,6 +76,13 @@ for(let i=0;i<films.length;i++){
   $('tapes').append(tape)
 }
 const tapes=all('.tape')
+for(const [id,delta] of [['prevProject',-1],['nextProject',1]]){
+  $(id).onclick=()=>{
+    if(active!=='film')return
+    enter('film',(selected+delta+films.length)%films.length)
+    $(id).focus({preventScroll:true})
+  }
+}
 const drum=createDrum($('drum'),films,()=>lang,key=>tr(key),()=>sound.play('tick'),index=>enter('film',index))
 $('deckProjects').onclick=()=>enter('rack')
 $('deckServices').onclick=()=>enter('book')
@@ -219,6 +226,7 @@ function targets(){
 }
 function enter(view,index=-1,project){
   const prev=active
+  const switching=prev==='film'&&view==='film'
   if(prev==='desk'&&view!=='desk')lastObject=document.activeElement
   clearTimeout(focusTimer);clearTimeout(closeTimer);clearTimeout(waveTimer)
   if(prev==='arad')drawer.classList.remove('awake')
@@ -228,7 +236,7 @@ function enter(view,index=-1,project){
   if(prev==='game')runner.setFocused(false)
   if(prev==='book'){book?.close();$('notebook').hidden=true}
   if(prev==='eco'){player.close();ecosystem?.close();$('ecosystem').hidden=true}
-  if((prev==='film'&&view!=='eco')||prev==='profile'){player.close();sound.play('eject')}
+  if((prev==='film'&&view!=='eco'&&!switching)||prev==='profile'){player.close();sound.play('eject')}
   active=view;selected=index
   if(view==='film'&&handset.matches)drum.select(index)
   sound.setScene(view)
@@ -243,9 +251,9 @@ function enter(view,index=-1,project){
   $('back').hidden=base
   targets()
   const useKeyboard=document.activeElement?.matches(':focus-visible')
-  if(!base&&useKeyboard)$(view==='game'?'game':'back').focus({preventScroll:true})
+  if(!base&&useKeyboard&&!switching)$(view==='game'?'game':'back').focus({preventScroll:true})
   if(base&&useKeyboard&&lastObject instanceof HTMLElement)lastObject.focus({preventScroll:true})
-  const transition=camera.go(view,view==='arad'?790:view==='desk'?810:1030)
+  const transition=camera.go(view,switching?0:view==='arad'?790:view==='desk'?810:1030)
   switch(view){
     case 'game': sound.play('button');runner.setFocused(true);break
     case 'film':
