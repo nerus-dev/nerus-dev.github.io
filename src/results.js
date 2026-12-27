@@ -9,7 +9,7 @@ const channels=[
 
 export function siteFor(item,lang){
   if(item.custom||!['hy','ru','en'].includes(lang))return ''
-  if(item.id==='carbonlab')return 'https://nerus-dev.github.io/carbonlab/'+lang+'/'
+  if(item.id==='carbonlab')return 'https://carbonlab.am/'+lang+'/'
   if(item.id==='mekstep-web')return 'https://www.mekstep.am/'+lang
   return ''
 }
