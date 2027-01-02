@@ -11,11 +11,14 @@ export function siteFor(item,lang){
   if(item.custom||!['hy','ru','en'].includes(lang))return ''
   if(item.id==='carbonlab')return 'https://carbonlab.am/'+lang+'/'
   if(item.id==='mekstep-web')return 'https://www.mekstep.am/'+lang
+  if(item.id==='luys')return 'https://nerus-dev.github.io/luys-cinema/'
+  if(item.id==='example-brand')return './assets/prototypes/example-brand.html'
   return ''
 }
 
 export function recordingFor(item,lang){
   if(item.custom||!['hy','ru','en'].includes(lang))return ''
+  if(item.prototype)return './media/'+item.id+'.webp'
   const reel={carbonlab:'carbonlab',ares:'ares','mekstep-web':'mekstep'}[item.id]
   return reel?'./media/'+reel+'-'+lang+'.webp':''
 }
@@ -28,7 +31,7 @@ export function frameAt(id,cues,time,still){
   if(id==='ares'){
     frame=Math.max(0,cue-1)
     if(!still&&cue>=1&&cue<4&&time>=cues[cue+1].at-.2)frame+=4
-  }else if(!still&&cue>0&&time-cues[cue].at<.6){
+  }else if(id!=='luys'&&id!=='example-brand'&&!still&&cue>0&&time-cues[cue].at<.6){
     const n=(cue-1)*12+Math.floor((time-cues[cue].at)*20)
     return [n%4*512,1800+Math.floor(n/4)*300,512,300]
   }
@@ -151,6 +154,8 @@ export function createResults({lang,toMap,discuss,suspend}){
     if(site){
       visit.href=site
       visit.textContent=['Открыть сайт','Բացել կայքը','Visit website'][i]
+      if(item.id==='luys')visit.textContent=['Открыть зал','Բացել դահլիճը','Open cinema'][i]
+      if(item.id==='example-brand')visit.textContent=['Создать форму','Ստեղծել ձևը','Customise'][i]
       visit.onclick=()=>suspend()
     }
     preview.hidden=!!site||item.custom

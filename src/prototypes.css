@@ -1,0 +1,13 @@
+/* New prints on the same physical shelf, handset drum and optical discs. */
+body:not(.phone) #library .tape.specialEdition{--bgW:1010%;--bgX:56.2%}
+.tape.specialEdition>svg{display:block;width:100%;height:100%}
+.phone .tape.specialEdition>svg{display:none}
+.jacket i.luys,.film9,.phone #sheetItems .tape[data-cover=luys]{--art:url(../assets/prototypes/luys.webp)}
+.jacket i.example-brand,.film10,.phone #sheetItems .tape[data-cover=example-brand]{--art:url(../assets/prototypes/example-brand.webp)}
+.jacket i:is(.luys,.example-brand),.case .print:is(.film9,.film10){
+  background-image:var(--art);background-size:cover;background-position:center 46%
+}
+.phone #sheetItems .tape.specialEdition[data-cover]::before{background:var(--art) center/cover no-repeat}
+@media(min-width:1000px){
+  #projects .library{grid-template-columns:repeat(5,minmax(0,1fr))}
+}

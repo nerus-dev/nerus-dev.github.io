@@ -33,7 +33,10 @@ export function createDrum(root,films,lang,t,click,play){
     face.style.setProperty('--stripe',film.color)
     face.innerHTML='<span><strong></strong><small></small></span><i></i>'
     const print=face.lastElementChild
-    if(!film.custom){
+    if(film.prototype){
+      print.className=film.id
+      print.style.backgroundPosition='center'
+    }else if(!film.custom){
       print.className=i<4?'firstPrint':'secondPrint'
       print.style.backgroundPosition=(i%2?99.5:.5)+'% '+(i%4<2?1:99)+'%'
     }
@@ -63,7 +66,7 @@ export function createDrum(root,films,lang,t,click,play){
   function labels(){
     faces.forEach((face,i)=>{
       const film=films[i]
-      face.querySelector('small').textContent=film.custom?'':subjects[film.id][locIndex(lang())]
+      face.querySelector('small').textContent=film.custom?'':(film.topics||subjects[film.id])[locIndex(lang())]
     })
     announce()
   }

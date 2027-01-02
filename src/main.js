@@ -13,6 +13,7 @@ import { library as films, benefitFor } from './catalog.js'
 import { teaCloseup } from './tea.js'
 import { createPhone,handset } from './phone.js'
 import { createDrum } from './drum.js'
+import { spine } from './prototypes.js'
 
 const $=id=>document.getElementById(id)
 const all=selector=>[...document.querySelectorAll(selector)]
@@ -48,16 +49,26 @@ const player=createPlayer({lang:()=>lang,sound,avatar,notice,toRack:()=>enter('r
   toMap:()=>enter('eco'),discuss:title=>enter('book',6,title)})
 const tapeEdges=[174,327,481,630,779,931,1081,1231,1380]
 for(let i=0;i<films.length;i++){
-  const tape=document.createElement('button'),left=tapeEdges[i],w=tapeEdges[i+1]-left
+  const tape=document.createElement('button')
+  const base=tapeEdges.length-1,scale=base/films.length
+  const width=(tapeEdges[base]-tapeEdges[0])/films.length
+  const left=tapeEdges[i],w=tapeEdges[i+1]-left
   tape.className='tape'
   tape.dataset.index=i
-  tape.style.left=left/15.36+'%'
-  tape.style.width=w/15.36+'%'
-  tape.style.setProperty('--bgW',153600/w+'%')
-  tape.style.setProperty('--bgX',left/(1536-w)*100+'%')
+  if(films[i].prototype){
+    tape.style.left=(tapeEdges[0]+i*width)/15.36+'%'
+    tape.style.width=width/15.36+'%'
+    tape.classList.add('specialEdition')
+    tape.innerHTML=spine(films[i],i)
+  }else{
+    tape.style.left=(tapeEdges[0]+(left-tapeEdges[0])*scale)/15.36+'%'
+    tape.style.width=w*scale/15.36+'%'
+    tape.style.setProperty('--bgW',153600/w+'%')
+    tape.style.setProperty('--bgX',left/(1536-w)*100+'%')
+  }
   if(films[i].id==='ecosystem'&&!films[i].custom){
     tape.classList.add('gilded')
-  }else if(films[i].custom || i>=5){
+  }else if(!films[i].prototype&&(films[i].custom || i>=5)){
     const label=document.createElement('span')
     label.className='printed-title'
     const ns='http://www.w3.org/2000/svg'
@@ -466,7 +477,7 @@ function keys(e){
     else if(player.active)player.skip(dir*5)
     else if(active==='rack'){
       const pos=tapes.indexOf(document.activeElement)
-      tapes[(pos+dir+8)%8].focus({preventScroll:true})
+      tapes[(pos+dir+tapes.length)%tapes.length].focus({preventScroll:true})
     }
   }
 }
@@ -523,3 +534,4 @@ if(/^[1-8]$/.test(notebookPage)){
   enter('book',Number(notebookPage)-1,subject)
 }else if(tapeIndex>=0)enter('film',tapeIndex)
 else if(entryParams.get('view')==='profile')enter('profile')
+else if(entryParams.get('view')==='rack')enter('rack')

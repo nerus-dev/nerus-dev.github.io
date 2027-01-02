@@ -291,7 +291,7 @@ export function createPlayer({lang,sound,avatar,notice,toRack,toMap,discuss}) {
     version++
     const item=intro?welcome:films[index]
     const previous=source
-    source=trackFor(intro?8:index,lang())
+    source=trackFor(intro?'suren':index,lang())
     cues=source.cues||item.cues[lang()]
     duration=source.duration??item.duration
     hasVideo=!!source.video && !intro

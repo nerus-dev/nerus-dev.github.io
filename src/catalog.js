@@ -1,6 +1,7 @@
 import { films,drawFilm } from './films.js'
 import { mediaIds,media,replacements } from './content.js'
 import { locIndex } from './words.js'
+import { prototypes } from './prototypes.js'
 
 const outcomes={
   carbonlab:['Выбрать услугу и связаться с мастером','Ընտրել ծառայությունն ու կապվել վարպետի հետ','Find a service and reach a mechanic'],
@@ -12,7 +13,7 @@ const outcomes={
   crm:['У каждой заявки есть ответственный','Յուրաքանչյուր հայտ ունի պատասխանատու','Give every lead an owner'],
   ecosystem:['От публикации до оплаты','Հրապարակումից մինչև վճարում','From a post to a payment']
 }
-export const benefitFor=(item,lang)=>item.custom?'':outcomes[item.id][locIndex(lang)]
+export const benefitFor=(item,lang)=>item.custom?'':(item.benefits||outcomes[item.id])[locIndex(lang)]
 
 // A changed slot must never present the former project's demonstration or narration.
 export function catalogItem(index,overrides=replacements){
@@ -26,14 +27,16 @@ export function catalogItem(index,overrides=replacements){
   return {id:key,custom:true,title:replacement.title,color:replacement.color||films[index].color,
     duration:replacement.duration||24,cues}
 }
-export const library=films.map((_,i)=>catalogItem(i))
+export const library=[...films.map((_,i)=>catalogItem(i)),...prototypes]
 export function trackFor(index,lang){
-  const key=mediaIds[index]
+  const item=library[index]
+  if(item?.prototype)return {duration:item.duration,cues:item.cues[lang]}
+  const key=index==='suren'?'suren':item?.id
   return replacements[key]?.[lang] || (replacements[key]?{}:media[key]?.[lang]) || {}
 }
 export function paintProject(ctx,index,time,lang,track) {
   const item=library[index]
-  if(!item.custom){drawFilm(ctx,index,time,lang,track);return}
+  if(!item.custom&&!item.prototype){drawFilm(ctx,index,time,lang,track);return}
   const {color,title}=item
   ctx.save()
   ctx.fillStyle='#090d15';ctx.fillRect(0,0,1440,900)
@@ -48,7 +51,7 @@ export function paintProject(ctx,index,time,lang,track) {
   }
   ctx.restore()
   ctx.save()
-  ctx.fillStyle=color;ctx.font='bold 38px monospace';ctx.fillText('0'+(index+1)+'  /  08',82,268)
+  ctx.fillStyle=color;ctx.font='bold 38px monospace';ctx.fillText(String(index+1).padStart(2,'0')+'  /  '+library.length,82,268)
   ctx.fillStyle='#fff8e9';ctx.font='bold 104px "Segoe UI",sans-serif';ctx.fillText(title,76,415,925)
   ctx.fillStyle=color;ctx.fillRect(82,478,320,4)
   ctx.restore()
